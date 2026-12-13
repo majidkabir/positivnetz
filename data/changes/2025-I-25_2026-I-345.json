@@ -1,0 +1,7094 @@
+[
+ {
+  "type": "changed",
+  "kind": "autobahn",
+  "section": "Bundesautobahnen",
+  "old": {
+   "table": 1,
+   "row": 4,
+   "cells": [
+    "A 4",
+    "von BG Niederlande/Deutschland bis AS Krombach, von AD Kirchheim (A 7) bis AS Görlitz"
+   ]
+  },
+  "new": {
+   "table": 1,
+   "row": 4,
+   "cells": [
+    "A 4",
+    "von BG Niederlande/Deutschland bis AS Krombach, von AD Kirchheim (A 7) bis BG Deutschland/Polen"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "autobahn",
+  "section": "Bundesautobahnen",
+  "old": {
+   "table": 1,
+   "row": 10,
+   "cells": [
+    "A 10",
+    "von AD Kreuz Oranienburg (B 96) über AD Havelland, AD Werder, AD Potsdam und AD Nuthetal über Schönefelder Kreuz (A 13), AD Spreeau (A 12) und AD Barnim (A 11) bis AD Kreuz Oranienburg (B 96)"
+   ]
+  },
+  "new": {
+   "table": 1,
+   "row": 10,
+   "cells": [
+    "A 10",
+    "von AD Kreuz Oranienburg (B 96) über AD Havelland, AD Werder, AD Potsdam und AD Nuthetal über Schönefelder Kreuz (A 13), und AD Spreeau (A 12) und AD Barnim (A 11) bis AD Kreuz Oranienburg (B 96)"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "autobahn",
+  "section": "Bundesautobahnen",
+  "old": {
+   "table": 1,
+   "row": 14,
+   "cells": [
+    "A 14",
+    "von B 105 (Hornstorf) bis LG Mecklenburg-Vorpommern/Brandenburg und von AK Magdeburg bis AD Nossen"
+   ]
+  },
+  "new": {
+   "table": 1,
+   "row": 14,
+   "cells": [
+    "A 14",
+    "von B 105 (Hornstorf) bis AS Karstädt und von AK Magdeburg bis AD Nossen"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "autobahn",
+  "section": "Bundesautobahnen",
+  "old": {
+   "table": 1,
+   "row": 19,
+   "cells": [
+    "A 21",
+    "von AD Bargteheide bis AS Nettelsee"
+   ]
+  },
+  "new": {
+   "table": 1,
+   "row": 19,
+   "cells": [
+    "A 21",
+    "von AD Bargteheide bis AS Preetz"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "autobahn",
+  "section": "Bundesautobahnen",
+  "old": {
+   "table": 1,
+   "row": 41,
+   "cells": [
+    "A 49",
+    "von AK Kassel-Mitte (A 7) bis AS Gudensberg"
+   ]
+  },
+  "new": {
+   "table": 1,
+   "row": 41,
+   "cells": [
+    "A 49",
+    "von AK Kassel-Mitte (A 7) bis Ohmtal-Dreieck (A 5)"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "autobahn",
+  "section": "Bundesautobahnen",
+  "old": {
+   "table": 1,
+   "row": 53,
+   "cells": [
+    "A 71",
+    "von AS Artern/Thüringen bis AD Werntal (A 70)"
+   ]
+  },
+  "new": {
+   "table": 1,
+   "row": 53,
+   "cells": [
+    "A 71",
+    "von AD Südharz (A 38) bis AD Werntal (A 70)"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "autobahn",
+  "section": "Bundesautobahnen",
+  "old": {
+   "table": 1,
+   "row": 77,
+   "cells": [
+    "A 448",
+    "von AD Bochum-West bis AS Bochum Wiemelhausen/Anschluss L 705 (bei km 4,6 nahe AK Bochum-Süd) und von AS Altenbochum bis AK Dortmund/Witten"
+   ]
+  },
+  "new": {
+   "table": 1,
+   "row": 77,
+   "cells": [
+    "A 448",
+    "von AD Bochum-West bis AK Dortmund/Witten"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "autobahn",
+  "section": "Bundesautobahnen",
+  "new": {
+   "table": 1,
+   "row": 103,
+   "cells": [
+    "A 864",
+    "Dreieck Bad Dürrheim mit BAB 81 bis zum Anschluss an die B 27 bei Donaueschingen"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "bundesstrasse",
+  "section": "Bundesstraßen",
+  "old": {
+   "table": 2,
+   "row": 5,
+   "cells": [
+    "B5 (Bergedorfer Straße)",
+    "von AS Hamburg-Billstedt-Markt bis AS Hamburg-Billstedt"
+   ]
+  },
+  "new": {
+   "table": 2,
+   "row": 5,
+   "cells": [
+    "B 5 (Bergedorfer Straße)",
+    "von AS Hamburg-Billstedt-Markt bis AS Hamburg-Billstedt"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "bundesstrasse",
+  "section": "Bundesstraßen",
+  "old": {
+   "table": 2,
+   "row": 7,
+   "cells": [
+    "B 8",
+    "von LG Nordrhein-Westfalen/Rheinland-Pfalz bis B 256, von Einmündung Hubertusstraße, 57614 Wahlrod bis B 413 (57629 Höchstenbach) von AS Maintal-Bischofsheim (A 66) bis Anschluss A 661 (Ratswegkreisel-Ratsweg Richtung Bad Homburg), 60314 Frankfurt am Main, von A 3 (AS Aschaffenburg-West) bis Stadtgrenze Aschaffenburg (Ausfahrt Strietwald) und von Langenzenn (St 2252) bis Fürth (FÜs 2/Ortsgrenze Fürth)"
+   ]
+  },
+  "new": {
+   "table": 2,
+   "row": 7,
+   "cells": [
+    "B 8",
+    "von LG Nordrhein-Westfalen/Rheinland-Pfalz bis B 256, von Einmündung Hubertusstraße, 57614 Wahlrod bis B 413 (57629 Höchstenbach), von AS Maintal-Bischofsheim (A 66) bis Anschluss A 661 (Ratswegkreisel-Ratsweg Richtung Bad Homburg), 60314 Frankfurt am Main, von A 3 (AS Aschaffenburg-West) bis Stadtgrenze Aschaffenburg (Ausfahrt Strietwald) und von Langenzenn (St 2252) bis Fürth (FÜs 2/Ortsgrenze Fürth)"
+   ]
+  }
+ },
+ {
+  "type": "removed",
+  "kind": "bundesstrasse",
+  "section": "Bundesstraßen",
+  "old": {
+   "table": 2,
+   "row": 11,
+   "cells": [
+    "B 13 (A 995)",
+    "von AS München-Giesing bis AS Sauerlach"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "bundesstrasse",
+  "section": "Bundesstraßen",
+  "old": {
+   "table": 2,
+   "row": 14,
+   "cells": [
+    "B 16",
+    "von A9 (AS Manching) bis Kreuz B 2/B 16 (Anschluss an B 2 aus bzw. zurück in Fahrtrichtung Neuburg an der Donau) und weiter bis AS Gewerbegebiet Riedlingen (Südspange)"
+   ]
+  },
+  "new": {
+   "table": 2,
+   "row": 13,
+   "cells": [
+    "B 16",
+    "von A 9 (AS Manching) bis Kreuz B 2/B 16 (Anschluss an B 2 aus bzw. zurück in Fahrtrichtung Neuburg an der Donau) und weiter bis AS Gewerbegebiet Riedlingen (Südspange)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "bundesstrasse",
+  "section": "Bundesstraßen",
+  "old": {
+   "table": 2,
+   "row": 22,
+   "cells": [
+    "B 30",
+    "von LG Baden-Württemberg/Bayern (Wiblingen/Neu-Ulm) bis AD Neu-Ulm (B 28) von LG Bayern/Baden-Württemberg bis Anschluss Biberach/Jordanbad"
+   ]
+  },
+  "new": {
+   "table": 2,
+   "row": 21,
+   "cells": [
+    "B 30",
+    "von LG Baden-Württemberg/Bayern (Wiblingen/Neu-Ulm) bis AD Neu-Ulm (B 28), von LG Bayern/Baden-Württemberg bis Anschluss Biberach/Jordanbad"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "bundesstrasse",
+  "section": "Bundesstraßen",
+  "old": {
+   "table": 2,
+   "row": 24,
+   "cells": [
+    "B 35",
+    "von B 9 bis LG Rheinland-Pfalz/Baden-Württemberg"
+   ]
+  },
+  "new": {
+   "table": 2,
+   "row": 23,
+   "cells": [
+    "B 35",
+    "von B 9 bis LG Rheinland-Pfalz Baden-Württemberg"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "bundesstrasse",
+  "section": "Bundesstraßen",
+  "old": {
+   "table": 2,
+   "row": 36,
+   "cells": [
+    "B 50",
+    "von A 60 (AK Wittlich) bis KVP 54518 Platten und von A 61 (AS Rheinböllen) bis L 182 (55483 Lautzenhausen)"
+   ]
+  },
+  "new": {
+   "table": 2,
+   "row": 35,
+   "cells": [
+    "B 50",
+    "von A 60 (AK Wittlich) bis Abzweig B 327 (54497 Morbach-Hinzerath) und von A 61 (AS Rheinböllen) bis Übergang zur B 327 (55483 Hirschfeld (Hunsrück))"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "bundesstrasse",
+  "section": "Bundesstraßen",
+  "old": {
+   "table": 2,
+   "row": 38,
+   "cells": [
+    "B 62",
+    "von AS Niederaula/A 7 bis Anschluss Industriestraße, 36272 Niederaula, von AS Friedewald/A 4 bis Anschluss Gottfried-Schenker-Straße, 36289 Friedewald von Bahnhofstraße, 57584 Scheuerfeld bis LG Hessen/Rheinland-Pfalz"
+   ]
+  },
+  "new": {
+   "table": 2,
+   "row": 37,
+   "cells": [
+    "B 62",
+    "von AS Niederaula/A 7 bis Anschluss Industriestraße, 36272 Niederaula, von AS Friedewald/A 4 bis Anschluss Gottfried-Schenker-Straße, 36289 Friedewald, von Bahnhofstraße, 57584 Scheuerfeld bis LG Hessen/Rheinland-Pfalz"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "bundesstrasse",
+  "section": "Bundesstraßen",
+  "old": {
+   "table": 2,
+   "row": 71,
+   "cells": [
+    "B 255",
+    "von A3 (AS Montabaur) bis Übergang B 49 (56410 Montabaur)"
+   ]
+  },
+  "new": {
+   "table": 2,
+   "row": 70,
+   "cells": [
+    "B 255",
+    "von A 3 (AS Montabaur) bis Übergang B 49 (56410 Montabaur)"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "bundesstrasse",
+  "section": "Bundesstraßen",
+  "new": {
+   "table": 2,
+   "row": 75,
+   "cells": [
+    "B 269",
+    "von Abzweig B 327 (54497 Morbach) bis Abzweig Bischofsdhroner Straße, 54497 Morbach"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "bundesstrasse",
+  "section": "Bundesstraßen",
+  "new": {
+   "table": 2,
+   "row": 77,
+   "cells": [
+    "B 271",
+    "von A 61 (AS Alzey) bis Karl-Heinz-Kipp-Straße, 55262 Alzey"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "bundesstrasse",
+  "section": "Bundesstraßen",
+  "old": {
+   "table": 2,
+   "row": 87,
+   "cells": [
+    "B 327",
+    "von B 9 (56075 Koblenz) bis B 42 (56076 Koblenz)"
+   ]
+  },
+  "new": {
+   "table": 2,
+   "row": 88,
+   "cells": [
+    "B 327",
+    "von B 9 (56075 Koblenz) bis B 42 (56076 Koblenz) und von Abzweig Hans-Georg-Mettler-Straße, 54497 Morbach bis Übergang B 50 (55483 Hirschfeld (Hunsrück))"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "bundesstrasse",
+  "section": "Bundesstraßen",
+  "old": {
+   "table": 2,
+   "row": 89,
+   "cells": [
+    "B 404",
+    "von A 21, AS Wankendorf, bis Stadtgrenze Kiel"
+   ]
+  },
+  "new": {
+   "table": 2,
+   "row": 90,
+   "cells": [
+    "B 404",
+    "von A 21, AS Preetz, bis Stadtgrenze Kiel"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "bundesstrasse",
+  "section": "Bundesstraßen",
+  "old": {
+   "table": 2,
+   "row": 90,
+   "cells": [
+    "B 410",
+    "von A1 (AS Gerolstein) bis L 29 (Lindenstraße, 54568 Gerolstein)"
+   ]
+  },
+  "new": {
+   "table": 2,
+   "row": 91,
+   "cells": [
+    "B 410",
+    "von A 1 (AS Gerolstein) bis L 29 (Lindenstraße, 54568 Gerolstein)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 7,
+   "cells": [
+    "",
+    "von A 6 Ausfahrt 24 Mannheim Sandhofen, B 44 Richtung Sandhofen Waldhof/Hafen, Bürstadter Straße bis Priebuser Straße, in 68302 Mannheim"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 7,
+   "cells": [
+    "",
+    "von A 6 Ausfahrt 24 Mannheim Sandhofen, B 44 Richtung Sandhofen/Waldhof/Hafen, Bürstadter Straße bis Priebuser Straße, in 68302 Mannheim"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 9,
+   "cells": [
+    "",
+    "AK Böblingen-Hulb (Ausfahrt 24), B 464, AS Sindelfingen-West, L1183 Calwer Straße, Gottlieb-Daimler-Straße, Benzstraße, in 71063 Sindelfingen"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 9,
+   "cells": [
+    "",
+    "AK Böblingen-Hulb (Ausfahrt 24), B 464, AS Sindelfingen-West, L 1183 Calwer Straße, Gottlieb-Daimler-Straße, Benzstraße, in 71063 Sindelfingen"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 25,
+   "cells": [
+    "",
+    "Schickardstraße, in 71034 Böblingen K 1077 Herrenberger Straße, AS Böblingen-Süd, B 464, AS Sindelfingen-West, L 1183 Calwer Straße, Benzstraße, in 71063 Sindelfingen"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 25,
+   "cells": [
+    "",
+    "Schickardstraße, in 71034 Böblingen, K 1077 Herrenberger Straße, AS Böblingen-Süd, B 464, AS Sindelfingen-West, L 1183 Calwer Straße, Benzstraße, in 71063 Sindelfingen"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 36,
+   "cells": [
+    "",
+    "Werk Rastatt Tor 1, in 76437 Rastatt Wilhelm-Busch-Straße, L 77a, B 462, AS 49 (Rastatt-Nord)"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 36,
+   "cells": [
+    "",
+    "Werk Rastatt Tor 1, in 76437 Rastatt, Wilhelm-Busch-Straße, L 77a, B 462, AS 49 (Rastatt-Nord)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 48,
+   "cells": [
+    "",
+    "Werk Rastatt Tor 7, in 76437 Rastatt K 3769, Wilhelm-Busch-Straße (L 77), L 77a, B 462, K 3714, Uchtweide, Nassenackerstraße, Kuppenheimer Straße, K 3713, L 67 Im Hardrain, in 76456 Kuppenheim"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 48,
+   "cells": [
+    "",
+    "Werk Rastatt Tor 7, in 76437 Rastatt, K 3769, Wilhelm-Busch-Straße (L 77), L 77a, B 462, K 3714, Uchtweide, Nassenackerstraße, Kuppenheimer Straße, K 3713, L 67, Im Hardrain, in 76456 Kuppenheim"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 53,
+   "cells": [
+    "",
+    "AS 49 Rastatt-Nord Richtung Rastatt/Ötigheim, B 462, B 3, Durmersheimer Straße (L 608), Daimlerstraße, Thomas-Dachser Straße 1, in 76316 Malsch"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 53,
+   "cells": [
+    "",
+    "AS 49 Rastatt-Nord Richtung Rastatt/Ötigheim, B 462, B 3, Durmersheimer Straße (L 608), Daimlerstraße, Thomas-Dachser-Straße 1, in 76316 Malsch"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 55,
+   "cells": [
+    "",
+    "A 5 Abfahrt Karlsruhe-Süd, B 3, Durmersheimer Straße (L 608), Daimlerstraße, Thomas-Dachser Straße 1, in 76316 Malsch"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 55,
+   "cells": [
+    "",
+    "A 5 Abfahrt Karlsruhe-Süd, B 3, Durmersheimer Straße (L 608), Daimlerstraße, Thomas-Dachser-Straße 1, in 76316 Malsch"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 68,
+   "cells": [
+    "",
+    "Magirusstraße 4 – 10, in 89129 Langenau, L 1079, Oberes Feld (L 1070) AS Langenau A 7"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 68,
+   "cells": [
+    "",
+    "Magirusstraße 4 – 10, in 89129 Langenau, L 1079, Oberes Feld (L 1070), AS Langenau A 7"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 82,
+   "cells": [
+    "",
+    "A81, AS 23 (Böblingen/Sindelfingen), Wolfgang-Brumme-Allee, Rudolf-Diesel-Straße, Käsbrünnlestraße, Mercedes-Benz Tor 1, 71063 Sindelfingen"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 82,
+   "cells": [
+    "",
+    "A 81, AS 23 (Böblingen/Sindelfingen), Wolfgang-Brumme-Allee, Rudolf-Diesel-Straße, Käsbrünnlestraße, Mercedes-Benz Tor 1, 71063 Sindelfingen"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 88,
+   "cells": [
+    "",
+    "Adestraße 48 – 54 Stuttgart, Porschestraße, Stammheimer Straße, Adestraße, B 10, B 27, B 27 a, Kornwestheimer Straße/L 1143, L 1143, Sigelstraße 53, in 70806 Kornwestheim"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 88,
+   "cells": [
+    "",
+    "Adestraße 48 – 54 Stuttgart, Porschestraße, Stammheimer Straße, Adestraße, B 10, B 27, B 27a, Kornwestheimer Straße/L 1143, L 1143, Sigelstraße 53, in 70806 Kornwestheim"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 138,
+   "cells": [
+    "",
+    "A 8 bei Ausfahrt 63 Ulm-Ost auf L 1079 Richtung Ulm, dann rechts auf K9915, rechts in Albstraße bis Albstraße 92, in 89081 Ulm"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 138,
+   "cells": [
+    "",
+    "A 8 bei Ausfahrt 63 Ulm-Ost auf L 1079 Richtung Ulm, dann rechts auf K 9915, rechts in Albstraße bis Albstraße 92, in 89081 Ulm"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 140,
+   "cells": [
+    "",
+    "von A8 bei Ausfahrt 54 (Esslingen) auf L 1202, Esslinger Straße, Plieninger Straße, L 1204/L 1209, L 1204, K 1269, Plieninger Straße 56, in 73760 Ostfildern"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 140,
+   "cells": [
+    "",
+    "von A 8 bei Ausfahrt 54 (Esslingen) auf L 1202, Esslinger Straße, Plieninger Straße, L 1204/L 1209, L 1204, K 1269, Plieninger Straße 56, in 73760 Ostfildern"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 142,
+   "cells": [
+    "",
+    "von A 8 bei Ausfahrt 52a – 52b, Nord-Süd-Straße, Maybachstraße, bis Benzstraße 11, in 70771 Leinfelden – Echterdingen"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 142,
+   "cells": [
+    "",
+    "von A 8 bei Ausfahrt 52a – 52b, Nord-Süd-Straße, Maybachstraße, bis Benzstraße 11, in 70771 Leinfelden-Echterdingen"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 158,
+   "cells": [
+    "",
+    "A5 AS 57a Ettenheim, auf L 103 Kreisverkehr erste Ausfahrt in Nikola-Tesla-Straße, rechts in Rudolf-Hell-Straße in 77955 Ettenheim"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 158,
+   "cells": [
+    "",
+    "A 5 AS 57a Ettenheim, auf L 103 Kreisverkehr erste Ausfahrt in Nikola-Tesla-Straße, rechts in Rudolf-Hell-Straße in 77955 Ettenheim"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 162,
+   "cells": [
+    "",
+    "A 6 AS Mannheim Brühl/Rheinau, auf B 36 bis Ausfahrt Hafen/Rheinau-Süd, auf Schwetzinger Landstraße, rechts in Rheinaustraße, bis Kreuzung Düsseldorfer Straße, links in Düsseldorfer Straße bis Nummer 1-7 in 68219 Mannheim-Rheinau"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 162,
+   "cells": [
+    "",
+    "A 6 AS Mannheim Brühl/Rheinau, auf B 36 bis Ausfahrt Hafen/Rheinau-Süd, auf Schwetzinger Landstraße, rechts in Rheinaustraße, bis Kreuzung Düsseldorfer Straße, links in Düsseldorfer Straße bis Nummer 1 – 7 in 68219 Mannheim-Rheinau"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 163,
+   "cells": [
+    "",
+    "Düsseldorfer Straße 1-7 in 68219 Mannheim-Rheinau bis Kreuzung Rheinaustraße, rechts in Rheinaustraße, gerade über Kreuzung Schwetzinger Landstraße auf B 36, B 36 bis A 6 AS Mannheim Brühl/Rheinau"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 163,
+   "cells": [
+    "",
+    "Düsseldorfer Straße 1 – 7 in 68219 Mannheim-Rheinau bis Kreuzung Rheinaustraße, rechts in Rheinaustraße, gerade über Kreuzung Schwetzinger Landstraße auf B 36, B 36 bis A 6 AS Mannheim Brühl/Rheinau"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 164,
+   "cells": [
+    "",
+    "A 5 AS Karlsruhe Süd, auf B 3, rechts in Schleife um auf B 3 zu bleiben bis Kreuzung L 607, rechts auf L607, weiter auf Rudolf-Plank-Straße, links in Einsteinstraße, links in Zeppelinstraße, bis Zeppelinstraße 21 in 76275 Ettlingen"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 164,
+   "cells": [
+    "",
+    "A 5 AS Karlsruhe Süd, auf B 3, rechts in Schleife um auf B 3 zu bleiben bis Kreuzung L 607, rechts auf L 607, weiter auf Rudolf-Plank-Straße, links in Einsteinstraße, links in Zeppelinstraße, bis Zeppelinstraße 21 in 76275 Ettlingen"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 165,
+   "cells": [
+    "",
+    "Zeppelinstraße 21 in 76275 Ettlingen, rechts in Einsteinstraße, bis Rudolf-Plank-Straße, rechts in Rudolf-Plank-Straße, bis Anschlusstelle B 3, rechts auf B 3, weiter bis A 5 AS Karlsruhe Süd"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 165,
+   "cells": [
+    "",
+    "Zeppelinstraße 21 in 76275 Ettlingen, rechts in Einsteinstraße, bis Rudolf-Plank-Straße, rechts in Rudolf-Plank-Straße, bis Anschlussstelle B 3, rechts auf B 3, weiter bis A 5 AS Karlsruhe Süd"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 167,
+   "cells": [
+    "",
+    "Siemenstraße 5 in 76275 Ettlingen, links auf Hertzstraße, bis Kreisverkehr, erste Ausfahrt auf Rudolf-Planck-Straße, bis Anschlusstelle B 3, rechts auf B 3, weiter bis A 5 AS Karlsruhe Süd"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 167,
+   "cells": [
+    "",
+    "Siemensstraße 5 in 76275 Ettlingen, links auf Hertzstraße, bis Kreisverkehr, erste Ausfahrt auf Rudolf-Planck-Straße, bis Anschlussstelle B 3, rechts auf B 3, weiter bis A 5 AS Karlsruhe Süd"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 176,
+   "cells": [
+    "",
+    "A 6 AS Heilbronn/Neckarsulm, auf B 27/Neckarsulmer Straße Richtung Süden, bis Kreuzung Karl-Wüst-Straße, rechts in Karl-Wüst-Straße, gerade über Kreuzung Austraße, links in Salzstraße, bis Salzstraße Nr. 174 in 74076 Heilbronn"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 176,
+   "cells": [
+    "",
+    "A 6 AS Heilbronn/Neckarsulm, auf B 27/Neckarsulmer Straße Richtung Süden, bis Kreuzung Karl-Wüst-Straße, rechts in Karls-Würst-Straße, gerade über Kreuzung Austraße, links in Salzstraße, bis Salzstraße Nr. 174 in 74076 Heilbronn"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 177,
+   "cells": [
+    "",
+    "Salzstraße 174 in 74076 Heilbronn, bis Kreuzung Karl-Wüst-Straße, rechts in Karl-Wüst-Straße, gerade über Kreuzung Austraße, bis Kreuzung B 27/Neckarsulmer Straße, auf B 27/Neckarsulmer Straße bis A 6 AS Heilbronn/Neckarsulm"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 177,
+   "cells": [
+    "",
+    "Salzstraße 174 in 74076 Heilbronn, bis Kreuzung Karls-Wüst-Straße, rechts in Karl-Wüst-Straße, gerade über Kreuzung Austraße, bis Kreuzung B 27/Neckarsulmer Straße, auf B 27/Neckarsulmer Straße bis A 6 AS Heilbronn/Neckarsulm"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 179,
+   "cells": [
+    "",
+    "Buchäckerring 6 in 74806 Bad Rappenau, links auf Buchäckerring bleiben, bis Kreuzung L1107, rechts auf L 1107 bis A 6 AS Bad Rappenau"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 179,
+   "cells": [
+    "",
+    "Buchäckerring 6 in 74806 Bad Rappenau, links auf Buchäckerring bleiben, bis Kreuzung L 1107, rechts auf L 1107 bis A 6 AS Bad Rappenau"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 183,
+   "cells": [
+    "",
+    "Hafenstraße 5 in 74076 Heilbronn, weiter in Albertstraße, rechts auf Karl-Wüst-Straße, gerade über Kreuzung Austraße, bis Kreuzung B27/Neckarsulmer Straße, auf B27/Neckarsulmer Straße bis A6 AS Heilbronn/Neckarsulm"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 183,
+   "cells": [
+    "",
+    "Hafenstraße 5 in 74076 Heilbronn, weiter in Albertstraße, rechts auf Karl-Wüst-Straße, gerade über Kreuzung Austraße, bis Kreuzung B 27/Neckarsulmer Straße, auf B 27/Neckarsulmer Straße bis A 6 AS Heilbronn/Neckarsulm"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 186,
+   "cells": [
+    "",
+    "A 81 AS Neuenstadt am Kocher, auf L1088, bis Kreuzung Wilhelm-Maybach-Straße, rechts in Wilhelm-Maybach-Straße in 74196 Neuenstadt am Kocher"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 186,
+   "cells": [
+    "",
+    "A 81 AS Neuenstadt am Kocher, auf L 1088, bis Kreuzung Wilhelm-Maybach-Straße, rechts in Wilhelm-Maybach-Straße in 74196 Neuenstadt am Kocher"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 187,
+   "cells": [
+    "",
+    "Wilhelm-Maybach-Straße in 74196 Neuenstadt am Kocher, bis Kreuzung L1088, links auf L1088, bis A 81 AS Neuenstadt am Kocher"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 187,
+   "cells": [
+    "",
+    "Wilhelm-Maybach-Straße in 74196 Neuenstadt am Kocher, bis Kreuzung L 1088, links auf L 1088, bis A 81 AS Wilhelm-Maybach-Straße"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 194,
+   "cells": [
+    "",
+    "AS Bruchsal (A5, Ausfahrt 42), B 35 (Richtung Bruchsal), bis Kreuzung B 35, B 35a, L 556 weiter auf B 35, bis Kreuzung Christian-Pähr-Straße, bis Kreisverkehr Industriestraße/John-Deere-Straße, bis John-Deere-Straße Tor 1 Im Falle einer Sperrung auf der Christian-Pährstraße darf weiter über die B 35, L 558 in die John-Deerstraße gefahren werden. Kreisverkehre im Streckenabschnitt dürfen nicht direkt zum Rechts abbiegen genutzt werden, sondern sind einmal zu umrunden."
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 194,
+   "cells": [
+    "",
+    "AS Bruchsal (A 5, Ausfahrt 42), B 35 (Richtung Bruchsal), bis Kreuzung B 35, B 35a, L 556 weiter auf B 35, bis Kreuzung Christian-Pähr-Straße, bis Kreisverkehr Industriestraße/John-Deere-Straße, bis John-Deere-Straße Tor 1 Im Falle einer Sperrung auf der Christian-Pähr-Straße darf weiter über die B 35, L 558 in die John-Deere-Straße gefahren werden. Kreisverkehre im Streckenabschnitt dürfen nicht direkt zum rechts abbiegen genutzt werden, sondern sind einmal zu umrunden."
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 199,
+   "cells": [
+    "",
+    "Werksgelände Robert Bosch, Auf der Breit, K 9659, B10, Auffahrt auf A 5 AS Karlsruhe-Nord"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 199,
+   "cells": [
+    "",
+    "Werksgelände Robert Bosch, Auf der Breit, K 9659, B 10, Auffahrt auf A 5 AS Karlsruhe-Nord"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 200,
+   "cells": [
+    "",
+    "von Kiefernstraße 11 in 76532 Baden-Baden OT Sandweier bis B 3, auf B 3 bis A5 AS 50(Rastatt-Süd) Richtung Karlsruhe"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 200,
+   "cells": [
+    "",
+    "von Kiefernstraße 11 in 76532 Baden-Baden OT Sandweier bis B 3, auf B 3 bis Autobahn-Auffahrt 50 (Rastatt-Süd) Richtung Karlsruhe"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 202,
+   "cells": [
+    "",
+    "von A81 AS 15 (Ludwigsburg-Nord) auf B27 Richtung Bietigheim-Bissingen, links auf Etzelstraße (K1671), rechts auf Laiernstraße bis Laiernstraße 20-24, 74321 Bietigheim-Bissingen"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 202,
+   "cells": [
+    "",
+    "von A 81 AS 15 (Ludwigsburg-Nord) auf B 27 Richtung Bietigheim-Bissingen, links auf Etzelstraße (K 1671), rechts auf Laiernstraße bis Laiernstraße 20 – 24, 74321 Bietigheim-Bissingen"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 203,
+   "cells": [
+    "",
+    "von Laiernstraße 20-24, 74321 Bietigheim-Bissingen links auf Etzelstraße, rechts auf B27 bis AS 15 A81"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 203,
+   "cells": [
+    "",
+    "von Laiernstraße 20 – 24, 74321 Bietigheim-Bissingen links auf Etzelstraße, rechts auf B 27 bis AS 15 A 81"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 204,
+   "cells": [
+    "",
+    "von A5 AS 49 (Rastatt-Nord) auf B 462, Untere Wiesen (K3716), links auf Edekastraße, 76437 Rastatt"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 204,
+   "cells": [
+    "",
+    "von A 5 AS 49 (Rastatt-Nord) auf B 462, Untere Wiesen (K 3716), links auf Edekastraße, 76437 Rastatt"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 205,
+   "cells": [
+    "",
+    "von Edekastraße, 76437 Rastatt rechts auf Untere Wiesen (K3716), auf B462 bis A5 AS 49 (Rastatt-Nord)"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 205,
+   "cells": [
+    "",
+    "von Edekastraße, 76437 Rastatt rechts auf Untere Wiesen (K 3716), auf B 462 bis A 5 AS 49 (Rastatt-Nord)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 206,
+   "cells": [
+    "",
+    "von A 81 AS 10 (Weinsberg) auf B39A, links auf B39, rechts auf Bahnhofstraße (K2113), links in Im Holderbusch, links in Industriestraße (Werksgelände Edeka), 74189 Weinsberg"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 206,
+   "cells": [
+    "",
+    "von A 81 AS 10 (Weinsberg) auf B 39A, links auf B 39, rechts auf Bahnhofstraße (K 2113), links in Im Holderbusch, links in Industriestraße (Werksgelände Edeka), 74189 Weinsberg"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 207,
+   "cells": [
+    "",
+    "Industriestraße (Werksgelände Edeka), 74189 Weinsberg, rechts auf Im Holderbusch, rechts auf Bahnhofstraße (K2113), B39, B39A bis A 81 AS 10 (Weinsberg)"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 207,
+   "cells": [
+    "",
+    "Industriestraße (Werksgelände Edeka), 74189 Weinsberg, rechts auf Im Holderbusch, rechts auf Bahnhofstraße (K 2113), B 39, B 39A bis A 81 AS 10 (Weinsberg)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 208,
+   "cells": [
+    "",
+    "von A 81 AS 10 (Weinsberg) auf B39A, links auf B39, rechts auf Bahnhofstraße (K2113), links in Im Holderbusch, links in Sulmstraße bis Werksgelände Edeka, 74189 Weinsberg"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 208,
+   "cells": [
+    "",
+    "von A 81 AS 10 (Weinsberg) auf B 39A, links auf B 39, rechts auf Bahnhofstraße (K 2113), links in Im Holderbusch, links in Sulmstraße bis Werksgelände Edeka, 74189 Weinsberg"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 209,
+   "cells": [
+    "",
+    "Sulmstraße (Werksgelände Edeka), 74189 Weinsberg, rechts in Im Holderbusch, rechts auf Bahnhofstraße (K2113), B39, B39A bis A 81 AS 10 (Weinsberg)"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 209,
+   "cells": [
+    "",
+    "Sulmstraße (Werksgelände Edeka), 74189 Weinsberg, rechts in Im Holderbusch, rechts auf Bahnhofstraße (K 2113), B 39, B 39A bis A 81 AS 10 (Weinsberg)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 210,
+   "cells": [
+    "",
+    "von A 81 AS 10 (Weinsberg) auf B39A, links auf B39, rechts auf Bahnhofstraße (K2113), links in Edekastraße, links in Schillerstraße, rechts in Im Holderbusch, links in Sulmstraße bis Werksgelände Edeka, 74189 Weinsberg"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 210,
+   "cells": [
+    "",
+    "von A 81 AS 10 (Weinsberg) auf B 39A, links auf B 39, rechts auf Bahnhofstraße (K 2113), links in Edekastraße, links in Schillerstraße, rechts in Im Holderbusch, links in Sulmstraße bis Werksgelände Edeka, 74189 Weinsberg"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 211,
+   "cells": [
+    "",
+    "Sulmstraße Werksgelände Edeka, 74189 Weinsberg, rechts in Im Holderbusch, links in Schillerstraße, rechts in Edekastraße, rechts auf Bahnhofstraße (K2113), B39, B39A bis A 81 AS 10 (Weinsberg)"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 211,
+   "cells": [
+    "",
+    "Sulmstraße Werksgelände Edeka, 74189 Weinsberg, rechts in Im Holderbusch, links in Schillerstraße, rechts in Edekastraße, rechts auf Bahnhofstraße (K 2113), B 39, B 39A bis A 81 AS 10 (Weinsberg)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 212,
+   "cells": [
+    "",
+    "von A61 AS 64 (Hockenheim) auf L722 Richtung Speyer, weiter auf B39 bis LG Baden-Württemberg/Rheinland-Pfalz"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 212,
+   "cells": [
+    "",
+    "von A 61 AS 64 (Hockenheim) auf L 722 Richtung Speyer, weiter auf B 39 bis LG Baden-Württemberg/Rheinland-Pfalz"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 213,
+   "cells": [
+    "",
+    "von LG Baden-Württemberg/Rheinland-Pfalz auf B39, weiter auf L722 bis A61 AS 64 (Hockenheim)"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 213,
+   "cells": [
+    "",
+    "von LG Baden-Württemberg/Rheinland-Pfalz auf B 39, weiter auf L 722 bis A 61 AS 64 (Hockenheim)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 214,
+   "cells": [
+    "",
+    "von A96 AK 9 (Leutkirch West) auf B465 Richtung Leutkirch, links auf Auf der Heid bis Auf der Heid 8, 88299 Leutkirch"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 214,
+   "cells": [
+    "",
+    "von A 96 AK 9 (Leutkirch West) auf B 465 Richtung Leutkirch, links auf Auf der Heid bis Auf der Heid 8, 88299 Leutkirch"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 215,
+   "cells": [
+    "",
+    "Auf der Heid 8, 88299 Leutkirch, rechts auf B465 bis A96 AK 9 (Leutkirch West)"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 215,
+   "cells": [
+    "",
+    "Auf der Heid 8, 88299 Leutkirch, rechts auf B 465 bis A 96 AK 9 (Leutkirch West)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 216,
+   "cells": [
+    "",
+    "von A8 AS Ulm Nord im KVP Süd in Eiselauer Weg bis KVP Nord, Ausfahrt in Himmelweiler, rechts in Otto-Lilienthal-Straße bis Otto-Lilienthal-Straße 11, 89160 Dornstadt"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 216,
+   "cells": [
+    "",
+    "von A 8 AS Ulm Nord im KVP Süd in Eiselauer Weg bis KVP Nord, Ausfahrt in Himmelweiler, rechts in Otto-Lilienthal-Straße bis Otto-Lilienthal-Straße 11, 89160 Dornstadt"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 217,
+   "cells": [
+    "",
+    "Otto-Lilienthal-Straße 11, 89160 Dornstadt links in Himmelweiler bis KVP Nord in Eiselauer Weg bis KVP Süd auf A8 AS Ulm Nord"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 217,
+   "cells": [
+    "",
+    "Otto-Lilienthal-Straße 11, 89160 Dornstadt links in Himmelweiler bis KVP Nord in Eiselauer Weg bis KVP Süd auf A 8 AS Ulm Nord"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 218,
+   "cells": [
+    "",
+    "von A5 AS 49 (Rastatt-Nord) auf B462 Richtung Kuppenheim, rechts auf L67, rechts auf Mercedesstraße bis Mercedesstraße 1, 76456 Kuppenheim"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 218,
+   "cells": [
+    "",
+    "von A 5 AS 49 (Rastatt-Nord) auf B 462 Richtung Kuppenheim, rechts auf L 67, rechts auf Mercedesstraße bis Mercedesstraße 1, 76456 Kuppenheim"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 219,
+   "cells": [
+    "",
+    "von Mercedesstraße 1, 76456 Kuppenheim links auf L67 weiter auf B462 Richtung Rastatt bis A5 AS 49 (Rastatt-Nord)"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 219,
+   "cells": [
+    "",
+    "von Mercedesstraße 1, 76456 Kuppenheim links auf L 67 weiter auf B 462 Richtung Rastatt bis A 5 AS 49 (Rastatt-Nord)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 220,
+   "cells": [
+    "",
+    "von A81 AS Stuttgart-Zuffenhausen auf B10, bis Abfahrt Schwieberdinger Straße, Schwieberdinger Straße bis Kreuzung Nordseestraße, rechts in Nordseestraße, bis Kreuzung Otto-Dürr-Straße, links in Otto-Dürr-Straße, 70435 Stuttgart-Zuffenhausen"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 220,
+   "cells": [
+    "",
+    "von A 81 AS Stuttgart-Zuffenhausen auf B 10, bis Abfahrt Schwieberdinger Straße, Schwieberdinger Straße bis Kreuzung Nordseestraße, rechts in Nordseestraße, bis Kreuzung Otto-Dürr-Straße, links in Otto-Dürr-Straße, 70435 Stuttgart-Zuffenhausen"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 221,
+   "cells": [
+    "",
+    "Otto-Dürr-Straße, 70435 Stuttgart-Zuffenhausen, rechts in Nordseestraße, bis Kreuzung Schwieberdinger Straße, links in Schwieberdinger Straße, gerade über Kreuzung Korntaler Straße, weiter auf B10, bis A81 AS Stuttgart-Zuffenhausen"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 221,
+   "cells": [
+    "",
+    "Otto-Dürr-Straße, 70435 Stuttgart-Zuffenhausen, rechts in Nordseestraße, bis Kreuzung Schwieberdinger Straße, links in Schwieberdinger Straße, gerade über Kreuzung Korntaler Straße, weiter auf B 10, bis A 81 AS Stuttgart-Zuffenhausen"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 222,
+   "cells": [
+    "",
+    "von A5 AS 48 (Karlsruhe-Süd) auf L605, weiter auf Südtangente K9657, weiter auf B10 bis LG Baden-Württemberg/Rheinland-Pfalz (Rheinbrücke)"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 222,
+   "cells": [
+    "",
+    "von A 5 AS 48 (Karlsruhe-Süd) auf L 605, weiter auf Südtangente K 9657, weiter auf B 10 bis LG Baden-Württemberg/Rheinland-Pfalz (Rheinbrücke)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 223,
+   "cells": [
+    "",
+    "von LG Baden-Württemberg/Rheinland-Pfalz (Rheinbrücke) auf B10, weiter auf Südtangente K9657, weiter auf L605 bis A5 AS 48 (Karlsruhe-Süd)"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 223,
+   "cells": [
+    "",
+    "von LG Baden-Württemberg/Rheinland-Pfalz (Rheinbrücke) auf B 10, weiter auf Südtangente K 9657, weiter auf L 605 bis A 5 AS 48 (Karlsruhe-Süd)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 225,
+   "cells": [
+    "",
+    "von Chemnitzer Straße 11 in 68309 Mannheim rechts in Magdeburger Straße, weiter auf Magdeburger Straße bis B38, auf B38 bis LG Hessen/Baden-Württemberg"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 225,
+   "cells": [
+    "",
+    "von Chemnitzer Straße 11 in 68309 Mannheim rechts in Magdeburger Straße, weiter auf Magdeburger Straße bis B 38, auf B 38 bis LG Hessen/Baden-Württemberg"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 226,
+   "cells": [
+    "",
+    "von A81 AS 14 (Pleidelsheim) auf Marbacher Straße Richtung Murr, weiter auf Bietigheimer Straße, rechts in Robert-Bosch-Straße, links in Carl-Benz-Straße, links in Ferdinand-Porsche-Straße, bis Ferdinand-Porsche-Straße 6, 71711 Murr"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 226,
+   "cells": [
+    "",
+    "von A 81 AS 14 (Pleidelsheim) auf Marbacher Straße Richtung Murr, weiter auf Bietigheimer Straße, rechts in Robert-Bosch-Straße, links in Carl-Benz-Straße, links in Ferdinand-Porsche-Straße, bis Ferdinand-Porsche-Straße 6, 71711 Murr"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 227,
+   "cells": [
+    "",
+    "von Ferdinand-Porsche-Straße 6 in 71711 Murr, rechts in Carl-Benz-Straße, rechts in Robert-Bosch-Straße, links in Bietigheimer Straße, weiter auf Marbacher Straße, bis A81 AS 14 (Pleidelsheim)"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 227,
+   "cells": [
+    "",
+    "von Ferdinand-Porsche-Straße 6 in 71711 Murr, rechts in Carl-Benz-Straße, rechts in Robert-Bosch-Straße, links in Bietigheimer Straße, weiter auf Marbacher Straße, bis A 81 AS 14 (Pleidelsheim)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 228,
+   "cells": [
+    "",
+    "von A81 AS 24 (Böblingen-Hulb) auf B464 Richtung Renningen, rechts auf Böblinger Straße, rechts in Dornierstraße, links in Junkersstraße bis Junkersstraße 1 in 71034 Böblingen"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 228,
+   "cells": [
+    "",
+    "von A 81 AS 24 (Böblingen-Hulb) auf B 464 Richtung Renningen, rechts auf Böblinger Straße, rechts in Dornierstraße, links in Junkersstraße bis Junkersstraße 1 in 71034 Böblingen"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 229,
+   "cells": [
+    "",
+    "von Junkersstraße 1 in 71034 Böblingen, rechts in Dornierstraße, links in Böblinger Straße, auf B464 Richtung Holzgerlingen, bis A81 AS 24 (Böblingen-Hulb)"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 229,
+   "cells": [
+    "",
+    "von Junkersstraße 1 in 71034 Böblingen, rechts in Dornierstraße, links in Böblinger Straße, auf B 464 Richtung Holzgerlingen, bis A 81 AS 24 (Böblingen-Hulb)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 231,
+   "cells": [
+    "",
+    "Sirnauer Brücke 1, 73730 Esslingen am Neckar, Richtung Sirnauer Brücke, auf B10"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 231,
+   "cells": [
+    "",
+    "Sirnauer Brücke 1, 73730 Esslingen am Neckar, Richtung Sirnauer Brücke, auf B 10"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 232,
+   "cells": [
+    "",
+    "von A8 AS 52a (Stuttgart-Möhringen) auf B27 Richtung Tübingen, in Tübingen auf B28 (Reutlinger Straße) Richtung Reutlingen, von B28 abfahren Höhe Jettenburg, bis Kreisverkehr, zweite Ausfahrt in Markwiesenstraße, bis Markwiesenstraße 42, 72760 Reutlingen"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 232,
+   "cells": [
+    "",
+    "von A 8 AS 52a (Stuttgart-Möhringen) auf B27 Richtung Tübingen, in Tübingen auf B 28 (Reutlinger Straße) Richtung Reutlingen, von B28 abfahren Höhe Jettenburg, bis Kreisverkehr, zweite Ausfahrt in Markwiesenstraße, bis Markwiesenstraße 42, 72760 Reutlingen"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 233,
+   "cells": [
+    "",
+    "Markwiesenstraße 42, 72760 Reutlingen, Markwiesenstraße bis Kreisverkehr, erste Ausfahrt auf B28, Richtung Tübingen, in Tübingen auf B27 Richtung Möhringen, auf A8 AS 52a (Stuttgart-Möhringen)"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 233,
+   "cells": [
+    "",
+    "Markwiesenstraße 42, 72760 Reutlingen, Markwiesenstraße bis Kreisverkehr, erste Ausfahrt auf B 28, Richtung Tübingen, in Tübingen auf B 27 Richtung Möhringen, auf A 8 AS 52a (Stuttgart-Möhringen)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 234,
+   "cells": [
+    "",
+    "von A81 AS 15 (Ludwigsburg-Nord) auf B27 Richtung Ludwigsburg, weiter B 27 durch Ludwigsburg, links in Friedrichstraße (L1140) in Richtung in Richtung Remseck am Neckar, weiter auf Ludwigsburger Straße (L1140), weiter auf L 1100 Richtung Neckarrems, weiter auf L1140, rechts in Fellbacher Straße, rechts in Brückenstraße, links in Erlenrainweg, rechts in Bernhardslaicher Weg, links in Öffinger Straße, bis Öffinger Straße 11, 71686 Remseck am Neckar"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 234,
+   "cells": [
+    "",
+    "von A 81 AS 15 (Ludwigsburg-Nord) auf B 27 Richtung Ludwigsburg, weiter B 27 durch Ludwigsburg, links in Friedrichstraße (L 1140) in Richtung in Richtung Remseck am Neckar, weiter auf Ludwigsburger Straße (L 1140), weiter auf L 1100 Richtung Neckarrems, weiter auf L 1140, rechts in Fellbacher Straße, rechts in Brückenstraße, links in Erlenrainweg, rechts in Bernhardslaicher Weg, links in Öffinger Straße, bis Öffinger Straße 11, 71686 Remseck am Neckar"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 235,
+   "cells": [
+    "",
+    "Öffinger Straße 11, 71686 Remseck am Neckar, rechts in Bernhardslaicher Weg, links in Erlenrainweg, rechts in Brückenstraße, links in Fellbacher Straße, links auf L 1140, weiter auf L1100, weiter auf Ludwigsburger Straße (L1140), weiter Friedrichstraße (L1140), rechts auf B 27 bis A81 AS 15 (Ludwigsburg-Nord)"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 235,
+   "cells": [
+    "",
+    "Öffinger Straße 11, 71686 Remseck am Neckar, rechts in Bernhardslaicher Weg, links in Erlenrainweg, rechts in Brückenstraße, links in Fellbacher Straße, links auf L 1140, weiter auf L 1100, weiter auf Ludwigsburger Straße (L 1140), weiter Friedrichstraße (L 1140), rechts auf B 27 bis A 81 AS 15 (Ludwigsburg-Nord)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 236,
+   "cells": [
+    "",
+    "A81 AS 32 (Sulz am Neckar) auf L409 Richtung Sulz am Neckar, im Kreisverkehr dritte Ausfahrt auf K5505 Richtung Wittershausen, rechts in Meboldstraße, rechts in Gottlieb-Daimler-Straße, links in Johannes-Keppler-Straße, links in Hartensteinstraße, 72172 Sulz am Neckar"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 236,
+   "cells": [
+    "",
+    "A 81 AS 32 (Sulz am Neckar) auf L 409 Richtung Sulz am Neckar, im Kreisverkehr dritte Ausfahrt auf K 5505 Richtung Wittershausen, rechts in Meboldstraße, rechts in Gottlieb-Daimler-Straße, links in Johannes-Keppler-Straße, links in Hartensteinstraße, 72172 Sulz am Neckar"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 237,
+   "cells": [
+    "",
+    "von Hartensteinstraße, 72172 Sulz am Neckar, rechts in Johannes-Keppler-Straße, rechts in Gottlieb-Daimler-Straße, links in Meboldstraße, links auf K5505 Richtung Holzhausen, im Kreisverkehr erste Ausfahrt auf L409 bis zur A81 AS 32 (Sulz am Neckar)"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 237,
+   "cells": [
+    "",
+    "von Hartensteinstraße, 72172 Sulz am Neckar, rechts in Johannes-Keppler-Straße, rechts in Gottlieb-Daimler-Straße, links in Meboldstraße, links auf K 5505 Richtung Holzhausen, im Kreisverkehr erste Ausfahrt auf L 409 bis zur A 81 AS 32 (Sulz am Neckar)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 238,
+   "cells": [
+    "",
+    "A81 AS 5 (Boxberg), B 292, links auf Zur Wasserscheide, L514, L514/Friedhofstraße, Windischbucher Straße, Assamstadter Straße, L515/Krautheimer Straße, L515, L 515/Marienplatz, L1025/L515/Gommersdorfer Straße, links in L515/Ginsbacher Straße, links in Uferweg, bis Uferweg 12, 74238 Krautheim"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 238,
+   "cells": [
+    "",
+    "A 81 AS 5 (Boxberg), B 292, links auf Zur Wasserscheide, L 514, L 514/Friedhofstraße, Windischbucher Straße, Assamstadter Straße, L 515/Krautheimer Straße, L 515, L 515/Marienplatz, L 1025/L 515/Gommersdorfer Straße, links in L 515/Ginsbacher Straße, links in Uferweg, bis Uferweg 12, 74238 Krautheim"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 239,
+   "cells": [
+    "",
+    "Uferweg 12, 74238 Krautheim, rechts in L515/Ginsbacher Straße, rechts in L1025/Gommersdorfer Straße, links in L515/Bergstraße, L 515, L515/Krautheimer Straße, Assamstadter Straße, Windischbucher Straße, L514/Friedhofstraße, L514, Zur Wasserscheide, B292, A81 AS 5 (Boxberg)"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 239,
+   "cells": [
+    "",
+    "Uferweg 12, 74238 Krautheim, rechts in L 515/Ginsbacher Straße, rechts in L 1025/Gommersdorfer Straße, links in L515/Bergstraße, L 515, L515/Krautheimer Straße, Assamstadter Straße, Windischbucher Straße, L 514/Friedhofstraße, L 514, Zur Wasserscheide, B 292, A 81 AS 5 (Boxberg)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 240,
+   "cells": [
+    "",
+    "A5 AS 55 (Kreuz Offenburg), L98 in Richtung Goldscheuer bis Kreisverkehr, erste Ausfahrt L75 (Römerstraße), im Kreisverkehr dritte Ausfahrt in Industriestraße, links in Gustav Roos Straße bis Gustav Roos Straße 6 in 77694 Kehl"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 240,
+   "cells": [
+    "",
+    "A 5 AS 55 (Kreuz Offenburg), L 98 in Richtung Goldscheuer bis Kreisverkehr, erste Ausfahrt L75 (Römerstraße), im Kreisverkehr dritte Ausfahrt in Industriestraße, links in Gustav Roos Straße bis Gustav-Roos-Straße 6 in 77694 Kehl"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 241,
+   "cells": [
+    "",
+    "Gustav Roos Straße 6 in 77694 Kehl, rechts in Industriestraße, im Kreisverkehr erste Ausfahrt in Römerstraße, im Kreisverkehr dritte Ausfahrt L98, bis A5 AS 55 (Kreuz Offenburg)"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 241,
+   "cells": [
+    "",
+    "Gustav-Roos-Straße 6 in 77694 Kehl, rechts in Industriestraße, im Kreisverkehr erste Ausfahrt in Römerstraße, im Kreisverkehr dritte Ausfahrt L 98, bis A 5 AS 55 (Kreuz Offenburg)"
+   ]
+  }
+ },
+ {
+  "type": "removed",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 242,
+   "cells": [
+    "",
+    "A81 AS Empfingen, auf der B463 in die Lange Straße zu Edeka Südwest, 72336 Balingen (Rückweg wie Hinweg)"
+   ]
+  }
+ },
+ {
+  "type": "removed",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 243,
+   "cells": [
+    "",
+    "A81 AS Empfingen, auf der B463 in die Lange Straße, Wasserwiesen, Schrötenen, Lange Straße zu Edeka Südwest, 72336 Balingen (Rückweg wie Hinweg) Nur als Umleitungsstrecke"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "new": {
+   "table": 3,
+   "row": 242,
+   "cells": [
+    "",
+    "A 81 AS Empfingen, auf der B 463 in die Lange Straße zu Edeka Südwest, 72336 Balingen"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "new": {
+   "table": 3,
+   "row": 243,
+   "cells": [
+    "",
+    "A 81 AS Empfingen, auf der B 463 in die Lange Straße, Wasserwiesen, Schrötenen, Lange Straße zu Edeka Südwest, 72336 Balingen"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 244,
+   "cells": [
+    "",
+    "A81 AS Empfingen, auf der B463 in die Lange Straße, Wasserwiesen zu Edeka Südwest, 72336 Balingen (Rückweg wie Hinweg)"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 244,
+   "cells": [
+    "",
+    "A 81 AS Empfingen, auf der B463 in die Lange Straße, Wasserwiesen zu Edeka Südwest, 72336 Balingen"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 245,
+   "cells": [
+    "",
+    "A81 AS Empfingen, auf der B463 Wilhelm-Kraut-Straße, Schrötenen, Lange Straße, 72336 Balingen (Rückweg wie Hinweg)"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 245,
+   "cells": [
+    "",
+    "A 81 AS Empfingen, auf der B463 Wilhelm-Kraut-Straße, Schrötenen, Lange Straße, 72336 Balingen"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 246,
+   "cells": [
+    "",
+    "A 5 AS 49 Rastatt-Nord, auf B 462 Richtung Bischweier, links auf Rauentaler Straße (K 3714), rechts in Uchtweide 1, 76476 Bischweier (Rückweg wie Hinweg)"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 246,
+   "cells": [
+    "",
+    "A 5 AS 49 Rastatt-Nord, auf B 462 Richtung Bischweier, links auf Rauentaler Straße (K 3714), rechts in neue Erschließungsstraße ICC West, 76476 Bischweier"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 247,
+   "cells": [
+    "",
+    "von A5 AS 49 (Rastatt Nord) auf B 462 Richtung Gaggenau, links auf K 3737, rechts in Draisstraße, bis Draisstraße 2, 76571 Gaggenau"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 247,
+   "cells": [
+    "",
+    "von A 5 AS 49 (Rastatt Nord) auf B 462 Richtung Gaggenau, links auf K 3737, rechts in Draisstraße, bis Draisstraße 2, 76571 Gaggenau"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 248,
+   "cells": [
+    "",
+    "von Draisstraße 2, 76571 Gaggenau auf Draisstraße, links in K 3737, rechts auf B462 bis A5 AS 49 (Rastatt Nord)"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 248,
+   "cells": [
+    "",
+    "von Draisstraße 2, 76571 Gaggenau auf Draisstraße, links in K 3737, rechts auf B 462 bis A 5 AS 49 (Rastatt Nord)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "old": {
+   "table": 3,
+   "row": 249,
+   "cells": [
+    "",
+    "von A5 AS 49 (Rastatt Nord) auf B462 Richtung Gaggenau, rechts auf L 613 (Berliner Straße), über Berliner Brücke, rechts in Hauptstraße (Mercedes-Benz Werk)"
+   ]
+  },
+  "new": {
+   "table": 3,
+   "row": 249,
+   "cells": [
+    "",
+    "von A 5 AS 49 (Rastatt Nord) auf B462 Richtung Gaggenau, rechts auf L 613 (Berliner Straße), über Berliner Brücke, rechts in Hauptstraße (Mercedes-Benz Werk)"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "new": {
+   "table": 3,
+   "row": 251,
+   "cells": [
+    "",
+    "von A 8 AK Stuttgart-Möhringen auf B 27 in Richtung Schömberg, links auf L 435 Richtung Deilingen, rechts auf Hauptstraße Richtung Wehingen, im Kreisverkehr erste Ausfahrt, links in Siemensstraße bis Siemensstraße 15 in 78564 Wehingen"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "new": {
+   "table": 3,
+   "row": 252,
+   "cells": [
+    "",
+    "von Siemensstraße 15 in 78564 Wehingen in Richtung Norden, rechts auf Siemensstraße bis Kreisverkehr, im Kreisverkehr dritte Ausfahrt in Deilinger Straße/Wehinger Straße Richtung Deilingen, weiter auf Hauptstraße, links auf Lange Straße (L 435) Richtung Schömberg, rechts auf B 27 bis A 8 AK Stuttgart-Möhringen"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "new": {
+   "table": 3,
+   "row": 253,
+   "cells": [
+    "",
+    "von A 8 AS 34 (Rottweil) auf B 462 Richtung Rottweil, rechts auf B 27 Richtung Schömberg, rechts auf L 435 Richtung Deilingen, rechts auf Hauptstraße Richtung Wehingen, im Kreisverkehr erste Ausfahrt, links in Siemensstraße bis Siemensstraße 15 in 78564 Wehingen"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "new": {
+   "table": 3,
+   "row": 254,
+   "cells": [
+    "",
+    "von Siemensstraße 15 in 78564 Wehingen in Richtung Norden, rechts auf Siemensstraße bis Kreisverkehr, im Kreisverkehr dritte Ausfahrt in Deilinger Straße/Wehinger Straße Richtung Deilingen, weiter auf Hauptstraße, links auf Lange Straße (L 435) Richtung Schömberg, links auf B 27 Richtung Rottweil, rechts auf B 462 bis A 81 AS 34 Rottweil"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "new": {
+   "table": 3,
+   "row": 255,
+   "cells": [
+    "",
+    "von A 81 AK 17 (S-Zuffenhausen) auf B 10 Richtung Vaihingen an der Enz, rechts abbiegen auf L 1125, im Kreisverkehr zweite Ausfahrt auf Neue Bahnhofstraße, links abbiegen auf K 1698 Richtung Illingen, links in Kleinglattbacher Straße (K 1697), rechts in Wilhelmstrasse bis Wilhelmstraße 115 in 75428 Illingen"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "new": {
+   "table": 3,
+   "row": 256,
+   "cells": [
+    "",
+    "von Wilhelmstraße 115 in 75428 Illingen links in Wilhelmstraße, links in Kleinglattbacherstraße, rechts auf K 1698, rechts auf Neue Bahnhofstraße im Kreisverkehr erste Ausfahrt auf L 1125, links auf B 10 Richtung Enzweihingen, auf B 10 bis A 81 AK 17 (S-Zuffenhausen)"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "new": {
+   "table": 3,
+   "row": 257,
+   "cells": [
+    "",
+    "von A 6 AS 36 (Mannheim/Schwetzingen) auf B 36 Richtung Rheinau, rechts auf Schwetzinger Landstraße, rechts in Rhenaniastraße, links in Düsseldorfer Straße bis Düsseldorfer Straße 29 in 68219 Mannheim"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "new": {
+   "table": 3,
+   "row": 258,
+   "cells": [
+    "",
+    "von Düsseldorfer Straße 29 in 68219 Mannheim, rechts in Rhenaniastraße, weiter auf B 36 bis A 6 AS 36 (Mannheim/Schwetzingen)"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "new": {
+   "table": 3,
+   "row": 259,
+   "cells": [
+    "",
+    "von Landesgrenze Bayern auf L 264 Richtung Dettingen an der Iller bis Kellmünzer Straße 61 in 88451 Dettingen an der Iller"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "new": {
+   "table": 3,
+   "row": 260,
+   "cells": [
+    "",
+    "von Kellmünzer Straße 61 in 88451 Dettingen an der Iller auf Kellmünzer Straße (L 264) Richtung Kleinkellmünz bis Landesgrenze Bayern"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "new": {
+   "table": 3,
+   "row": 261,
+   "cells": [
+    "",
+    "von A 81 AK 35 (Villingen-Schwenningen) auf B 27 Richtung Schwenningen, auf B 523, im Kreisverkehr dritte Ausfahrt in Auf Herdenen bis Auf Herdenen 33 in 78052 Villingen-Schwenningen"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "new": {
+   "table": 3,
+   "row": 262,
+   "cells": [
+    "",
+    "von Auf Herdenen 33 in 78052 Villingen-Schwenningen links in Auf Herdenen, im Kreisverkehr erste Ausfahrt auf B 523, auf B 27 bis A 81 AK 35 (Villingen-Schwenningen)"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "new": {
+   "table": 3,
+   "row": 263,
+   "cells": [
+    "",
+    "von A 8 AK 52b (Kreuz Stuttgart-Degerloch) auf B 27 Richtung Echterdingen, weiter auf B 312 Richtung Metzingen, weiter auf B 28 Richtung Reutlingen, Abfahrt auf B 312 Richtung Pfullingen, Scheibengipfeltunnel, rechts in Reutlinger Straße (B 464), rechts in Am Südbahnhof, links in Wafiosstraße, links in August-Lämmle-Straße bis August-Lämmle-Straße 16 in 72766 Reutlingen"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "new": {
+   "table": 3,
+   "row": 264,
+   "cells": [
+    "",
+    "von August-Lämmle-Straße 16 in 72766 Reutlingen rechts in Wafiosstraße, rechts in Am Südbahnhof, links in Reutlinger Straße (B 464), Scheibengipfeltunnel, weiter auf B 312, weiter auf B 28 Richtung Metzingen, weiter auf B 312 Richtung Aichtal, weiter auf B 27 bis A 8 AK Stuttgart"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "new": {
+   "table": 3,
+   "row": 265,
+   "cells": [
+    "",
+    "von A 81 AS 17 (Stuttgart-Zuffenhausen) auf B 10 Richtung Zuffenhausen, links auf Korntaler Straße bis Korntaler Straße 197 in 70439 Stuttgart"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "new": {
+   "table": 3,
+   "row": 266,
+   "cells": [
+    "",
+    "von Korntaler Straße 197 in 70439 Stuttgart rechts in Korntaler Straße, links auf B 10 bis A 81 AS 17 (Stuttgart-Zuffenhausen)"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "new": {
+   "table": 3,
+   "row": 267,
+   "cells": [
+    "",
+    "von A 8 AK Stuttgart auf B 27 Richtung Filderstadt bis Ausfahrt Filderstadt-Ost, auf K 1225 Richtung Aichtal, im Kreisverkehr erste Ausfahrt in Hugo-Boss-Strasse bis Hugo-Boss-Strasse 1 – 7 in 70794 Filderstadt"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "new": {
+   "table": 3,
+   "row": 268,
+   "cells": [
+    "",
+    "von Hugo-Boss-Strasse 1 – 7 in 70794 Filderstadt bis Kreisverkehr dritte Ausfahrt auf K 1225, rechts auf B 312, links auf B 27 Richtung Echterdingen bis A 8 AK Stuttgart"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "new": {
+   "table": 3,
+   "row": 269,
+   "cells": [
+    "",
+    "von A 5 AS 54 (Appenweier) auf B 28 Richtung Kehl, rechts auf L 75 Richtung Kehl, weiter auf Hafenstraße im Kreisverkehr erste Ausfahrt in Carl-Benz-Straße, weiter in Oststraße bis Oststraße 6 in 77694 Kehl"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "new": {
+   "table": 3,
+   "row": 270,
+   "cells": [
+    "",
+    "von Oststraße 6 in 77694 Kehl rechts auf Oststraße, weiter in Carl-Benz-Straße, im Kreisverkehr dritte Ausfahrt in Hafenstraße, weiter auf L 75, rechts auf B 28 bis A 5 AS 54 (Appenweier)"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "new": {
+   "table": 3,
+   "row": 271,
+   "cells": [
+    "",
+    "von A 5 AK 62 (Freiburg-Mitte) auf B 31a Richtung Freiburg im Breisgau, abfahren auf Paduaallee, weiter auf Granadaallee, links in Markwaldstraße, im Kreisverkehr dritte Ausfahrt in Bebelstraße, rechts in Blankreutestraße bis Blankreutestraße 6 in 79108 Freiburg im Breisgau"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "new": {
+   "table": 3,
+   "row": 272,
+   "cells": [
+    "",
+    "von Blankreutestraße 6 in 79108 Freiburg im Breisgau rechts auf Blankreutestraße, links in Bebelstraße, im Kreisverkehr erste Ausfahrt in Markwaldstraße, rechts auf Granadaallee, weiter auf Paduaallee, rechts auf B 31a bis A 5 AK 62 (Freiburg-Mitte)"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "new": {
+   "table": 3,
+   "row": 273,
+   "cells": [
+    "",
+    "A 81 AS 14 (Pleidelsheim) auf Marbacher Straße Richtung Murr, weiter auf Bietigheimer Straße, rechts auf L 1100, rechts auf Benninger Straße, weiter auf Ludwigsburger Straße, im Kreisverkehr zweite Ausfahrt in Krautlose, weiter auf L 1138, weiter auf Beihinger Straße, weiter auf Benninger Straße, rechts in Murrer Straße, links in Marbacher Straße bis Marbacher Straße 48 in 71691 Freiberg am Neckar"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "new": {
+   "table": 3,
+   "row": 274,
+   "cells": [
+    "",
+    "von Marbacher Straße 48 in 71691 Freiberg am Neckar, rechts auf Marbacher Straße, rechts in Murrer Straße, links auf Benninger Straße, weiter auf Beihinger Straße, weiter auf L 1138, weiter auf Krautlose, im Kreisverkehr zweite Ausfahrt in Ludwigsburger Straße, weiter auf Benninger Straße, links auf L 1100, links auf Bietigheimer Straße, weiter auf Marbacher Straße bis A 81 AS 14 (Pleidelsheim)"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "new": {
+   "table": 3,
+   "row": 275,
+   "cells": [
+    "",
+    "Hymerring 6 in 97877 Wertheim auf Hymerring, links auf Almosenberg, rechts auf L 2310 in Richtung Bettingen bis zur AS 66 Wertheim/Lengfurt A3"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Baden-Württemberg",
+  "section": "Nachgeordnetes Streckennetz Baden-Württemberg",
+  "new": {
+   "table": 3,
+   "row": 276,
+   "cells": [
+    "",
+    "A 3 AS 66 Wertheim/Lengfurt, rechts auf L2310, links auf Almosenberg, rechts auf Hymerring bis Hymerring 6 in 97877 Wertheim"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Bayern",
+  "section": "Nachgeordnetes Streckennetz Bayern",
+  "old": {
+   "table": 4,
+   "row": 13,
+   "cells": [
+    "B 8 B 299",
+    "von A 73 (AS Feucht) über B 8, B 299, Münchener Ring und Alois-Senefelder-Straße bis Alois-Senefelder-Straße 5, 92318 Neumarkt i.d. OPf."
+   ]
+  },
+  "new": {
+   "table": 4,
+   "row": 13,
+   "cells": [
+    "B 8 B 299",
+    "von A 73 (AS Feucht) über B 8, B 299, Münchener Ring und Alois-Senefelder-Straße bis Alois-Senefelder-Straße 5, 92318 Neumarkt i.d.OPf."
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Bayern",
+  "section": "Nachgeordnetes Streckennetz Bayern",
+  "new": {
+   "table": 4,
+   "row": 21,
+   "cells": [
+    "B 8",
+    "von A 3 (AS Rosenhof) über B 8, St 2660, St 2145, Walhallastraße bis Herbert-Quandt-Allee, 93055 Regensburg"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Bayern",
+  "section": "Nachgeordnetes Streckennetz Bayern",
+  "old": {
+   "table": 4,
+   "row": 23,
+   "cells": [
+    "B 8",
+    "von A3 (AS Aschaffenburg) über B8 (AS Mainaschaff-West), Industriestraße, Im Steinerts und Im Hofgewann bis Im Hofgewann 3+5, 63814 Mainaschaff"
+   ]
+  },
+  "new": {
+   "table": 4,
+   "row": 24,
+   "cells": [
+    "B 8",
+    "von A3 (AS Aschaffenburg) über B8 (AS Mainaschaff-West), Industriestraße, Im Steinerts und Im Hofgewann bis Im Hofgewann 3 + 5, 63814 Mainaschaff"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Bayern",
+  "section": "Nachgeordnetes Streckennetz Bayern",
+  "old": {
+   "table": 4,
+   "row": 25,
+   "cells": [
+    "B 10 St 2509 St 2021",
+    "von A 7 (AS Nersingen) über B 10, St 2509, St 2021 und Gewerbestraße bis Gewerbestraße 6a, 89075 Elchingen"
+   ]
+  },
+  "new": {
+   "table": 4,
+   "row": 26,
+   "cells": [
+    "B 10 St 2509 St 2021",
+    "von A 7 (AS Nersingen) über B 10, St 2509, St 2021 und Gewerbestraße bis Gewerbestraße 6a, 89275 Elchingen"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Bayern",
+  "section": "Nachgeordnetes Streckennetz Bayern",
+  "old": {
+   "table": 4,
+   "row": 26,
+   "cells": [
+    "B 10 St 2509 St 2021",
+    "von A 7 (AS Nersingen) über B 10, St 2509, St 2021 und Glockeraustraße bis Glockeraustraße 20, 89075 Elchingen"
+   ]
+  },
+  "new": {
+   "table": 4,
+   "row": 27,
+   "cells": [
+    "B 10 St 2509 St 2021",
+    "von A 7 (AS Nersingen) über B 10, St 2509, St 2021 und Glockeraustraße bis Glockeraustraße 20, 89275 Elchingen"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Bayern",
+  "section": "Nachgeordnetes Streckennetz Bayern",
+  "old": {
+   "table": 4,
+   "row": 32,
+   "cells": [
+    "B13 St 2342",
+    "von A 92 (AS Unterschleißheim) über B 13, St 2342 (Landshuter Straße) und Ohmstraße bis Ohmstraße 2, 85716 Unterschleißheim"
+   ]
+  },
+  "new": {
+   "table": 4,
+   "row": 33,
+   "cells": [
+    "B 13 St 2342",
+    "von A 92 (AS Unterschleißheim) über B 13, St 2342 (Landshuter Straße) und Ohmstraße bis Ohmstraße 2, 85716 Unterschleißheim"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Bayern",
+  "section": "Nachgeordnetes Streckennetz Bayern",
+  "new": {
+   "table": 4,
+   "row": 48,
+   "cells": [
+    "B 15",
+    "von A 3 (AS Regensburg-Ost) über B 15, Leibnitzstraße, Max-Planck-Straße, Edisonstraße, Obertraublinger Straße, Regensburger Straße und Ernst-Frenzel-Straße bis Edekastraße 1, 93083 Obertraubling"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Bayern",
+  "section": "Nachgeordnetes Streckennetz Bayern",
+  "old": {
+   "table": 4,
+   "row": 121,
+   "cells": [
+    "B 173 St 2197",
+    "von A 73 (AS Lichtenfels-Süd) über B 173, St 2197, Bamberger Straße, Reundorfer Straße bis auf Höhe der 1. Oder 2. Einmündung Rudolf-Diesel-Straße und einschließlich Rudolf-Diesel-Straße, 96215 Lichtenfels"
+   ]
+  },
+  "new": {
+   "table": 4,
+   "row": 123,
+   "cells": [
+    "B 173 St 2197",
+    "von A 73 (AS Lichtenfels-Süd) über B 173, St 2197, Bamberger Straße, Reundorfer Straße bis auf Höhe der 1. oder 2. Einmündung Rudolf-Diesel-Straße und einschließlich Rudolf-Diesel-Straße, 96215 Lichtenfels"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Bayern",
+  "section": "Nachgeordnetes Streckennetz Bayern",
+  "new": {
+   "table": 4,
+   "row": 144,
+   "cells": [
+    "B 533",
+    "von A 3 (AS Hengersberg) über B 533, St 2125 und Kunertstraße bis Kunertstraße 1, 94469 Deggendorf-Seebach"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Bayern",
+  "section": "Nachgeordnetes Streckennetz Bayern",
+  "old": {
+   "table": 4,
+   "row": 155,
+   "cells": [
+    "B 471 St 2345 St 2045",
+    "von A8 (AS Dachau/Fürstenfeldbruck) über B 471, St 2345, St 2045, Fraunhoferstraße und Liebigstraße bis Liebigstraße 18, 82256 Fürstenfeldbruck"
+   ]
+  },
+  "new": {
+   "table": 4,
+   "row": 158,
+   "cells": [
+    "B 471 St 2345 St 2054",
+    "von A8 (AS Dachau/Fürstenfeldbruck) über B 471, St 2345, St 2054, Fraunhoferstraße und Liebigstraße bis Liebigstraße 18, 82256 Fürstenfeldbruck"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Bayern",
+  "section": "Nachgeordnetes Streckennetz Bayern",
+  "old": {
+   "table": 4,
+   "row": 159,
+   "cells": [
+    "B 471",
+    "von A 9 (AS Garching Süd) über B 471, Zeppelinstraße und Dieselstraße bis Dieselstraße 12, 85748 Garching bei München"
+   ]
+  },
+  "new": {
+   "table": 4,
+   "row": 162,
+   "cells": [
+    "B 471",
+    "Von A 9 (AS Garching Süd) über B 471, Zeppelinstraße und Dieselstraße bis Dieselstraße 12, 85748 Garching bei München"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Bayern",
+  "section": "Nachgeordnetes Streckennetz Bayern",
+  "old": {
+   "table": 4,
+   "row": 160,
+   "cells": [
+    "B 471",
+    "von A 9 (AS Garching Süd) über B 471 und Zeppelinstraße bis Zeppelinstraße 39, 85748 Garching bei München"
+   ]
+  },
+  "new": {
+   "table": 4,
+   "row": 163,
+   "cells": [
+    "B 471",
+    "Von A 9 (AS Garching Süd) über B 471 und Zeppelinstraße bis Zeppelinstraße 39, 85748 Garching bei München"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Bayern",
+  "section": "Nachgeordnetes Streckennetz Bayern",
+  "old": {
+   "table": 4,
+   "row": 180,
+   "cells": [
+    "St 2045",
+    "von A9 (AS Pfaffenhofen/Ilm) über St 2045 und Carl-Benz-Straße bis Carl-Benz-Straße 3, 85301 Schweitenkirchen"
+   ]
+  },
+  "new": {
+   "table": 4,
+   "row": 183,
+   "cells": [
+    "St 2045",
+    "von A 9 (AS Pfaffenhofen/Ilm) über St 2045 und Carl-Benz-Straße bis Carl-Benz-Straße 3, 85301 Schweitenkirchen"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Bayern",
+  "section": "Nachgeordnetes Streckennetz Bayern",
+  "old": {
+   "table": 4,
+   "row": 195,
+   "cells": [
+    "St 2082",
+    "von A 99 (AS Kirchheim) über St 2082 und Eichendorffstraße bis Eichendorffstraße Postfrachtzentrum, 85609 Aschheim"
+   ]
+  },
+  "new": {
+   "table": 4,
+   "row": 198,
+   "cells": [
+    "St 2082",
+    "von A 99 (AS Kirchheim) über St 2082 und Eichendorffstraße bis Eichendorffstraße Postfrachtzentrum 85609 Aschheim"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Bayern",
+  "section": "Nachgeordnetes Streckennetz Bayern",
+  "old": {
+   "table": 4,
+   "row": 198,
+   "cells": [
+    "St 2095",
+    "von A 8 (AS Bergen) über St 2095, Adelholzener Straße und St.-Primus-Straße bis St.-Primus-Straße 1-5, 83313 Siegsdorf"
+   ]
+  },
+  "new": {
+   "table": 4,
+   "row": 201,
+   "cells": [
+    "St 2095",
+    "von A 8 (AS Bergen) über St 2095, Adelholzener Straße und St.-Primus-Straße bis St.-Primus-Straße 1 – 5, 83313 Siegsdorf"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Bayern",
+  "section": "Nachgeordnetes Streckennetz Bayern",
+  "old": {
+   "table": 4,
+   "row": 265,
+   "cells": [
+    "N1",
+    "von A 73 (AS Nürnberg-Königshof (Hafen Süd)) über N 1 (Marthweg), Wiener Straße, Hamburger Straße, Koperstraße, Triester Straße in Bremer Straße bis Bremer Straße 100, 90451 Nürnberg"
+   ]
+  },
+  "new": {
+   "table": 4,
+   "row": 268,
+   "cells": [
+    "N 1",
+    "von A 73 (AS Nürnberg-Königshof (Hafen Süd)) über N 1 (Marthweg), Wiener Straße, Hamburger Straße, Koperstraße, Triester Straße in Bremer Straße bis Bremer Straße 100, 90451 Nürnberg"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Bayern",
+  "section": "Nachgeordnetes Streckennetz Bayern",
+  "new": {
+   "table": 4,
+   "row": 272,
+   "cells": [
+    "NU 14",
+    "Von A 7 (AS Vöhringen) über NU 14 (Illerberger Straße) und Daimlerstraße bis Daimlerstraße 39, 89264 Weißenhorn"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Bayern",
+  "section": "Nachgeordnetes Streckennetz Bayern",
+  "old": {
+   "table": 4,
+   "row": 276,
+   "cells": [
+    "",
+    "von A8 (AS Augsburg – Ost) über B2 (Mühlhauser Straße), Bürgermeister-Wegele-Straße, Mayrstraße, Ulstettstraße bis Ulstettstraße 9, 86167 Augsburg"
+   ]
+  },
+  "new": {
+   "table": 4,
+   "row": 280,
+   "cells": [
+    "",
+    "von A 8 (AS Augsburg – Ost) über B2 (Mühlhauser Straße), Bürgermeister-Wegele-Straße, Mayrstraße, Ulstettstraße bis Ulstettstraße 9, 86167 Augsburg"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Bayern",
+  "section": "Nachgeordnetes Streckennetz Bayern",
+  "old": {
+   "table": 4,
+   "row": 296,
+   "cells": [
+    "",
+    "von A 9 (AS München-Frankfurter Ring) auf Frankfurter Ring, Moosacher Straße, Riesenfeldstraße bis Riesenfeldstraße 87, 80809 München"
+   ]
+  },
+  "new": {
+   "table": 4,
+   "row": 300,
+   "cells": [
+    "",
+    "von A 9 (AS München-Frankfurter Ring) auf Frankfurter Ring, Moosacher Straße, Riesenfeldstraße, bis Riesenfeldstraße 87, 80809 München"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Bayern",
+  "section": "Nachgeordnetes Streckennetz Bayern",
+  "old": {
+   "table": 4,
+   "row": 298,
+   "cells": [
+    "",
+    "von B 13 (AS Bernhardswinden/Brodswinden) in Richtung Osten über Robert-Bosch-Straße bis Robert-Bosch-Straße 3, 91522 Ansbach"
+   ]
+  },
+  "new": {
+   "table": 4,
+   "row": 302,
+   "cells": [
+    "",
+    "von B 13 (AS Bernhardswinden/Brodswinden) in Richtung Osten über Robert-Bosch-Straße bis Robert-Bosch-Straße 3, 91522Ansbach"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Bayern",
+  "section": "Nachgeordnetes Streckennetz Bayern",
+  "old": {
+   "table": 4,
+   "row": 300,
+   "cells": [
+    "",
+    "von A3 (AS Regensburg Ost) über Rathenaustraße und Kirchhoffstrasse bis Kirchhoffstrasse 8, 93055 Regensburg"
+   ]
+  },
+  "new": {
+   "table": 4,
+   "row": 304,
+   "cells": [
+    "",
+    "von A 3 (AS Regensburg Ost) über Rathenaustraße und Kirchhoffstraße bis Kirchhoffstraße 8, 93055 Regensburg"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Bayern",
+  "section": "Nachgeordnetes Streckennetz Bayern",
+  "old": {
+   "table": 4,
+   "row": 308,
+   "cells": [
+    "",
+    "von A6 (AS Nürnberg-Langwasser) über Gleiwitzer Straße, Am Tower bis Am Tower 10, 90475 Nürnberg"
+   ]
+  },
+  "new": {
+   "table": 4,
+   "row": 312,
+   "cells": [
+    "",
+    "von A 6 (AS Nürnberg-Langwasser) über Gleiwitzer Straße, Am Tower bis Am Tower 10, 90475 Nürnberg"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Brandenburg",
+  "section": "Nachgeordnetes Streckennetz Brandenburg",
+  "new": {
+   "table": 5,
+   "row": 10,
+   "cells": [
+    "Gemeindestraße",
+    "Gemeinde 14979 Großbeeren: 2. Abzweig Osdorfer Ring von Hauptstraße bis Osdorfer Ring, Hausnummer 10"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Brandenburg",
+  "section": "Nachgeordnetes Streckennetz Brandenburg",
+  "old": {
+   "table": 5,
+   "row": 22,
+   "cells": [
+    "B 1 Gemeindestraße",
+    "von AS Berlin-Hellersdorf (BAB 10) über B1 Richtung Tasdorf bis Einfahrt Industriestraße (15370 Fredersdorf-Vogelsdorf), diese bis Industriestraße 13 (Hermes) und zurück"
+   ]
+  },
+  "new": {
+   "table": 5,
+   "row": 23,
+   "cells": [
+    "B 1 Gemeindestraße",
+    "von AS Berlin-Hellersdorf (BAB 10) über B 1 Richtung Tasdorf bis Einfahrt Industriestraße (15370 Fredersdorf-Vogelsdorf), diese bis Industriestraße 13 (Hermes) und zurück"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Brandenburg",
+  "section": "Nachgeordnetes Streckennetz Brandenburg",
+  "new": {
+   "table": 5,
+   "row": 24,
+   "cells": [
+    "B 1 Gemeindestraße",
+    "von AS Berlin-Hellersdorf (BAB 10) über B 1 Richtung Berlin bis Einfahrt Gewerbestraße (15366 Dahlwitz-Hoppegarten); Gewerbestraße bis Knotenpunkt Industriestraße; diese bis Grundstück Industriestraße 1 (UPS Access Point)"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Brandenburg",
+  "section": "Nachgeordnetes Streckennetz Brandenburg",
+  "new": {
+   "table": 5,
+   "row": 25,
+   "cells": [
+    "Landesstraße 339 Gemeindestraße",
+    "Landesstraße 339; Neuer Hönower Weg (15366 Dahlwitz-Hoppegarten) von B 1 bis Knotenpunkt Industriestraße; diese bis Grundstück Industriestraße 1 (UPS Access Point)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Bremen",
+  "section": "Nachgeordnetes Streckennetz Bremen",
+  "old": {
+   "table": 7,
+   "row": 15,
+   "cells": [
+    "",
+    "Von E22/A1 Ausfahrt 55 Bremen-Hemelingen (28309) in Richtung Bremen-Hemelingen/Mercedes-Benz/Hansalinie, Autobahnzubringer Hemelingen; Europaallee, Anton-Tucher-Straße bis Ludwig-von-Kapff-Straße 1 (Deutsche Post Paketzentrum Bremen Hemelingen)"
+   ]
+  },
+  "new": {
+   "table": 7,
+   "row": 15,
+   "cells": [
+    "",
+    "Von E 22/A 1 Ausfahrt 55 Bremen-Hemelingen (28309) in Richtung Bremen-Hemelingen/Mercedes-Benz/Hansalinie, Autobahnzubringer Hemelingen; Europaallee, Anton-Tucher-Straße bis Ludwig-von-Kapff-Straße 1 (Deutsche Post Paketzentrum Bremen Hemelingen)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Bremen",
+  "section": "Nachgeordnetes Streckennetz Bremen",
+  "old": {
+   "table": 7,
+   "row": 16,
+   "cells": [
+    "",
+    "Von E22/A1 Ausfahrt 55 Bremen-Hemelingen (28309) in Richtung Bremen-Hemelingen/Mercedes-Benz/Hansalinie, Autobahnzubringer Hemelingen; Europaallee bis Friedrich-List-Str. 5"
+   ]
+  },
+  "new": {
+   "table": 7,
+   "row": 16,
+   "cells": [
+    "",
+    "Von E 22/A 1 Ausfahrt 55 Bremen-Hemelingen (28309) in Richtung Bremen-Hemelingen/Mercedes-Benz/Hansalinie, Autobahnzubringer Hemelingen; Europaallee bis Friedrich-List-Str. 5"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Bremen",
+  "section": "Nachgeordnetes Streckennetz Bremen",
+  "new": {
+   "table": 7,
+   "row": 18,
+   "cells": [
+    "",
+    "Autobahn A 1 AS 55 Bremen-Hemelingen (28309) in Richtung Bremen-Hemelingen, weiter auf Autobahnzubringer Hemelingen, Auffahrt Richtung Mahndorf/Arbergen/Fähre/Hemelingen, links abbiegen auf Autobahnzubringer Hemelingen, geradeaus weiter auf Zum Weserhafen Hemelingen, rechts abbiegen auf Hemelinger Hafendamm, links abbiegen und auf Hemelinger Hafendamm bleiben, rechts halten auf Weser-Ems-Straße, links abbiegen zu, Weser-Ems-Straße 2 – 4 (Robert-Bosch Automotive)"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Bremen",
+  "section": "Nachgeordnetes Streckennetz Bremen",
+  "new": {
+   "table": 7,
+   "row": 19,
+   "cells": [
+    "",
+    "Weser-Ems-Straße 2 – 4 (Robert-Bosch Automotive), rechts abbiegen auf Weser-Ems-Straße, links abbiegen auf Hemelinger Hafendamm, rechts abbiegen, um auf Hemelinger Hafendamm zu bleiben in Richtung Autobahn A 1, rechts abbiegen und auf Autobahnzubringer Hemelingen fahren, rechts abbiegen auf Autobahn A 1 AS 55 Bremen-Hemelingen (28309) und auf A 1 auffahren."
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Hessen",
+  "section": "Nachgeordnetes Streckennetz Hessen",
+  "old": {
+   "table": 11,
+   "row": 33,
+   "cells": [
+    "Marie-Curie-Straße",
+    "von B 44 bis Hausnummer 1 und 5, 64579 Gernsheim"
+   ]
+  },
+  "new": {
+   "table": 11,
+   "row": 33,
+   "cells": [
+    "Marie-Curie-Straße",
+    "von B 44 bis Hausnummer 1 und 5,64579 Gernsheim"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Hessen",
+  "section": "Nachgeordnetes Streckennetz Hessen",
+  "old": {
+   "table": 11,
+   "row": 94,
+   "cells": [
+    "B 8 (Ratswegkreisel, Ratswegkreisel- brücke)",
+    "von AS Frankfurt-Ost bis Anschluss K 818 (Hanauer Landstraße), 60314 Frankfurt"
+   ]
+  },
+  "new": {
+   "table": 11,
+   "row": 94,
+   "cells": [
+    "B 8 (Ratswegkreisel, Ratswegkreiselbrücke)",
+    "von AS Frankfurt-Ost bis Anschluss K 818 (Hanauer Landstraße), 60314 Frankfurt"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Hessen",
+  "section": "Nachgeordnetes Streckennetz Hessen",
+  "new": {
+   "table": 11,
+   "row": 106,
+   "cells": [
+    "B 47 LG RP/HE",
+    "B 47 ab LG RP/HE bis Ausfahrt B 44 Ri Bürstadt – B 44 bis Abfahrt links Ri Hofheim/Bobstadt/Bü-Nord) – im Kreisel 2. Ausfahrt (Mannheimer Str.) – nächste Str. links einbiegen – 1. Str. rechts einbiegen, bis zur Biogasanlage 3 (Einfahrt Firmengelände Rhein-Neckar-Pilze GmbH), 68642 Bürstadt und gleiche Strecke zurück"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Hessen",
+  "section": "Nachgeordnetes Streckennetz Hessen",
+  "new": {
+   "table": 11,
+   "row": 107,
+   "cells": [
+    "L3290 (Niederkleiner Str.)",
+    "Rheinstraße 34 – rechts L 3290 (Niederkleiner Str.) – Kreisel zur Auffahrt A49 – AS Stadtallendorf – und zurück."
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Mecklenburg-Vorpommern",
+  "section": "Nachgeordnetes Streckennetz Mecklenburg-Vorpommern",
+  "old": {
+   "table": 12,
+   "row": 32,
+   "cells": [
+    "NB 35",
+    "Steinstraße, 17036 Neubrandenburg: von Fritscheshofer Straße, 17036 Neubrandenburg, bis Gneisstraße, 17036 Neubrandenburg"
+   ]
+  },
+  "new": {
+   "table": 12,
+   "row": 32,
+   "cells": [
+    "NB 35",
+    "Steinstraße, 17036 Neubrandenburg: von Fritscheshofer Straße, 17036 Neubrandenburg, bis Gneisstraße, 17036 Neubrandenburg)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Mecklenburg-Vorpommern",
+  "section": "Nachgeordnetes Streckennetz Mecklenburg-Vorpommern",
+  "old": {
+   "table": 12,
+   "row": 47,
+   "cells": [
+    "Gemeindestraße",
+    "Gemeinde Dummerstorf: Am Weidenbruch, 18196 Dummerstorf: von Am Weidenbruch 2, 18196 Dummerstorf, bis L39"
+   ]
+  },
+  "new": {
+   "table": 12,
+   "row": 47,
+   "cells": [
+    "Gemeindestraße",
+    "Gemeinde Dummerstorf: Am Weidenbruch, 18196 Dummerstorf: von Am Weidenbruch 2, 18196 Dummerstorf, bis L 39"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Mecklenburg-Vorpommern",
+  "section": "Nachgeordnetes Streckennetz Mecklenburg-Vorpommern",
+  "old": {
+   "table": 12,
+   "row": 70,
+   "cells": [
+    "Gemindestraße",
+    "Gemeinde Nossentiner Hütte, Dorfstraße: vom Abzweig L 20 (Dorfstraße) bis zur Hausnummer 7"
+   ]
+  },
+  "new": {
+   "table": 12,
+   "row": 70,
+   "cells": [
+    "Gemeindestraße",
+    "Gemeinde Nossentiner Hütte, Dorfstraße: vom Abzweig L 20 (Dorfstraße) bis zur Hausnummer 7"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Mecklenburg-Vorpommern",
+  "section": "Nachgeordnetes Streckennetz Mecklenburg-Vorpommern",
+  "old": {
+   "table": 12,
+   "row": 113,
+   "cells": [
+    "Gemeindestraße",
+    "Siemensallee, 17489 Greifswald: von Siemensallee 1, 17489 Greifswald, über L35 bis A 20 (AS Gützkow)"
+   ]
+  },
+  "new": {
+   "table": 12,
+   "row": 113,
+   "cells": [
+    "Gemeindestraße",
+    "Siemensallee, 17489 Greifswald: von Siemensallee 1, 17489 Greifswald, über L 35 bis A 20 (AS Gützkow)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Mecklenburg-Vorpommern",
+  "section": "Nachgeordnetes Streckennetz Mecklenburg-Vorpommern",
+  "old": {
+   "table": 12,
+   "row": 114,
+   "cells": [
+    "Gemeindestraße",
+    "Bürgerseeweg, 17235 Neustrelitz: von Bürgerseeweg 27, 17235 Neustrelitz, über B198 bis B96"
+   ]
+  },
+  "new": {
+   "table": 12,
+   "row": 114,
+   "cells": [
+    "Gemeindestraße",
+    "Bürgerseeweg, 17235 Neustrelitz: von Bürgerseeweg 27, 17235 Neustrelitz, über B 198 bis B 96"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Mecklenburg-Vorpommern",
+  "section": "Nachgeordnetes Streckennetz Mecklenburg-Vorpommern",
+  "old": {
+   "table": 12,
+   "row": 116,
+   "cells": [
+    "Gemeindestraße",
+    "Schwaaner Chaussee, 18209 Bad Doberan: von Schwaaner Chaussee 1, 18209 Bad Doberan über L13 bis A20 (AS Bad Doberan)"
+   ]
+  },
+  "new": {
+   "table": 12,
+   "row": 116,
+   "cells": [
+    "Gemeindestraße",
+    "Schwaaner Chaussee, 18209 Bad Doberan: von Schwaaner Chaussee 1, 18209 Bad Doberan über L 13 bis A 20 (AS Bad Doberan)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Mecklenburg-Vorpommern",
+  "section": "Nachgeordnetes Streckennetz Mecklenburg-Vorpommern",
+  "old": {
+   "table": 12,
+   "row": 117,
+   "cells": [
+    "Gemeindestraße",
+    "Ziegeleiwiese, 18273 Güstrow: von Ziegeleiwiese 5, 18273 Güstrow über B103, L14 bis A19 (AS Glasewitz)"
+   ]
+  },
+  "new": {
+   "table": 12,
+   "row": 117,
+   "cells": [
+    "Gemeindestraße",
+    "Ziegeleiwiese, 18273 Güstrow: von Ziegeleiwiese 5, 18273 Güstrow über B 103, L 14 bis A 19 (AS Glasewitz)"
+   ]
+  }
+ },
+ {
+  "type": "removed",
+  "kind": "land",
+  "land": "Mecklenburg-Vorpommern",
+  "section": "Nachgeordnetes Streckennetz Mecklenburg-Vorpommern",
+  "old": {
+   "table": 12,
+   "row": 118,
+   "cells": [
+    "Gemeindestraße",
+    "Zum Fährterminal, auch über Am Seehafen und Ost-West-Straße"
+   ]
+  }
+ },
+ {
+  "type": "removed",
+  "kind": "land",
+  "land": "Mecklenburg-Vorpommern",
+  "section": "Nachgeordnetes Streckennetz Mecklenburg-Vorpommern",
+  "old": {
+   "table": 12,
+   "row": 119,
+   "cells": [
+    "Gemeindestraße",
+    "Gemeinde 17039 Sponholz, Gewerbegebiet: vom Abzweig B 197 (Anklamer Straße) bis zur Hausnummer 8"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Mecklenburg-Vorpommern",
+  "section": "Nachgeordnetes Streckennetz Mecklenburg-Vorpommern",
+  "new": {
+   "table": 12,
+   "row": 118,
+   "cells": [
+    "Gemeindestraße",
+    "Zur großen Heide, 19372 Spornitz: von Zur großen Heide 4, 19372 Spornitz bis B 191"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Mecklenburg-Vorpommern",
+  "section": "Nachgeordnetes Streckennetz Mecklenburg-Vorpommern",
+  "new": {
+   "table": 12,
+   "row": 119,
+   "cells": [
+    "Gemeindestraße",
+    "Südring 1, 19243 Wittenburg: von Südring 1, 19243 Wittenburg bis A 24 (AS Wittenburg)"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Niedersachsen",
+  "section": "Nachgeordnetes Streckennetz Niedersachsen",
+  "new": {
+   "table": 13,
+   "row": 43,
+   "cells": [
+    "L 167 K 2",
+    "von A 1 (AS Oyten) über L 167, K 2 bis Zum Bahnhof, 28876 Oyten"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Niedersachsen",
+  "section": "Nachgeordnetes Streckennetz Niedersachsen",
+  "new": {
+   "table": 13,
+   "row": 44,
+   "cells": [
+    "L 167",
+    "von A 1 (AS Oyten) über L 167, Marie-Curie-Straße bis Industriegebiet Oyten, 28876 Oyten"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Niedersachsen",
+  "section": "Nachgeordnetes Streckennetz Niedersachsen",
+  "new": {
+   "table": 13,
+   "row": 88,
+   "cells": [
+    "B 214",
+    "von A 2 (AS Braunschweig) über Watenbüttel, B 214 bis Ruhmrischkamp, 38179 Schwülper"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Niedersachsen",
+  "section": "Nachgeordnetes Streckennetz Niedersachsen",
+  "new": {
+   "table": 13,
+   "row": 93,
+   "cells": [
+    "B 441 K 344",
+    "von A 2 (AS Wunstorf) über B 441, K 344/Adolf-Oesterheld-Straße bis Adolf-Oesterheld-Straße 28, 31515 Wunstorf"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Niedersachsen",
+  "section": "Nachgeordnetes Streckennetz Niedersachsen",
+  "new": {
+   "table": 13,
+   "row": 113,
+   "cells": [
+    "B 65",
+    "von A 7 (AS Hannover-Anderten) über B 65, Kommunale Entlastungsstraße, Borsigring, Egestorffstraße bis Egestorffstraße 12, 31319 Sehnde"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Niedersachsen",
+  "section": "Nachgeordnetes Streckennetz Niedersachsen",
+  "new": {
+   "table": 13,
+   "row": 114,
+   "cells": [
+    "B 65",
+    "von A 7 (AS Hannover-Anderten) über B 65, Schnedebruch bis Schnedebruch 12, 31319 Sehnde"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Niedersachsen",
+  "section": "Nachgeordnetes Streckennetz Niedersachsen",
+  "new": {
+   "table": 13,
+   "row": 129,
+   "cells": [
+    "B 443 B 6 K 516",
+    "von A 7 (AS Laatzen) über B 443, B 6, Helperder Straße, K 516, Am Teinkamp bis Am Teinkamp 7, 31157 Sarstedt"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Niedersachsen",
+  "section": "Nachgeordnetes Streckennetz Niedersachsen",
+  "new": {
+   "table": 13,
+   "row": 130,
+   "cells": [
+    "B 443 B 6",
+    "von A 7 (AS Laatzen) über B 443, B 6, Siemensstraße, Leibnizstraße, Heinrich-Goebel-Straße bis Heinrich-Goebel-Straße 23A, 31180 Giesen"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Niedersachsen",
+  "section": "Nachgeordnetes Streckennetz Niedersachsen",
+  "new": {
+   "table": 13,
+   "row": 168,
+   "cells": [
+    "L 167",
+    "von A 27 (AS Achim-Nord) über L 167, Marie-Curie-Straße bis Industriegebiet Oyten, 28876 Oyten"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Niedersachsen",
+  "section": "Nachgeordnetes Streckennetz Niedersachsen",
+  "old": {
+   "table": 13,
+   "row": 163,
+   "cells": [
+    "B 215 B 75 B 71",
+    "von A 27 (AS Verden-Nord) über B 215, B 75, B 71, Luhner Weg bis Bremer Straße 17, 27356 Rotenburg (Wümme)"
+   ]
+  },
+  "new": {
+   "table": 13,
+   "row": 172,
+   "cells": [
+    "B 215 B 75 B 71",
+    "von A 27 (AS Verden-Nord) über B 215, B 75, B 71, Luhner Weg bis Bremer Straße, 17 27356 Rotenburg (Wümme)"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Niedersachsen",
+  "section": "Nachgeordnetes Streckennetz Niedersachsen",
+  "new": {
+   "table": 13,
+   "row": 222,
+   "cells": [
+    "B 402 B 213",
+    "von A 31 (AS Meppen-Nord) über B 402 bis B 213"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Niedersachsen",
+  "section": "Nachgeordnetes Streckennetz Niedersachsen",
+  "new": {
+   "table": 13,
+   "row": 246,
+   "cells": [
+    "B 401 B 70",
+    "von B 401/B 70 über B 70, Zum Hafen, Industriestraße bis Industriestraße 16, 26892 Dörpen"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 7,
+   "cells": [
+    "Gemeindestraße",
+    "Heisenbergstraße von L 496 bis Röntgenstraße, 50169 Kerpen Rhein-Erft-Kreis)"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 7,
+   "cells": [
+    "Gemeindestraße",
+    "Heisenbergstraße von L 496 bis Röntgenstraße, 50169 Kerpen (Rhein-Erft-Kreis)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 8,
+   "cells": [
+    "Gemeindestraße",
+    "Röntgenstraße von Heisenbergstraße bis Röntgenstraße 32/34, 50169 Kerpen Rhein-Erft-Kreis)"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 8,
+   "cells": [
+    "Gemeindestraße",
+    "Röntgenstraße von Heisenbergstraße bis Röntgenstraße 32/34, 50169 Kerpen (Rhein-Erft-Kreis)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 11,
+   "cells": [
+    "Gemeindestraße",
+    "Donatusstraße, von L 183 (Bonnstraße) bis Donatusstraße 150, 50259 Pulheim (Rhein-Erft-Kreis"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 11,
+   "cells": [
+    "Gemeindestraße",
+    "Donatusstraße, von L 183 (Bonnstraße) bis Donatusstraße 150, 50259 Pulheim (Rhein-Erft-Kreis)"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 134,
+   "cells": [
+    "B 56",
+    "B 56 von L 47 (Karl-Arnold-Straße) bis A 46 AS Heinsberg [4] im Kreis Heinsberg"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 132,
+   "cells": [
+    "B 56",
+    "B 56 von A 46 AS Heinsberg [4] bis A 44 AS Aldenhoven [6], 52457 Aldenhoven"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 133,
+   "cells": [
+    "L 47",
+    "L 47 (Karl-Arnold-Straße) von K 3 (Birgdener Straße) bis Abzweig B 56, 52511 Geilenkirchen (Kreis Heinsberg)"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 133,
+   "cells": [
+    "L 47",
+    "L 47 (Karl-Arnold-Straße) von B 56 bis K 3 (Birgdener Straße), 52511 Geilenkirchen"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 132,
+   "cells": [
+    "K 3",
+    "K 3 (Geilenkirchener Straße – Am Hanbusch – Birgdener Straße) von Hoferweg bis Abzweig L 47 (Karl-Arnold-Straße), 52511 Geilenkirchen-Gillrath (Kreis Heinsberg)"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 134,
+   "cells": [
+    "K3",
+    "K 3 (Birgdener Straße – Am Hanbusch – Geilenkirchener Straße) von L 47 (Karl-Arnold-Straße) bis Hoferweg, 52538 Gangelt"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 135,
+   "cells": [
+    "Gemeindestraße",
+    "Hoferweg von K 3 (Geilenkirchener Straße) bis Hoferweg 10, 52538 Gangelt"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 136,
+   "cells": [
+    "B 1",
+    "B 1 (Heinrich-Erhardt-Straße) von L 56 (Ulmenstraße) bis Abzweig B 1 (Nördlicher Zubringer), 40468 Düsseldorf"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 137,
+   "cells": [
+    "B 1",
+    "B 1 (Nördlicher Zubringer – Grashof Straße – Heinrich-Erhardt-Straße – Johannstraße) von A 52 (Übergang A 52/B 1) bis B 7 (Uerdinger Straße), 40468 Düsseldorf"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 141,
+   "cells": [
+    "B 8",
+    "B8 (Danziger Straße), 40489 Düsseldorf, von A 524 Kreuz Duisburg-Süd [2] bis A 44 AS Düsseldorf-Stockum [30], 40474 Düsseldorf"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 142,
+   "cells": [
+    "B 8",
+    "B 8 (Danziger Straße) von A 44 AS Düsseldorf Stockum [30] bis B 1 (Johannstraße)/B 7 (Uerdinger Straße), 40474 Düsseldorf"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 211,
+   "cells": [
+    "L 631",
+    "L 631 (Essener Straße – Freiherr-vom-Stein-Straße – Friedrich-Ebert-Straße – Hans-Sachs-Straße – Kirchhellener Straße), von A 42 AS Bottrop Süd [12] bis A 2 AS Bottrop [3], 46236 Bottrop"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 214,
+   "cells": [
+    "L 631",
+    "L 631 (Essener Straße – Freiherr-vom-Stein-Straße – Friedrich-Ebert-Straße – Hans-Sachs-Straße-Kirchhellener Straße), von A 42 AS Bottrop Süd [12] bis A 2 AS Bottrop [3], 46236 Bottrop"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 239,
+   "cells": [
+    "Gemeindestraße",
+    "Brandenburger Ring von K 81 (Isenstedter Straße) bis Brandenburger Ring 2-4, 32339 Espelkamp"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 242,
+   "cells": [
+    "Gemeindestraße",
+    "Brandenburger Ring von K 81 (Isenstedter Straße) bis Brandenburger Ring 2 – 4, 32339 Espelkamp"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 335,
+   "cells": [
+    "Gemeindestraße",
+    "In der Mark vom Abzweig L 568 (Gütersloher Straße) bis Werkstor, 33378 Rheda-Wiedenbrück (Kreis Gütersloh)"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 338,
+   "cells": [
+    "Gemeindestraße",
+    "In der Mark vom Abzweig L 568 (Gütersloher Str.) bis Werkstor, 33378 Rheda-Wiedenbrück (Kreis Gütersloh)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 349,
+   "cells": [
+    "L 156",
+    "L 156 (Düsseldorfer Straße) von Übergang B 7 bis Abzweig Hubertusstraße/L 156 (Berliner Straße, 40822 Mettmann (Kreis Mettmann)"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 352,
+   "cells": [
+    "L 156",
+    "L 156 (Düsseldorfer Straße) von Übergang B 7 bis Abzweig Hubertusstraße/L 156 (Berliner Straße), 40822 Mettmann (Kreis Mettmann)"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 401,
+   "cells": [
+    "Gemeindestraße",
+    "Langemarckstraße, von Bonifaciusstraße bis Abzweig L 20 (Ernestinenstraße), 45309 Essen"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 404,
+   "cells": [
+    "Gemeindestraße",
+    "Langemarckstraße, von Bonifaciusstraße bis Abzweig L 20 (Ernestinenstraße), 45309 Essens"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 407,
+   "cells": [
+    "Gemeindestraße",
+    "Halbuschstraße, von Oerschbachstraße – Am Dammsteg bis Halbuschstraße 200, 40591 Düsseldorf-Holthausen"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 410,
+   "cells": [
+    "Gemeindestraße",
+    "Halbbuschstraße, von Oerschbachstraße – Am Dammsteg bis Halbuschstraße 200, 40591 Düsseldorf-Holthausen"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 471,
+   "cells": [
+    "Gemeindestraße",
+    "Weetfelder Straße von Siemensstraße bis Weetfelder Str. 38, 59199 Bönen"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 481,
+   "cells": [
+    "Gemeindestraße",
+    "Menninghauser Straße von Reinhard-Mannesmann-Straße bis Menninghauser Straße 30, 42859 Remscheid"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 485,
+   "cells": [
+    "Gemeindestraße",
+    "Menninghauser Straße von Rheinhard-Mannesmann-Straße bis Menninghauser Straße 30, 42859 Remscheid"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 496,
+   "cells": [
+    "B 8",
+    "B 8 (Europaring) von Kreisverkehr B 8 (Friedrich-Ebert-Straße/Peschstraße bis Manforter Straße), 51373 Leverkusen (nur Fahrtrichtung Ost)"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 500,
+   "cells": [
+    "B 8",
+    "B 8 (Europaring) von Kreisverkehr B 8 (Friedrich-Ebert-Straße/Peschstraße) bis Manforter Straße, 51373 Leverkusen (nur Fahrtrichtung Ost)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 500,
+   "cells": [
+    "Gemeindestraße",
+    "Industriestraße von Kreisverkehr K 11 (Bremerhavener Straße)/Industriestraße) (Niehler Ei) bis A 1 AS Köln-Niehl [100] (nur Fahrtrichtung Nord), 50735 Köln-Niehl"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 504,
+   "cells": [
+    "Gemeindestraße",
+    "Industriestraße von Kreisverkehr K 11 (Bremerhavener Straße/Industriestraße) (Niehler Ei) bis A 1 AS Köln-Niehl [100] (nur Fahrtrichtung Nord), 50735 Köln-Niehl"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 521,
+   "cells": [
+    "Gemeindestraße",
+    "Alte Escher Straße von A57 AS Köln-Longerich [28] bis L 34 (Militärringstraße), 50829 Köln"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 525,
+   "cells": [
+    "Gemeindestraße",
+    "Alte Escher Straße von A57 AS Köln-Longerich [28] bis L 34 (Militäringstraße), 50829 Köln"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 522,
+   "cells": [
+    "L 34",
+    "L 34 (Militärringstraße ) von A 57 AS Köln-Longerich [28] bis Mathias-Brüggen-Straße, 50737 Köln"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 526,
+   "cells": [
+    "L 34",
+    "L 34 (Militäringstraße) von A 57 AS Köln-Longerich [28] bis Mathias-Brüggen-Straße, 50737 Köln"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 523,
+   "cells": [
+    "Gemeindestraße",
+    "Mathias-Brüggen-Straße von L 34 (Militärringstraße) bis Von-Hünefeld-Straße, 50829 Köln"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 527,
+   "cells": [
+    "Gemeindestraße",
+    "Mathias-Brüggen-Straße von L 34 (Militäringstraße) bis Von-Hünefeld-Straße, 50829 Köln"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 524,
+   "cells": [
+    "Gemeindestraße",
+    "Von-Hünefeld-Straße von Mathias-Brüggen-Straße bis Alte Escher-Straße/A 57 AS Longerich [28], 50829 Köln (nur diese Fahrtrichtung)"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 528,
+   "cells": [
+    "Gemeindestraße",
+    "Von-Hünefeld-Straße von Mathias-Brüggen-Straße bis Alte Escher Straße/A 57 AS Longerich [28], 50829 Köln (nur diese Fahrtrichtung)"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 529,
+   "cells": [
+    "B 481",
+    "B 481 (Schifffahrter Damm) von A 1 AS Greven [76] bis B 481 (Emsdettener Damm), 48268 Greven (Kreis Steinfurt)"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 533,
+   "cells": [
+    "B 481",
+    "B 481 (Schiffahrter Damm) von A 1 AS Greven [76] bis B 481 (Emsdettener Damm), 48268 Greven (Kreis Steinfurt)"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 530,
+   "cells": [
+    "B 481",
+    "B 481 (Emsdettener Damm) von B 481 (Schifffahrter Damm) bis Abzweig B 219 (Ibbenbürener Damm), 48268 Greven (Kreis Steinfurt)"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 534,
+   "cells": [
+    "B 481",
+    "B 481 (Emsdettener Damm) von B 481 (Schiffahrer Damm) bis Abzweig B 219 (Ibbenbürener Damm), 48268 Greven (Kreis Steinfurt)"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 550,
+   "cells": [
+    "Gemeindestraße",
+    "Overweg von B 475 bis Abzweig Sälzerweg, 59494 Soest (Kreis Soest)"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 554,
+   "cells": [
+    "Gemeindestraße",
+    "Overweg von B 475 bis bis Lange Wende, 59494 Soest (Kreis Soest)"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 555,
+   "cells": [
+    "Gemeindestraße",
+    "Lange Wende von Overweg bis Lange Wende 6, 59494 Soest"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 553,
+   "cells": [
+    "Gemeindestraße",
+    "Salinger Feld von L 660 (Dortmunder Straße) bis Salinger Feld 16 c, 58454 Witten"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 558,
+   "cells": [
+    "Gemeindestraße",
+    "Salinger Feld von L 660 (Dortmunder Straße) bis Salinger Feld 16c, 58454 Witten"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 625,
+   "cells": [
+    "L 355",
+    "L 355 (Asbrucher Straße) von A 535 AS Wülfrath [4] bis Kreisverkehr L74/Dieselstraße, 42489 Wülfrath"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 630,
+   "cells": [
+    "L 355",
+    "L 355 (Asbrucher Straße) von A 535 AS Wülfrath [4] bis Kreisverkehr L 74/Dieselstraße, 42489 Wülfrath"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 641,
+   "cells": [
+    "L 167",
+    "L 167 von B 258 bis L 65, 53945 Blankenheim"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 646,
+   "cells": [
+    "L 167",
+    "L 167 von B 258 bis L 65, 5394 Blankenheim"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 645,
+   "cells": [
+    "Landesstraße",
+    "L 776 von A 44 AS Büren [60] bis Oberer Westring, 33142 Büren"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 650,
+   "cells": [
+    "L 773",
+    "L 776 von A 44 AS Büren [60] bis Oberer Westring, 33142 Büren"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 651,
+   "cells": [
+    "B1",
+    "Völklinger Straße zwischen Südring und Plockstraße, 40221 Düsseldorf"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 656,
+   "cells": [
+    "B1",
+    "B 1 (Völklinger Straße) zwischen Südring und Plockstraße, 40221 Düsseldorf"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 656,
+   "cells": [
+    "Gemeindestraße",
+    "Wesermünder Straße zwischen Hamburger Straße und Hausnummer 17, DCH Düsseldorfer Container Hafen GmbH, 40221 Düsseldorf"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 661,
+   "cells": [
+    "Gemeindestraße",
+    "Wesermünderstraße zwischen Hamburger Straße und Hausnummer 17, DCH Düsseldorfer Container Hafen GmbH, 40221 Düsseldorf"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 662,
+   "cells": [
+    "Gemeindestraße",
+    "Am Fallhammer, 40221 Düsseldorf"
+   ]
+  }
+ },
+ {
+  "type": "removed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 662,
+   "cells": [
+    "L 336",
+    "L 336 (Waldbröler Straße) von B 256 in 51580 Reichshof bis Krottdorfer Straße in 51597 Morsbach (Oberbergischer Kreis)"
+   ]
+  }
+ },
+ {
+  "type": "removed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 663,
+   "cells": [
+    "Gemeindestraße",
+    "Krottdorfer Straße von L 336 (Waldbröler Straße) bis Starenweg in 51597 Morsbach (Oberbergischer Kreis)"
+   ]
+  }
+ },
+ {
+  "type": "removed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 664,
+   "cells": [
+    "Gemeindestraße",
+    "Starenweg von Krottdorfer Straße bis Starenweg 2 in 51597 Morsbach (Oberbergischer Kreis)"
+   ]
+  }
+ },
+ {
+  "type": "removed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 667,
+   "cells": [
+    "Gemeindestraße",
+    "Schleswiger Ring von Bergenring bis Oestinghauser Landstraße"
+   ]
+  }
+ },
+ {
+  "type": "removed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 671,
+   "cells": [
+    "Bundesstraße",
+    "B 1 von L 549 bis Bezirksgrenze Arnsberg/Detmold"
+   ]
+  }
+ },
+ {
+  "type": "removed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 672,
+   "cells": [
+    "Gemeindesstraße Paderborn",
+    "Von An der Talle 27 – 31 auf die Marienloherstraße"
+   ]
+  }
+ },
+ {
+  "type": "removed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 673,
+   "cells": [
+    "Gemeindesstraße Paderborn",
+    "Marienloherstraße in Dubelohstraße"
+   ]
+  }
+ },
+ {
+  "type": "removed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 674,
+   "cells": [
+    "Gemeindesstraße Paderboorn",
+    "Dubelohstraße bis B1"
+   ]
+  }
+ },
+ {
+  "type": "removed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 675,
+   "cells": [
+    "B1",
+    "Von Dubelohstraße bis Auffahrt A33"
+   ]
+  }
+ },
+ {
+  "type": "removed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 676,
+   "cells": [
+    "L776",
+    "Von Abfahrt A33 Ausfahrt PB-Zentrum bis Auffahrt Büren auf die A44"
+   ]
+  }
+ },
+ {
+  "type": "removed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 677,
+   "cells": [
+    "Kreisstraße",
+    "K55 Sundern von B1 bis Hauptstraße Verne, 33154 Salzkotten-Verne"
+   ]
+  }
+ },
+ {
+  "type": "removed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 678,
+   "cells": [
+    "Landesstraße",
+    "L636 Hauptstraße von Sundern bis Mühlendamm, 33154 Salzkotten-Verne"
+   ]
+  }
+ },
+ {
+  "type": "removed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 679,
+   "cells": [
+    "Kreisstraße",
+    "K55 Mühlendamm, Boker Damm und Verner Straße von Hauptstraße Verne bis Heitwinkel Ringboke, 33129 Delbrück"
+   ]
+  }
+ },
+ {
+  "type": "removed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 680,
+   "cells": [
+    "Landesstraße",
+    "K55 Heitwinkel von Verner Straße bis Boker Straße,33129 Delbrück"
+   ]
+  }
+ },
+ {
+  "type": "removed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 681,
+   "cells": [
+    "Landesstraße",
+    "L549 Boker Staße und Thülerstraße von Heitwinkel bis Thülerstraße 102, 33154 Salzkotten"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 669,
+   "cells": [
+    "Landesstraße",
+    "L 475 von Oestinghauser Landstraße bis A 44 AS Soest-Ost [57]"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 668,
+   "cells": [
+    "B 475",
+    "B 475 von A 44 AS Soest-Ost [57] bis Oestinghauser Landstraße, 59494 Soest"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 668,
+   "cells": [
+    "Gemeindestraße",
+    "Oestinghauser Landstraße von Schleswiger Ring bis L 475"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 669,
+   "cells": [
+    "Gemeindestraße",
+    "Oestinghauser Landstraße von B 475 bis Schleswiger Ring, 59494 Soest"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 666,
+   "cells": [
+    "Gemeindestraße",
+    "Bergenring von Hammer Landstraße bis Schleswiger Ring, 59494 Soest"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 670,
+   "cells": [
+    "Gemeindestraße",
+    "Schleswiger Ring/Bergenring von Oestinghauser Landstraße bis K 10 (Bergenring), 59494 Soest"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 671,
+   "cells": [
+    "K 10",
+    "K 10 (Bergenring) von Bergenring/Schleswiger Ring bis L 670 (Hammer Landstraße), 59494 Soest"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 672,
+   "cells": [
+    "L 670",
+    "L 670 (Hammer Landstraße) von K 10 (Bergenring) bis Hammer Landstraße, 59494 Soest"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 665,
+   "cells": [
+    "Gemeindestraße",
+    "Hammer Landstraße von Hammer Landstraße 1 bis Bergenring, 59494 Soest"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 673,
+   "cells": [
+    "Gemeindestraße",
+    "Hammer Landstraße von L 670 (Hammer Landstraße) bis Hammer Landstraße 1, 59494 Soest"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 670,
+   "cells": [
+    "Landesstraße",
+    "L 549 von A 44 AS Geseke [59] bis B 1, 59590 Geseke"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 674,
+   "cells": [
+    "L 549",
+    "L 549 (Bürener Straße) von A 44 AS Geseke [59] bis B 1 (Südring – Salzkottener Straße), 59590 Geseke"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 675,
+   "cells": [
+    "B 1",
+    "B 1 (Salzkottener Straße) von L 549 (Bürener Straße) bis K 55 (Sundern), 33154 Salzkotten"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 676,
+   "cells": [
+    "B 1",
+    "B 1 von A 33 AS Paderborn-Elsen [26] bis Dubelohstraße, 33104 Paderborn"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 677,
+   "cells": [
+    "Gemeindestraße",
+    "Dubelohstraße von B 1 bis Marienlohstraße, 33104 Paderborn"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 678,
+   "cells": [
+    "Gemeindestraße",
+    "Marienlohstraße von Dubelohstraße bis An der Talle, 33102 Paderborn"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 679,
+   "cells": [
+    "Gemeindestraße",
+    "An der Talle von Marienlohstraße bis An der Talle 27 – 31, 33102 Paderborn"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 680,
+   "cells": [
+    "B 1",
+    "B 1 (Salzkottener Straße – Paderborner Straße) von A 33 AS Paderborn-Zentrum [27] bis L 776, 33154 Salzkotten"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 681,
+   "cells": [
+    "L 776",
+    "L 776 von B 1 (Paderborner Straße) bis A 44 AS Büren [60], 33142 Büren"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 682,
+   "cells": [
+    "K 55",
+    "K 55 (Sundern) von B1 (Salzkottener Straße) bis L 636 (Hauptstraße), 33154 Salzkotten-Verne"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 683,
+   "cells": [
+    "L 636",
+    "L 636 (Hauptstraße) von K 55 (Sundern) bis K 55 (Mühlendamm), 33154 Salzkotten-Verne"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 684,
+   "cells": [
+    "K 55",
+    "K 55 (Mühlendamm – Boker Damm – Verner Straße) von L 636 (Hauptstraße) bis L 549 (Heitwinkel), 33129 Delbrück"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 685,
+   "cells": [
+    "L 549",
+    "L 549 (Heitwinkel) von K 55 (Verner Straße) bis L 751 (Boker Straße), 33129 Delbrück"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 686,
+   "cells": [
+    "L 751",
+    "L 751 (Boker Straße – Thüler Straße) von L 549 (Heitwinkel) bis Thüler Straße 102, 33154 Salzkotten"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 690,
+   "cells": [
+    "Gemeindestraße",
+    "Am Eckenbach von Kölner Straße bis Am Eckenbach 10-14, 57439 Attendorn"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 695,
+   "cells": [
+    "Gemeindestraße",
+    "Am Eckenbach von Kölner Straße bis Am Eckenbach 10 – 14, 57439 Attendorn"
+   ]
+  }
+ },
+ {
+  "type": "removed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 698,
+   "cells": [
+    "Landesstraße",
+    "L 639 von Hammerschmidtstraße bis Bezirksgrenze Münster"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 697,
+   "cells": [
+    "Gemeindestraße",
+    "Hammerschmidtstraße von A 42 AS Herne-Wanne [19] bis L 639, 44649 Herne"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 702,
+   "cells": [
+    "L 644",
+    "L 644 (Hammerschmidtstraße – Schlachthofstraße – Wakefield Straße) von A 42 AS Herne-Wanne [19] bis L 639 (Berliner Straße), 44649 Herne"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 703,
+   "cells": [
+    "L 639",
+    "L 639 (Berliner Straße) von L 644 (Wakefield Straße) bis Bezirksgrenze Münster"
+   ]
+  }
+ },
+ {
+  "type": "removed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 706,
+   "cells": [
+    "Bundesstraße",
+    "B 7 Westheimer Straße von B7 Kasseler Straße bis B 7 Bredelarer Straße"
+   ]
+  }
+ },
+ {
+  "type": "removed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 707,
+   "cells": [
+    "Bundesstraße",
+    "B 7 Bredelarer Straße von B7 Westheimer Straße bis L 870"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 708,
+   "cells": [
+    "B 482",
+    "B 482 von A 2 AS Ports Westfalica [33] bis K 40 (Vlothoer Straße), 32457 Porta Westfalica"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 704,
+   "cells": [
+    "K 40",
+    "Vlothoer Str. von Harmsweg bis B 482"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 709,
+   "cells": [
+    "K 40",
+    "K 40 (Vlothoer Straße) von B 482 bis Harmsweg, 32457 Porta Westfalica"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 703,
+   "cells": [
+    "Gemeindestraße",
+    "Harmsweg 1 bis K 40"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 710,
+   "cells": [
+    "Gemeindestraße",
+    "Harmsweg von K 40 (Vlothoer Straße) bis Harmsweg 1, 32457 Porta Westfalica"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 705,
+   "cells": [
+    "Bundesstraße",
+    "B 7 Kasseler Straße von A44 AS Marsberg [63] bis B 7 Westheimer Straße"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 711,
+   "cells": [
+    "B 7",
+    "B 7 (Kasseler Straße – Westheimer Straße – Bredelarer Straße) von A44 AS Marsberg [63] bis L 870, 34431 Marsberg"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 708,
+   "cells": [
+    "Landesstraße",
+    "L 870 von B 7 Bredelarer Straße bis Am Meilenstein, 34431 Marsberg"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 712,
+   "cells": [
+    "L 870",
+    "L 870 von B 7 (Bredelarer Straße) bis Am Meilenstein, 34431 Marsberg"
+   ]
+  }
+ },
+ {
+  "type": "removed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 712,
+   "cells": [
+    "B 9",
+    "Freigabe von Kreuzung B9 Oberschlesienstr./Nirostastr. bis A44 Anschlussstelle Krefeld-Fichtenhain [25] ist bereits durch die Freigabe der Zufahrt ab A44 AS-Fichtenhain [25] bis zum Autohof Fichtenhain erteilt."
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 711,
+   "cells": [
+    "Gemeindestraße",
+    "Nirostastraße in Fahrtrichtung B9 bis Bundestraße B9 Kreuzung Oberschlesienstraße, 47807 Krefeld"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 714,
+   "cells": [
+    "Gemeindestraße",
+    "Nirostastraße von B 9 (Oberschlesienstraße) bis Hans-Günther-Sohl-Straße, 47807 Krefeld"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 710,
+   "cells": [
+    "Gemeindestraße",
+    "Hans-Günther-Sohl Straße Ein- und Ausfahrt in das Krefelder DSV-Firmengelände über das Tor 1 und 2 Hans-Günther-Sohl Straße bis Nirostastraße, 47807 Krefeld"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 715,
+   "cells": [
+    "Gemeindestraße",
+    "Hans-Günther-Sohl-Straße von Nirostastraße bis Hans-Günther-Sohl-Straße 1, 47807 Krefeld"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 713,
+   "cells": [
+    "L 860",
+    "Von L 546 bis L 777 KVP Löhner Str./Brückenstr. Inklusive der Auffahrtsarme zur B 61 (ehem. BAB 30)"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 716,
+   "cells": [
+    "L 860",
+    "L 860 (Brückenstraße) von L 546 (Werster Straße), 32549 Bad Oeynhausen, bis L 777 KVP Löhner Straße/Brückenstraße inklusive der Auffahrtsarme zur L 777, 32584 Löhne"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 714,
+   "cells": [
+    "Gemeindestraße",
+    "Löhner Str vom KVP bis Kampstraße"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 717,
+   "cells": [
+    "Gemeindestraße",
+    "Löhner Straße vom KVP L 777/L860 bis Kampstraße, 32584 Löhne"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 715,
+   "cells": [
+    "Gemeindestraße",
+    "Kampstraße von der Löhner Straße bis zur Betriebsstraße"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 718,
+   "cells": [
+    "Gemeindestraße",
+    "Kampstraße von Löhner Straße bis Betriebsstraße, 32584 Löhne"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "old": {
+   "table": 14,
+   "row": 716,
+   "cells": [
+    "Gemeindestraße",
+    "Betriebsstraße von der Kampstraße bis Frimengelände Kottmeyer"
+   ]
+  },
+  "new": {
+   "table": 14,
+   "row": 719,
+   "cells": [
+    "Gemeindestraße",
+    "Betriebsstraße von Kampstraße bis Betriebsstraße 1, 32584 Löhne"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 720,
+   "cells": [
+    "L 155",
+    "L 155 (Rheinberger Straße) von A 57 AS Rheinberg [7] bis L 137 (Moerser Straße), 47495 Rheinberg"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 721,
+   "cells": [
+    "L 137",
+    "L 137 (Moerser Straße) von L 155 (Rheinberger Straße) bis K 35 (Alte Landstraße), 47495 Rheinberg"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 722,
+   "cells": [
+    "K 35",
+    "K 35 (Alte Landstraße) von L 137 (Moerser Straße) bis Alte Landstraße 2, 47495 Rheinberg"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 723,
+   "cells": [
+    "Gemeindestraße",
+    "Minkeldonk von K 31 (Rheinberger Heide) bis K 35 (Alte Landstraße), 47495 Rheinberg"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 724,
+   "cells": [
+    "B 233",
+    "B 233 (Unnaer Straße) von A 1 AS Kamen-Zentrum [83] bis L 678 (Unnaer Straße), 59174 Kamen"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 725,
+   "cells": [
+    "L 678",
+    "L 678 (Unnaer Straße) von B 233 (Unnaer Straße) bis Kamen Karree, 51974 Kamen"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 726,
+   "cells": [
+    "Gemeindestraße",
+    "Kamen Karree von L 678 (Unnaer Straße) bis Mönninghoffs Feld, 59425 Unna"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 727,
+   "cells": [
+    "Gemeindestraße",
+    "Mönningshoffs Feld von Kamen Karree bis Mönningshoffs 5, 59425 Unna"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 728,
+   "cells": [
+    "L 422",
+    "L 422 (Brachter Straße – Meiersberger Straße), 40882 Ratingen, von A 44 AS Ratingen-Ost [34] bis L 403 (Mettmanner Straße), 42489 Wülfrath"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 729,
+   "cells": [
+    "L 355",
+    "L 355 (Asbrucher Sraße) von A 535 AS Wülfrath [4] bis Dieselstraße, 42489 Wülfrath"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 730,
+   "cells": [
+    "Gemeindestraße",
+    "Dieselstraße von L 355 (Asbrucher Straße) bis Kruppstraße, 42489 Wülfrath"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 731,
+   "cells": [
+    "Gemeindestraße",
+    "Kurppstraße von Dieselstraße bis Tönisheider Straße, 42489 Wülfrath"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 732,
+   "cells": [
+    "Gemeindestraße",
+    "Tönisheider Straße von Kruppstraße bis L 403 (Wilhelm Straße), 42489 Wülfrath"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 733,
+   "cells": [
+    "L 403",
+    "L 403 (Wilhelm Straße – Mettmanner Straße) von Tönisheider Straße bis L 422 (Meiersberger Straße), 42489 Wülfrath"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 734,
+   "cells": [
+    "Gemeindestraße",
+    "Zur Fliethe von L 422 (Meiersberger Straße) bis Fortuna Straße, 42489 Wülfrath"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 735,
+   "cells": [
+    "Gemeindestraße",
+    "Fortuna Straße von Zur Fliethe bis Fortuna Straße 11, 42489 Wülfrath"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 736,
+   "cells": [
+    "B 233",
+    "B 233 (Unnaer Straße) von A 1 AS Kamen-Zentrum [83] bis Henry-Everling-Straße, 59174 Kamen"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 737,
+   "cells": [
+    "Gemeindestraße",
+    "Henry-Everling-Straße von B 233 (Unnaer Straße) bis Henry-Everling-Straße 1, 59174 Kamen"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 738,
+   "cells": [
+    "B 56",
+    "B 56 von A 46 AS Heinberg [4] bis Grenzübergang D/NL, 52538 Selfkant"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 739,
+   "cells": [
+    "L 410",
+    "L 410 von B 56 bis Grenzübergang D/NL, 52538 Gangelt"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 740,
+   "cells": [
+    "B 221",
+    "B 221 von A 46 AS Heinsberg [4] bis K 5 (Karl-Arnold-Straße), 52525 Heinsberg"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 741,
+   "cells": [
+    "K 5",
+    "K 5 (Gladbacher Straße/Karl-Arnold-Straße) von A 46 AS Dremmen [5] bis Industriestraße, 52525 Heinsberg"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 742,
+   "cells": [
+    "Gemeindestraße",
+    "Industriestraße von K 5 (Karl-Arnold-Straße) bis Rudolf-Diesel-Straße, 52525 Heinsberg"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 743,
+   "cells": [
+    "Gemeindestraße",
+    "Rudolf-Diesel-Straße von Industriestraße über Abzweig Rudolf-Diesel-Straße bis Humboldtstraße, 52525 Heinsberg"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 744,
+   "cells": [
+    "Gemeindestraße",
+    "Humboldtstraße von Rudolf-Diesel-Straße bis Siemensstraße, 52525 Heinsberg"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 745,
+   "cells": [
+    "Gemeindestraße",
+    "Siemensstraße von Humboldtstraße bis Industriestraße in 52525 Heinsberg"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 746,
+   "cells": [
+    "Gemeindestraße",
+    "Am Weidenhof von K 5 (Gladbacher Straße) bis Am Weidenhof 3, 52525 Heinsberg"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 747,
+   "cells": [
+    "B 57",
+    "B 57 von A 46 AS Erkelenz-Süd [8] bis Luxemburger Straße, 41812 Erkelenz"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 748,
+   "cells": [
+    "Gemeindestraße",
+    "Luxemburger Straße von B 57 bis Brüsseler Allee, 41812 Erkelenz"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 749,
+   "cells": [
+    "Gemeindestraße",
+    "Brüsseler Allee von Luxemburger Straße bis Straßburger Allee, 41812 Erkelenz"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 750,
+   "cells": [
+    "Gemeindestraße",
+    "Straßburger Allee bis Straßburger Allee 4, 41812 Erkelenz"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 751,
+   "cells": [
+    "L 518",
+    "L 518 (Nordlippestraße) von A 1 AS Hamm Bockum [80] bis B 54 (Nordlippering), 59368 Werne"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 752,
+   "cells": [
+    "B 54",
+    "B 54 (Nordlippering) von L 518 (Nordlippestraße) bis L 507 (Selmer Landstraße), 59368 Werne"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 753,
+   "cells": [
+    "L 507",
+    "L 507 (Selmer Landstraße/Werner Straße) von B 54 (Nordlippering), 59368 Werne, bis K 44 (Zeche-Hermann-Wall), 59379 Selm"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 754,
+   "cells": [
+    "K 44",
+    "K 44 (Zeche-Hermann-Wall) von L 507 (Werner Straße) bis B 236 (Kreisstraße), 59379 Selm"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 755,
+   "cells": [
+    "B 236",
+    "B 236 von K 44 (Zeche-Hermann-Wall) bis K 8 (Gutenbergstraße), 59379 Selm"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 756,
+   "cells": [
+    "K 8",
+    "K 8 (Gutenbergstraße) von B 236 (Kreisstraße) bis Harkortstraße, 59379 Selm"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 757,
+   "cells": [
+    "Gemeindestraße",
+    "Harkortstraße von K 8 (Gutenbergstraße) bis Harkortstraße 14, 59379 Selm"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 758,
+   "cells": [
+    "L 403",
+    "L 403 (Hochdahler Straße/Ostring) von A 46 Kreuz Hilden [28] bis L 208 (Nordring), 40724 Hilden"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 759,
+   "cells": [
+    "L 208",
+    "L 208 (Nordring) von L 403 (Ostring) bis Diekhaus, 40724 Hilden"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 760,
+   "cells": [
+    "Gemeindestraße",
+    "Diekhaus von L 208 (Nordring) bis Diekhaus 22 – 24, 40724 Hilden"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 761,
+   "cells": [
+    "K 6",
+    "K 6 (Brassertstraße – Wulfener Straße) von A 52 AS Marl-Brassert [47] bis Brassertstraße, 45768 Marl"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Nordrhein-Westfalen",
+  "section": "Nachgeordnetes Streckennetz Nordrhein-Westfalen",
+  "new": {
+   "table": 14,
+   "row": 762,
+   "cells": [
+    "Gemeindestraße",
+    "Brassertstraße von K 6 (Wulfener Straße) bis Brassertstraße 212, 45768 Marl"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Rheinland-Pfalz",
+  "section": "Nachgeordnetes Streckennetz Rheinland-Pfalz",
+  "new": {
+   "table": 15,
+   "row": 55,
+   "cells": [
+    "Gemeindestraße",
+    "von B 271 über Karl-Heinz-Kipp-Straße bis Justus-von-Liebig-Straße 5, 55232 Alzey"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Rheinland-Pfalz",
+  "section": "Nachgeordnetes Streckennetz Rheinland-Pfalz",
+  "old": {
+   "table": 15,
+   "row": 60,
+   "cells": [
+    "Gemeindestraße",
+    "von L141 bis Europa-Allee 65, 54343 Föhren"
+   ]
+  },
+  "new": {
+   "table": 15,
+   "row": 61,
+   "cells": [
+    "Gemeindestraße",
+    "von L 141 bis Europa-Allee 65, 54343 Föhren"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Rheinland-Pfalz",
+  "section": "Nachgeordnetes Streckennetz Rheinland-Pfalz",
+  "old": {
+   "table": 15,
+   "row": 71,
+   "cells": [
+    "Gemeindestraße",
+    "von A6 (AS Kaiserslautern-Einsiedlerhof) über Jacob-Pfeiffer-Straße, bis Von-Miller-Straße und von B 270 über Opelkreisel bis Von-Miller-Straße und Von-Miller-Straße, 67661 Kaiserslautern"
+   ]
+  },
+  "new": {
+   "table": 15,
+   "row": 72,
+   "cells": [
+    "Gemeindestraße",
+    "von A 6 (AS Kaiserslautern-Einsiedlerhof) über Jacob-Pfeiffer-Straße, bis Von-Miller-Straße und von B 270 über Opelkreisel bis Von-Miller-Straße und Von-Miller-Straße, 67661 Kaiserslautern"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Rheinland-Pfalz",
+  "section": "Nachgeordnetes Streckennetz Rheinland-Pfalz",
+  "new": {
+   "table": 15,
+   "row": 80,
+   "cells": [
+    "Gemeindestraße",
+    "von B 9 bis August-Horch-Straße 7a, 56070 Koblenz"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Rheinland-Pfalz",
+  "section": "Nachgeordnetes Streckennetz Rheinland-Pfalz",
+  "new": {
+   "table": 15,
+   "row": 81,
+   "cells": [
+    "Gemeindestraße",
+    "von L 125 bis Am Rübenacher Wald 9, Zaunheimer Straße 7 und Im Sinderfeld 4, 56072 Koblenz"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Rheinland-Pfalz",
+  "section": "Nachgeordnetes Streckennetz Rheinland-Pfalz",
+  "new": {
+   "table": 15,
+   "row": 82,
+   "cells": [
+    "Gemeindestraße",
+    "Meurinstraße, 56630 Kretz"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Rheinland-Pfalz",
+  "section": "Nachgeordnetes Streckennetz Rheinland-Pfalz",
+  "new": {
+   "table": 15,
+   "row": 83,
+   "cells": [
+    "Gemeindestraße",
+    "von B 256 über Alliger Weg bis Waldstraße 17, 56642 Kruft"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Rheinland-Pfalz",
+  "section": "Nachgeordnetes Streckennetz Rheinland-Pfalz",
+  "new": {
+   "table": 15,
+   "row": 84,
+   "cells": [
+    "Gemeindestraße",
+    "von B 42 bis Max-Schwarz-Straße 3, 56112 Lahnstein"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Rheinland-Pfalz",
+  "section": "Nachgeordnetes Streckennetz Rheinland-Pfalz",
+  "new": {
+   "table": 15,
+   "row": 85,
+   "cells": [
+    "Gemeindestraße",
+    "von L 509 bis Landkommissärstraße 3, 76829 Landau in der Pfalz"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Rheinland-Pfalz",
+  "section": "Nachgeordnetes Streckennetz Rheinland-Pfalz",
+  "new": {
+   "table": 15,
+   "row": 93,
+   "cells": [
+    "Gemeindestraße",
+    "von B 327 bis Hans-Georg-Mettler-Straße 8, 54497 Morbach"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Rheinland-Pfalz",
+  "section": "Nachgeordnetes Streckennetz Rheinland-Pfalz",
+  "new": {
+   "table": 15,
+   "row": 94,
+   "cells": [
+    "Gemeindestraße",
+    "von Abzweig B 269 über Bischofsdhroner Straße, Industriestraße bis Hochwaldstraße 22, 54497 Morbach"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Rheinland-Pfalz",
+  "section": "Nachgeordnetes Streckennetz Rheinland-Pfalz",
+  "old": {
+   "table": 15,
+   "row": 98,
+   "cells": [
+    "Gemeindestraße",
+    "von L123 über Auf dem Dorn bis Ochtendunger Straße 30, 56648 Saffig"
+   ]
+  },
+  "new": {
+   "table": 15,
+   "row": 107,
+   "cells": [
+    "Gemeindestraße",
+    "von L 123 über Auf dem Dorn bis Ochtendunger Straße 30, 56648 Saffig"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Rheinland-Pfalz",
+  "section": "Nachgeordnetes Streckennetz Rheinland-Pfalz",
+  "old": {
+   "table": 15,
+   "row": 106,
+   "cells": [
+    "Gemeindestraße",
+    "von L 317 bis Bongard-und-Lind-Straße 1, 56414 Weroth"
+   ]
+  },
+  "new": {
+   "table": 15,
+   "row": 115,
+   "cells": [
+    "Gemeindestraße",
+    "von L 317 bis Bongard-und-Lindstraße 1, 56414 Weroth"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Saarland",
+  "section": "Nachgeordnetes Streckennetz Saarland",
+  "old": {
+   "table": 16,
+   "row": 11,
+   "cells": [
+    "L 111",
+    "von A 6 (AS St. Ingbert-Mitte) bis Südstraße 51, 66386 St. Ingbert"
+   ]
+  },
+  "new": {
+   "table": 16,
+   "row": 11,
+   "cells": [
+    "L 111",
+    "von A 6 (AS St. Ingbert-Mitte) bis Abzweig Südstraße, 66386 St. Ingbert"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Saarland",
+  "section": "Nachgeordnetes Streckennetz Saarland",
+  "old": {
+   "table": 16,
+   "row": 20,
+   "cells": [
+    "L 287",
+    "von A8 (AS Neunkirchen-Wellesweiler) bis Abzweig L 226"
+   ]
+  },
+  "new": {
+   "table": 16,
+   "row": 20,
+   "cells": [
+    "L 287",
+    "von A 8 (AS Neunkirchen-Wellesweiler) bis Abzweig L 226"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Saarland",
+  "section": "Nachgeordnetes Streckennetz Saarland",
+  "old": {
+   "table": 16,
+   "row": 24,
+   "cells": [
+    "Gemeindestraße",
+    "Südstraße,66701 Beckingen, von Abzweig L 347 bis Südstraße 6, 66701 Beckingen"
+   ]
+  },
+  "new": {
+   "table": 16,
+   "row": 24,
+   "cells": [
+    "Gemeindestraße",
+    "Südstraße, 66701 Beckingen, von Abzweig L 347 bis Südstraße 6, 66701 Beckingen"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Saarland",
+  "section": "Nachgeordnetes Streckennetz Saarland",
+  "old": {
+   "table": 16,
+   "row": 39,
+   "cells": [
+    "Gemeindestraße",
+    "Südstraße, 66386 St. Ingbert, von L111 bis Südstraße 51"
+   ]
+  },
+  "new": {
+   "table": 16,
+   "row": 39,
+   "cells": [
+    "Gemeindestraße",
+    "Südstraße, 66386 St. Ingbert, von Abzweig L111 bis Einmündung Heinrich-Imbusch-Straße"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Saarland",
+  "section": "Nachgeordnetes Streckennetz Saarland",
+  "new": {
+   "table": 16,
+   "row": 40,
+   "cells": [
+    "Gemeindestraße",
+    "Heinrich-Imbusch-Straße, 66386 St. Ingbert"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Saarland",
+  "section": "Nachgeordnetes Streckennetz Saarland",
+  "new": {
+   "table": 16,
+   "row": 41,
+   "cells": [
+    "Gemeindestraße",
+    "Im Schiffelland, 66386 St. Ingbert"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Saarland",
+  "section": "Nachgeordnetes Streckennetz Saarland",
+  "new": {
+   "table": 16,
+   "row": 49,
+   "cells": [
+    "Gemeindestraße",
+    "Werner-Stickling-Straße, 66740 Saarlouis"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Sachsen",
+  "section": "Nachgeordnetes Streckennetz Sachsen",
+  "old": {
+   "table": 17,
+   "row": 3,
+   "cells": [
+    "B 6 S 8a",
+    "von A 9 (AS Goßkugel) über B 6, S 8a und Hans-Wittwer-Straße bis Zufahrt Flughafen Leipzig/Halle TOR 71 und weiter bis TOR 70"
+   ]
+  },
+  "new": {
+   "table": 17,
+   "row": 3,
+   "cells": [
+    "B 6 S 8a",
+    "von A 9 (AS Großkugel) über B 6, S 8a und Hans-Wittwer-Straße bis Zufahrt Flughafen Leipzig/Halle TOR 71 und weiter bis TOR 70"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Sachsen",
+  "section": "Nachgeordnetes Streckennetz Sachsen",
+  "old": {
+   "table": 17,
+   "row": 19,
+   "cells": [
+    "B 173 K 7816",
+    "von A 72 (AS Treuen) über S 298 und K 7816 bis Treuen, Treuener Höhe 1 – 4"
+   ]
+  },
+  "new": {
+   "table": 17,
+   "row": 19,
+   "cells": [
+    "S 298 K 7816",
+    "von A 72 (AS Treuen) über S 298 und K 7816 bis Treuen, Treuener Höhe 1 – 4"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Sachsen",
+  "section": "Nachgeordnetes Streckennetz Sachsen",
+  "old": {
+   "table": 17,
+   "row": 22,
+   "cells": [
+    "B 173",
+    "von A 17 (AS Dresden-Gorbitz) über B 173/Coventrystraße, Fröbelstraße über Waltherstraße bis Dresden, Potthoffstraße (GVZDresden)"
+   ]
+  },
+  "new": {
+   "table": 17,
+   "row": 22,
+   "cells": [
+    "B 173",
+    "von A 17 (AS Dresden-Gorbitz) über B 173/Coventrystraße, Fröbelstraße über Waltherstraße bis Dresden, Potthoffstraße (GVZ Dresden)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Sachsen",
+  "section": "Nachgeordnetes Streckennetz Sachsen",
+  "old": {
+   "table": 17,
+   "row": 31,
+   "cells": [
+    "B 2 Gemeinde- verbindungsstraße (Regensburger Straße/ehem. S9), K6529",
+    "von Kossaer Straße, Leipzig über B 2 Regensburger Straße und K 6529 bis BMW-Allee, Leipzig"
+   ]
+  },
+  "new": {
+   "table": 17,
+   "row": 31,
+   "cells": [
+    "B 2 Gemeindeverbindungsstraße (Regensburger Straße/ehem. S9), K6529",
+    "von Kossaer Straße, Leipzig über B 2 Regensburger Straße und K 6529 bis BMW-Allee, Leipzig"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Sachsen",
+  "section": "Nachgeordnetes Streckennetz Sachsen",
+  "old": {
+   "table": 17,
+   "row": 33,
+   "cells": [
+    "",
+    "von A 4 (AS Dresden-Flughafen) über Hermann-Reichelt-Straße bis Grenzstraße, Dresden"
+   ]
+  },
+  "new": {
+   "table": 17,
+   "row": 33,
+   "cells": [
+    "B 97",
+    "von A 4 (AS Dresden-Flughafen) über B97 Hermann-Reichelt-Straße bis Grenzstraße, Dresden"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Sachsen",
+  "section": "Nachgeordnetes Streckennetz Sachsen",
+  "old": {
+   "table": 17,
+   "row": 35,
+   "cells": [
+    "S 282",
+    "von A 72 (AS Zwickau-West) über S 293, S 282/Lengenfelder Straße bis Christoph-Graupner-Straße 2, Kirchberg"
+   ]
+  },
+  "new": {
+   "table": 17,
+   "row": 35,
+   "cells": [
+    "S 282 S 293",
+    "von A 72 (AS Zwickau-West) über S 293, S 282/Lengenfelder Straße bis Christoph-Graupner-Straße 2, Kirchberg"
+   ]
+  }
+ },
+ {
+  "type": "removed",
+  "kind": "land",
+  "land": "Sachsen",
+  "section": "Nachgeordnetes Streckennetz Sachsen",
+  "old": {
+   "table": 17,
+   "row": 41,
+   "cells": [
+    "",
+    ""
+   ]
+  }
+ },
+ {
+  "type": "removed",
+  "kind": "land",
+  "land": "Sachsen",
+  "section": "Nachgeordnetes Streckennetz Sachsen",
+  "old": {
+   "table": 17,
+   "row": 46,
+   "cells": [
+    "B 93 B 176",
+    "von Knoten A 72/B 93 bei Borna über Leipziger Straße B 176/B 93, Sachsenallee, B 176/B 93, B 93, Luckaer Straße, Altenburger Straße bis Stauffenbergstraße 16, Borna"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Sachsen",
+  "section": "Nachgeordnetes Streckennetz Sachsen",
+  "old": {
+   "table": 17,
+   "row": 47,
+   "cells": [
+    "B 93 B 175 S 283",
+    "von A 72 (AS Zwickau-West) über S 293, B 175 Sorge, Werdauer Straße, Kopernikusstraße, Jahnstraße, Pölbitzer Straße, Alfred-Schön-Allee bis Dorotheenstraße 41, Zwickau"
+   ]
+  },
+  "new": {
+   "table": 17,
+   "row": 45,
+   "cells": [
+    "B 93 B 175 S 283",
+    "von A 72 (AS Zwickau-Ost) über S 283, B93, B 175 Thurmer Straße, Pölbitzer Brücke, Pölbitzer Straße, Alfred-Schön-Allee bis Dorotheenstraße 41, Zwickau"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Sachsen",
+  "section": "Nachgeordnetes Streckennetz Sachsen",
+  "old": {
+   "table": 17,
+   "row": 48,
+   "cells": [
+    "B 93 B 173 B 175 S 293",
+    "von A 72 (AS Zwickau-West) über S 293, B173 Reichenbacher Straße, Humboldtstraße, B175/Crimmitschauer Straße, Horchstraße, Pölbitzer Straße, Alfred-Schön-Allee bis Dorotheenstraße 41, Zwickau"
+   ]
+  },
+  "new": {
+   "table": 17,
+   "row": 46,
+   "cells": [
+    "B 93 B 173 B 175 S 293",
+    "von A 72 (AS Zwickau-West) über S 293, B 173 Reichenbacher Straße, Humboldtstraße, B175/Crimmitschauer Straße, Horchstraße, Kolpingstraße, Pölbitzer Straße, Alfred-Schön-Allee bis Dorotheenstraße 41, Zwickau"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Sachsen",
+  "section": "Nachgeordnetes Streckennetz Sachsen",
+  "old": {
+   "table": 17,
+   "row": 51,
+   "cells": [
+    "B169",
+    "von A 72 (AS Plauen-Ost) über B 169, K 7814 bis Zum Plom (Gewerbegebiet), Neuensalz"
+   ]
+  },
+  "new": {
+   "table": 17,
+   "row": 49,
+   "cells": [
+    "B 169 K 7814",
+    "von A 72 (AS Plauen-Ost) über B 169, K 7814 bis Zum Plom (Gewerbegebiet), Neuensalz"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Sachsen",
+  "section": "Nachgeordnetes Streckennetz Sachsen",
+  "old": {
+   "table": 17,
+   "row": 55,
+   "cells": [
+    "S 95",
+    "von A 4 (AS Pulsnitz) über S 95, Pulsnitzer Straße bis An den Breiten, 01454 Leppersdorf"
+   ]
+  },
+  "new": {
+   "table": 17,
+   "row": 53,
+   "cells": [
+    "S 177",
+    "von A 4 (AS Pulsnitz) über S 177, Pulsnitzer Straße bis An den Breiten, 01454 Leppersdorf"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Sachsen",
+  "section": "Nachgeordnetes Streckennetz Sachsen",
+  "old": {
+   "table": 17,
+   "row": 59,
+   "cells": [
+    "S 283",
+    "von A72 (AS Zwickau-Ost) über S 283 nach Reinsdorf, Gabelsbergerstraße"
+   ]
+  },
+  "new": {
+   "table": 17,
+   "row": 57,
+   "cells": [
+    "S 283",
+    "von A 72 (AS Zwickau-Ost) über S 283 nach Reinsdorf, Gabelsbergerstraße"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Sachsen",
+  "section": "Nachgeordnetes Streckennetz Sachsen",
+  "old": {
+   "table": 17,
+   "row": 60,
+   "cells": [
+    "S 1",
+    "von A9 (AS Wiedemar) über S 1 zur Airterminal-Straße, bis Kreisverkehr, Ausfahrt Airterminal-Straße. Airterminal-Straße 4 Zufahrt Fa. Harry-Brot GmbH Rückfahrt: Wiedemar, Airterminal-Straße, S 1, An der Halleschen Straße, S 1, (AS Wiedemar) A 9"
+   ]
+  },
+  "new": {
+   "table": 17,
+   "row": 58,
+   "cells": [
+    "S 1",
+    "von A 9 (AS Wiedemar) über S 1 zur Airterminal-Straße, bis Kreisverkehr, Ausfahrt Airterminal-Straße. Airterminal-Straße 4 Zufahrt Fa. Harry-Brot GmbH Rückfahrt: Wiedemar, Airterminal-Straße, S 1, An der Halleschen Straße, S 1, (AS Wiedemar) A 9"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Sachsen",
+  "section": "Nachgeordnetes Streckennetz Sachsen",
+  "old": {
+   "table": 17,
+   "row": 61,
+   "cells": [
+    "S 200 B 169",
+    "von A4 (AS Chemnitz-Ost) über S 200, Ortsdurchfahrt Lichtenau, S 200, Kreuzung Brettmühle, B 169 bis Frankenberger Straße 151a"
+   ]
+  },
+  "new": {
+   "table": 17,
+   "row": 59,
+   "cells": [
+    "S 200 B 169",
+    "von A 4 (AS Chemnitz-Ost) über S 200, Ortsdurchfahrt Lichtenau, S 200, Kreuzung Brettmühle, B 169 bis Frankenberger Straße 151a"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Sachsen",
+  "section": "Nachgeordnetes Streckennetz Sachsen",
+  "old": {
+   "table": 17,
+   "row": 62,
+   "cells": [
+    "B97",
+    "von A4 (AS Dresden-Flughafen) über Hermann-Reichelt-Straße, B97, Flughafenstraße, Karl-Marx-Straße, Königsbrücker Landstraße, Königsbrücker Straße, Meschwitzstraße, Am Kohleplatz, An der Schleife 6"
+   ]
+  },
+  "new": {
+   "table": 17,
+   "row": 60,
+   "cells": [
+    "B 97",
+    "von A 4 (AS Dresden-Flughafen) über Hermann-Reichelt-Straße, B 97, Flughafenstraße, Karl-Marx-Straße, Königsbrücker Landstraße, Königsbrücker Straße, Meschwitzstraße, Am Kohleplatz, An der Schleife 6"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Sachsen",
+  "section": "Nachgeordnetes Streckennetz Sachsen",
+  "old": {
+   "table": 17,
+   "row": 63,
+   "cells": [
+    "B94 B169 S299",
+    "von A72 (AS Treuen) über S299 auf B169 bis Rodewisch, B94 auf B169 bis Am Graben 2, Rodewisch"
+   ]
+  },
+  "new": {
+   "table": 17,
+   "row": 61,
+   "cells": [
+    "B 94 B 169 S 299",
+    "von A 72 (AS Treuen) über S299 auf B169 bis Rodewisch, B 94 auf B 169 bis Am Graben 2, Rodewisch"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Sachsen",
+  "section": "Nachgeordnetes Streckennetz Sachsen",
+  "old": {
+   "table": 17,
+   "row": 64,
+   "cells": [
+    "B169",
+    "von Am Graben 2, 08228 Rodewisch über B169 bis Erschließungsstraße, 08237 Wernesgrün/Steinberg (Wernesgrüner Brauerei GmbH)"
+   ]
+  },
+  "new": {
+   "table": 17,
+   "row": 62,
+   "cells": [
+    "B 169",
+    "von Am Graben 2, 08228 Rodewisch über B 169 bis Erschließungsstraße, 08237 Wernesgrün/Steinberg (Wernesgrüner Brauerei GmbH)"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Sachsen",
+  "section": "Nachgeordnetes Streckennetz Sachsen",
+  "old": {
+   "table": 17,
+   "row": 65,
+   "cells": [
+    "S1 S8 B6",
+    "von A 14 (AS Schkeuditz) über S 8 oder von A 14 (AS Leipzig/Nord) über S 1, Poststraße; weiter über S 8a, Radefelder Allee, B6 Neue Hallesche Straße, rechts Strahmelner Allee, Kreisverkehr 1. Ausfahrt Zufahrt Firma DHG Dräxlmaier Rückfahrt: Firma DHG Dräxlmaier Kreisverkehr 3. Ausfahrt, Wiesenring, Stahmelner Allee, links B6 Neue Hallesche Straße, S 8a Radefelder Allee über S 1 Poststraße zur A 14 (AS Leipzig/Nord) oder S 8 zur A 14 (AS Schkeuditz)"
+   ]
+  },
+  "new": {
+   "table": 17,
+   "row": 63,
+   "cells": [
+    "S 1 S 8 B 6",
+    "von A 14 (AS Schkeuditz) über S 8 oder von A 14 (AS Leipzig/Nord) über S 1, Poststraße; weiter über S 8a, Radefelder Allee, B6 Neue Hallesche Straße, rechts Stahmelner Allee, Kreisverkehr 1. Ausfahrt Zufahrt Firma DHG Dräxlmaier Rückfahrt: Firma DHG Dräxlmaier Kreisverkehr 3. Ausfahrt, Wiesenring, Stahmelner Allee, links B 6 Neue Hallesche Straße, S 8a Radefelder Allee über S 1 Poststraße zur A 14 (AS Leipzig/Nord) oder S 8 zur A 14 (AS Schkeuditz)"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Sachsen",
+  "section": "Nachgeordnetes Streckennetz Sachsen",
+  "old": {
+   "table": 17,
+   "row": 66,
+   "cells": [
+    "B176 B93",
+    "Von A72 (AS Borna/Nord) über Leipziger Straße B176/B93, links Gewerbepark Borna-Ost bis Zufahrt Fa. Lekkerland"
+   ]
+  },
+  "new": {
+   "table": 17,
+   "row": 64,
+   "cells": [
+    "B 176 B 93",
+    "Von A 72 (AS Borna/Nord) über Leipziger Straße B 176/B 93, links Gewerbepark Borna-Ost bis Zufahrt Fa. Lekkerland"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Sachsen",
+  "section": "Nachgeordnetes Streckennetz Sachsen",
+  "new": {
+   "table": 17,
+   "row": 65,
+   "cells": [
+    "B 101",
+    "von Gewerbestraße 12, Nossen über Zellsteig, B 101, Augustusberg 62a und weiter über B 101, A 4 (AS Siebenlehn)"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Sachsen",
+  "section": "Nachgeordnetes Streckennetz Sachsen",
+  "new": {
+   "table": 17,
+   "row": 66,
+   "cells": [
+    "S 243 S 244",
+    "von A 72 (AS Chemnitz-Röhrsdorf) über S 243, Hartmannsdorfer Straße bis S 244, Ostring 6, 09212 Limbach-Oberfrohna"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Sachsen",
+  "section": "Nachgeordnetes Streckennetz Sachsen",
+  "new": {
+   "table": 17,
+   "row": 67,
+   "cells": [
+    "Landstraße Ortsstraße",
+    "Abfahrt von BAB A 4 AS Glauchau-West Links abbiegend in die Höckendorfer Straße Übergehend in den Seiferitzer Weg Danach übergehend in die S288 Kurz nach dem Ortseingang links abbiegend in die Siemensstraße Übergehend in die Ludwig-Erhardt-Straße Rechts abbiegend in die Peniger Straße Übergehend in die Boschstraße Emons Spedition GmbH, Boschstr. 16, 08371 Glauchau ist Zielstation"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Sachsen",
+  "section": "Nachgeordnetes Streckennetz Sachsen",
+  "new": {
+   "table": 17,
+   "row": 68,
+   "cells": [
+    "Ortsstraße Landstraße",
+    "Emons Spedition GmbH, Boschstr. 16, 08371 Glauchau ist Startpunkt Übergehend in die Peniger Straße Linksabbiegend in die Ludwig-Erhardt-Straße Übergehend in die Siemensstraße Rechts abbiegend auf die S288 Übergehend in den Seiferitzer Weg Übergehend in die Höckendorfer Straße Rechts abbiegend auf die BAB A 4 AS Glauchau-West"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Sachsen-Anhalt",
+  "section": "Nachgeordnetes Streckennetz Sachsen-Anhalt",
+  "new": {
+   "table": 18,
+   "row": 4,
+   "cells": [
+    "L 169 Gemeindestraßen",
+    "von A 14 (AS Gröbers) über L 169, Delitzscher Str. – Südstraße – Industriestraße"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Schleswig-Holstein",
+  "section": "Nachgeordnetes Streckennetz Schleswig-Holstein",
+  "old": {
+   "table": 19,
+   "row": 54,
+   "cells": [
+    "K 80 K 26 L 314",
+    "von A 24 (AS Reinbek) über K 80, K 26 (Sachsenwaldstraße), L 314 bis Sachsenwaldstraße 55–65, 24165 Reinbek"
+   ]
+  },
+  "new": {
+   "table": 19,
+   "row": 54,
+   "cells": [
+    "K 80 K 26 L 314",
+    "von A 24 (AS Reinbek) über K 80, K 26 (Sachsenwaldstraße), L 314 bis Sachsenwaldstraße 55 – 65, 24165 Reinbek"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Schleswig-Holstein",
+  "section": "Nachgeordnetes Streckennetz Schleswig-Holstein",
+  "old": {
+   "table": 19,
+   "row": 60,
+   "cells": [
+    "L 328 L 121",
+    "von A7 (AS 13 Neumünster Nord) über L 328, weiter über L 121 Itzehoer Straße bis Aldi Zentrallager Nortorf, An der Automeile 1, 24589 Nortorf"
+   ]
+  },
+  "new": {
+   "table": 19,
+   "row": 60,
+   "cells": [
+    "L 328 L 121",
+    "von A 7 (AS 13 Neumünster Nord) über L 328, weiter über L 121 Itzehoer Straße bis Aldi Zentrallager Nortorf, An der Automeile 1, 24589 Nortorf"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Schleswig-Holstein",
+  "section": "Nachgeordnetes Streckennetz Schleswig-Holstein",
+  "old": {
+   "table": 19,
+   "row": 62,
+   "cells": [
+    "B 202 L 255",
+    "von A 210 (AS Schacht-Audorf) bis L 255 Zum Hafen, über Marie-Curie-Straße bis Sport Tiedje GmbH, Gustav-Robert-Kirchhoff-Straße"
+   ]
+  },
+  "new": {
+   "table": 19,
+   "row": 62,
+   "cells": [
+    "B 202 L 255",
+    "Von A 210 (AS Schacht-Audorf) bis L 255 Zum Hafen, über Marie-Curie-Straße bis Sport Tiedje GmbH, Gustav-Robert-Kirchhoff-Straße"
+   ]
+  }
+ },
+ {
+  "type": "changed",
+  "kind": "land",
+  "land": "Schleswig-Holstein",
+  "section": "Nachgeordnetes Streckennetz Schleswig-Holstein",
+  "old": {
+   "table": 19,
+   "row": 67,
+   "cells": [
+    "L 320 L 210",
+    "von AS 18 Kaltenkirchen (A 7), über L 320 (Kieler Straße), L 210 (Norderstraße), L 210 (Barmstedter Straße), Am Springmoor bis Gewerbegebiet Moorkaten, 24568 Kaltenkirchen"
+   ]
+  },
+  "new": {
+   "table": 19,
+   "row": 67,
+   "cells": [
+    "L 320",
+    "von AS 18 Kaltenkirchen (A 7), über L 320 (Kieler Straße), L 210"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Schleswig-Holstein",
+  "section": "Nachgeordnetes Streckennetz Schleswig-Holstein",
+  "new": {
+   "table": 19,
+   "row": 68,
+   "cells": [
+    "L 210",
+    "(Norderstraße), L 210 (Barmstedter Straße), Am Springmoor bis Gewerbegebiet Moorkaten, 24568 Kaltenkirchen"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Thüringen",
+  "section": "Nachgeordnetes Streckennetz Thüringen",
+  "old": {
+   "table": 20,
+   "row": 20,
+   "cells": [
+    "Gemeindestraße zu A 4",
+    "von A 4 (AS Neudietendorf) über L 1044 Thöreyer Straße, Industriestraße, Garantstraße, Arnstädter Straße, L 1044 bis A 4 (AS Neudietendorf) Am Sülzenbrückener Weg zwischen Thöreyer Straße und Garantstraße Am Burgsteig 99334 Amt Wachsenburg"
+   ]
+  },
+  "new": {
+   "table": 20,
+   "row": 20,
+   "cells": [
+    "Gemeindestraße zu A 4",
+    "von A 4 (AS Neudietendorf) über L 1044 –Thöreyer Straße, Industriestraße, Garantstraße, Arnstädter Straße, L 1044 bis A 4 (AS Neudietendorf)–Am Sülzenbrückener Weg zwischen Thöreyer Straße und Garantstraße–Am Burgsteig 99334 Amt Wachsenburg"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "land",
+  "land": "Thüringen",
+  "section": "Nachgeordnetes Streckennetz Thüringen",
+  "old": {
+   "table": 20,
+   "row": 23,
+   "cells": [
+    "GVZ Erfurt und ILZ über B 7, L 1056 zu A 4",
+    "von A 4 (AS Erfurt-Vieselbach) über L 1056, B 7, GVZ und ILZ in 99098 Erfurt GVZ Erfurt: – August-Borsig-Straße – Bei den Foschäckern – Im Mittelfelde – In der Hochstedter Ecke – In der Langen Else – Heinrich-Queva-Straße – An der Büßlebener Grenze – An der Flurscheide ILZ Erfurt: – Joseph-Meyer-Straße"
+   ]
+  },
+  "new": {
+   "table": 20,
+   "row": 23,
+   "cells": [
+    "GVZ Erfurt und ILZ über B 7, L 1056 zu A 4",
+    "von A 4 (AS Erfurt-Vieselbach) über L 1056, B 7, GVZ und ILZ in 99098 Erfurt GVZ Erfurt: –August-Borsig-Straße–Bei den Foschäckern–Im Mittelfelde–In der Hochstedter Ecke–In der Langen Else–Heinrich-Queva-Straße–An der Büßlebener Grenze–An der Flurscheide ILZ Erfurt: –Joseph-Meyer-Straße"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Thüringen",
+  "section": "Nachgeordnetes Streckennetz Thüringen",
+  "new": {
+   "table": 20,
+   "row": 24,
+   "cells": [
+    "Gemeindestraße über L 3080 zu A 38",
+    "von A 38 (AS Nordhausen-West) über L 3080, Abzweig Darrweg, Kreisverkehr in Richtung Zeppelinweg bis Straße der Einheit 56, 99734 Nordhausen"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Thüringen",
+  "section": "Nachgeordnetes Streckennetz Thüringen",
+  "new": {
+   "table": 20,
+   "row": 25,
+   "cells": [
+    "Gemeindestraße über B 247 zu A 38",
+    "von A 38 (AS Leinefelde-Worbis) über B 247, L 1032 bis Kreisverkehr Birkunger Straße/Abzweig Milchhof bis Birkunger Straße 63, 37327 Leinefelde"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Thüringen",
+  "section": "Nachgeordnetes Streckennetz Thüringen",
+  "new": {
+   "table": 20,
+   "row": 26,
+   "cells": [
+    "Gemeindestraße über B 84 zu A 4",
+    "von A 4 (AS Eisenach-Ost) über B 84 (alt L 2113), Abzweig Gewerbegebiet Kindel bis Industriestraße 6, 99820 Hörselberg-Hainich"
+   ]
+  }
+ },
+ {
+  "type": "added",
+  "kind": "land",
+  "land": "Thüringen",
+  "section": "Nachgeordnetes Streckennetz Thüringen",
+  "new": {
+   "table": 20,
+   "row": 27,
+   "cells": [
+    "A 4 (AS Bucha) über L 2309",
+    "Ortsdurchfahrt Schorba bis Abzweig Am Amselberg 1, 07751 Bucha"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "autohof",
+  "land": "Bayern",
+  "section": "Fahrtstrecken zu Autohöfen neben Autobahnen (Bayern)",
+  "old": {
+   "table": 21,
+   "row": 2,
+   "cells": [
+    "Autohof Geiselwind (Scheinfelder Straße 15, 96160 Geiselwind",
+    "AS Geiselwind (76)",
+    "A 3/St 2257/Scheinfelder Straße"
+   ]
+  },
+  "new": {
+   "table": 21,
+   "row": 2,
+   "cells": [
+    "Autohof Geiselwind (Scheinfelder Straße 15, 96160 Geiselwind)",
+    "AS Geiselwind (76)",
+    "A 3/St 2257/Scheinfelder Straße"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "autohof",
+  "land": "Bayern",
+  "section": "Fahrtstrecken zu Autohöfen neben Autobahnen (Bayern)",
+  "old": {
+   "table": 21,
+   "row": 3,
+   "cells": [
+    "Autohof Neumarkt (Ludwig-Erhard-Ring 2, 92348 Berg bei Neumarkt in der Oberpfalz)",
+    "AS Neumarkt idOPf (92a)",
+    "A 3/Karl-Schiller-Straße/Ludwig- Erhard-Ring"
+   ]
+  },
+  "new": {
+   "table": 21,
+   "row": 3,
+   "cells": [
+    "Autohof Neumarkt (Ludwig-Erhard-Ring 2, 92348 Berg bei Neumarkt in der Oberpfalz)",
+    "AS Neumarkt i.d.OPf. (92a)",
+    "A 3/Karl-Schiller-Straße/Ludwig-Erhard-Ring"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "autohof",
+  "land": "Bayern",
+  "section": "Fahrtstrecken zu Autohöfen neben Autobahnen (Bayern)",
+  "old": {
+   "table": 21,
+   "row": 5,
+   "cells": [
+    "Autohof Hengersberg (Donaustraße 4 und 8, 94491 Hengersberg)",
+    "AS Hengersberg (111)",
+    "A 3/B 533/St 2125/St 2126/ Donaustraße"
+   ]
+  },
+  "new": {
+   "table": 21,
+   "row": 5,
+   "cells": [
+    "Autohof Hengersberg (Donaustraße 4 und 8, 94491 Hengersberg)",
+    "AS Hengersberg (111)",
+    "A 3/B 533/St 2125/St 2126/Donaustraße"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "autohof",
+  "land": "Bayern",
+  "section": "Fahrtstrecken zu Autohöfen neben Autobahnen (Bayern)",
+  "old": {
+   "table": 21,
+   "row": 14,
+   "cells": [
+    "Autohof Schweinfurt (Straßburgstraße 1, 97424 Schweinfurt)",
+    "AS Schweinfurt-Hafen (6)",
+    "A 70/Europa-Allee/Romstraße/ Straßburgstraße"
+   ]
+  },
+  "new": {
+   "table": 21,
+   "row": 14,
+   "cells": [
+    "Autohof Schweinfurt (Straßburgstraße 1, 97424 Schweinfurt)",
+    "AS Schweinfurt-Hafen (6)",
+    "A 70/Europa-Allee/Romstraße/Straßburgstraße"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "autohof",
+  "land": "Bayern",
+  "section": "Fahrtstrecken zu Autohöfen neben Autobahnen (Bayern)",
+  "old": {
+   "table": 21,
+   "row": 18,
+   "cells": [
+    "Autohof Mitterteich (Gottlieb-Daimler-Straße 4-6, 95666 Mitterteich)",
+    "AS Mitterteich-Süd (17)",
+    "A 93/B 299/Gottlieb-Daimler-Straße"
+   ]
+  },
+  "new": {
+   "table": 21,
+   "row": 18,
+   "cells": [
+    "Autohof Mitterteich (Gottlieb-Daimler-Straße 4 – 6, 95666 Mitterteich)",
+    "AS Mitterteich-Süd (17)",
+    "A 93/B 299/Gottlieb-Daimler-Straße"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "autohof",
+  "land": "Bayern",
+  "section": "Fahrtstrecken zu Autohöfen neben Autobahnen (Bayern)",
+  "old": {
+   "table": 21,
+   "row": 19,
+   "cells": [
+    "Autohof Bergler (Am Gewerbepark 2 A, 92670 Windischeschenbach)",
+    "AS Windischeschenbach (20)",
+    "A 93/St 2181/Am Gewerbepark"
+   ]
+  },
+  "new": {
+   "table": 21,
+   "row": 19,
+   "cells": [
+    "Autohof Bergler (Am Gewerbepark 2a, 92670 Windischeschenbach)",
+    "AS Windischeschenbach (20)",
+    "A 93/St 2181/Am Gewerbepark"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "autohof",
+  "land": "Bayern",
+  "section": "Fahrtstrecken zu Autohöfen neben Autobahnen (Bayern)",
+  "old": {
+   "table": 21,
+   "row": 20,
+   "cells": [
+    "Autohof Wernberg-Köblitz (Keplerstraße 1, 92533 Wernberg-Köblitz)",
+    "AS Wernberg-Köblitz (27)",
+    "A 93/B14/Klaus-Conrad-Straße/Keplerstraße 1"
+   ]
+  },
+  "new": {
+   "table": 21,
+   "row": 20,
+   "cells": [
+    "Autohof Wernberg-Köblitz (Keplerstraße 1, 92533 Wernberg-Köblitz)",
+    "AS Wernberg-Köblitz (27)",
+    "A 93/B14/Klaus-Conrad-Straße/ Keplerstraße 1"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "autohof",
+  "land": "Bayern",
+  "section": "Fahrtstrecken zu Autohöfen neben Autobahnen (Bayern)",
+  "old": {
+   "table": 21,
+   "row": 21,
+   "cells": [
+    "Autohof Schwandorf-Mitte (Am Richtfeld 1, 92442 Wackersdorf)",
+    "AS Schwandorf-Mitte (33)",
+    "A 93/B 85/AS Industriegebiet Alberndorf/Gewerbepark Alberndorf/ Am Richtfeld 1"
+   ]
+  },
+  "new": {
+   "table": 21,
+   "row": 21,
+   "cells": [
+    "Autohof Schwandorf-Mitte (Am Richtfeld 1, 92442 Wackersdorf)",
+    "AS Schwandorf-Mitte (33)",
+    "A 93/B 85/AS Industriegebiet Alberndorf/Gewerbepark Alberndorf/Am Richtfeld 1"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "rastplatz",
+  "land": "Bayern",
+  "section": "Geeignete Rastplätze an Bundesautobahnen in Bayern",
+  "old": {
+   "table": 22,
+   "row": 1,
+   "cells": [
+    "Euro Rastpark Schweitenkirchen (Robert-Koch-Straße 1, 85301 Schweitenkirchen)",
+    "AS Pfaffenhofen (66)",
+    "A9/St 2045/Robert-Koch-Straße"
+   ]
+  },
+  "new": {
+   "table": 22,
+   "row": 1,
+   "cells": [
+    "Euro Rastpark Schweitenkirchen (Robert-Koch-Straße 1, 85301 Schweitenkirchen)",
+    "AS Pfaffenhofen (66)",
+    "A 9/St 2045/Robert-Koch-Straße"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "rastplatz",
+  "land": "Brandenburg",
+  "section": "Geeignete Rastplätze an Bundesautobahnen in Brandenburg",
+  "old": {
+   "table": 23,
+   "row": 33,
+   "cells": [
+    "Rastanlage Randow-Bruch-Nord",
+    "zwischen AS Schmölln und AD Kreuz Uckermark",
+    "A11"
+   ]
+  },
+  "new": {
+   "table": 23,
+   "row": 33,
+   "cells": [
+    "Rastanlage Randow-Bruch-Nord",
+    "zwischen AS Schmölln und AD Kreuz Uckermark",
+    "A 11"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "rastplatz",
+  "land": "Brandenburg",
+  "section": "Geeignete Rastplätze an Bundesautobahnen in Brandenburg",
+  "old": {
+   "table": 23,
+   "row": 34,
+   "cells": [
+    "Rastanlage Randow-Bruch-Süd",
+    "zwischen AD Kreuz Uckermark und AS Schmölln",
+    "A11"
+   ]
+  },
+  "new": {
+   "table": 23,
+   "row": 34,
+   "cells": [
+    "Rastanlage Randow-Bruch-Süd",
+    "zwischen AD Kreuz Uckermark und AS Schmölln",
+    "A 11"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "rastplatz",
+  "land": "Brandenburg",
+  "section": "Geeignete Rastplätze an Bundesautobahnen in Brandenburg",
+  "old": {
+   "table": 23,
+   "row": 35,
+   "cells": [
+    "Tank- und Rastanlage Biegener Hellen – Süd",
+    "zwischen AS Müllrose und AS Frankfurt (Oder) – West",
+    "A12"
+   ]
+  },
+  "new": {
+   "table": 23,
+   "row": 35,
+   "cells": [
+    "Tank- und Rastanlage Biegener Hellen – Süd",
+    "zwischen AS Müllrose und AS Frankfurt (Oder) – West",
+    "A 12"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "rastplatz",
+  "land": "Brandenburg",
+  "section": "Geeignete Rastplätze an Bundesautobahnen in Brandenburg",
+  "old": {
+   "table": 23,
+   "row": 36,
+   "cells": [
+    "Tank- und Rastanlage Biegener Hellen – Nord",
+    "zwischen AS Frankfurt (Oder) – West und AS Müllrose",
+    "A12"
+   ]
+  },
+  "new": {
+   "table": 23,
+   "row": 36,
+   "cells": [
+    "Tank- und Rastanlage Biegener Hellen – Nord",
+    "zwischen AS Frankfurt (Oder) – West und AS Müllrose",
+    "A 12"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "rastplatz",
+  "land": "Brandenburg",
+  "section": "Geeignete Rastplätze an Bundesautobahnen in Brandenburg",
+  "old": {
+   "table": 23,
+   "row": 39,
+   "cells": [
+    "Rastanlage Ravensmühle-Ost",
+    "zwischen LG Mecklenburg-Vorpommern und AS Strasburg (Uckermark)",
+    "A20"
+   ]
+  },
+  "new": {
+   "table": 23,
+   "row": 39,
+   "cells": [
+    "Rastanlage Ravensmühle-Ost",
+    "zwischen LG Mecklenburg-Vorpommern und AS Strasburg (Uckermark)",
+    "A 20"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "rastplatz",
+  "land": "Brandenburg",
+  "section": "Geeignete Rastplätze an Bundesautobahnen in Brandenburg",
+  "old": {
+   "table": 23,
+   "row": 40,
+   "cells": [
+    "Rastanlage Ravensmühle-West",
+    "zwischen AS Strasburg (Uckermark) und LG Mecklenburg-Vorpommern",
+    "A20"
+   ]
+  },
+  "new": {
+   "table": 23,
+   "row": 40,
+   "cells": [
+    "Rastanlage Ravensmühle-West",
+    "zwischen AS Strasburg (Uckermark) und LG Mecklenburg-Vorpommern",
+    "A 20"
+   ]
+  }
+ },
+ {
+  "type": "editorial",
+  "kind": "autohof",
+  "land": "Nordrhein-Westfalen",
+  "section": "Fahrtstrecken zu Autohöfen neben Autobahnen (Nordrhein-Westfalen)",
+  "old": {
+   "table": 28,
+   "row": 10,
+   "cells": [
+    "Autohof Holthausen",
+    "AS Holthausen [25]",
+    "A 46/Oerschbachstraße/ Am Dammsteg/Burgenlandweg"
+   ]
+  },
+  "new": {
+   "table": 28,
+   "row": 10,
+   "cells": [
+    "Autohof Holthausen",
+    "AS Holthausen [25]",
+    "A 46/Oerschbachstraße/Am Dammsteg/Burgenlandweg"
+   ]
+  }
+ }
+]
