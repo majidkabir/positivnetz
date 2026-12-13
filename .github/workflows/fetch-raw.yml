@@ -57,11 +57,13 @@ jobs:
           if [ ! -f germany-latest.osm.pbf ] || [ -n "$(find germany-latest.osm.pbf -mtime +6)" ]; then
             curl -fsSL -o germany-latest.osm.pbf https://download.geofabrik.de/europe/germany-latest.osm.pbf
           fi
+          curl -fsSL -o out/germany.poly https://download.geofabrik.de/europe/germany.poly
           osmium fileinfo -e germany-latest.osm.pbf | grep -E 'Timestamp|osmosis_replication_timestamp|Number of' | head -8 | tee out/osm-fileinfo.txt
           mkdir -p out/osm
           osmium tags-filter germany-latest.osm.pbf \
             w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link \
             n/highway=motorway_junction \
+            r/admin_level=2,4 \
             -o out/osm/roads.osm.pbf --overwrite
           ls -la out/osm
       - name: Store on raw branch
