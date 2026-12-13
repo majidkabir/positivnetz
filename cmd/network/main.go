@@ -1,0 +1,173 @@
+// Command network places the Autobahn rows of the annex on OpenStreetMap and
+// writes GeoJSON plus a report of every segment it could not place.
+package main
+
+import (
+	"bufio"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"log"
+	"math"
+	"os"
+	"path/filepath"
+	"sort"
+	"strings"
+
+	"github.com/majidkabir/positivnetz/internal/annex"
+	"github.com/majidkabir/positivnetz/internal/match"
+	"github.com/majidkabir/positivnetz/internal/osm"
+)
+
+func main() {
+	oplPath := flag.String("opl", "", "OPL road extract (osmium cat -f opl)")
+	polyPath := flag.String("poly", "", "Geofabrik germany.poly (optional, for border ends)")
+	annexPath := flag.String("annex", "data/annex/2026-I-345.json", "parsed annex")
+	osmDate := flag.String("osm-date", "", "date of the OSM data, for the report")
+	out := flag.String("out", "data/network", "output folder")
+	flag.Parse()
+
+	var a annex.Annex
+	b, err := os.ReadFile(*annexPath)
+	must(err)
+	must(json.Unmarshal(b, &a))
+	version := strings.TrimSuffix(filepath.Base(*annexPath), ".json")
+
+	f, err := os.Open(*oplPath)
+	must(err)
+	d, err := osm.Read(bufio.NewReaderSize(f, 1<<20))
+	f.Close()
+	must(err)
+	log.Printf("osm: %d ways, %d junctions", len(d.Ways), len(d.Junctions))
+	ix := match.NewIndex(d)
+	if *polyPath != "" {
+		pf, err := os.Open(*polyPath)
+		must(err)
+		ix.Border, err = match.ReadPoly(pf)
+		pf.Close()
+		must(err)
+	}
+
+	type feature struct {
+		Type       string         `json:"type"`
+		Geometry   map[string]any `json:"geometry"`
+		Properties map[string]any `json:"properties"`
+	}
+	var feats []feature
+	var results []row
+	for _, t := range a.Tables {
+		if t.Kind != "autobahn" {
+			continue
+		}
+		for _, r := range t.Rows {
+			road := r.Cells[0]
+			g := ix.RoadGraph(road, "motorway", "trunk")
+			for si, s := range match.ParseRow(r.Cells[1]) {
+				res := ix.Place(g, road, s)
+				id := fmt.Sprintf("%s/t%d/r%d/s%d", version, t.N, r.N, si+1)
+				results = append(results, row{ID: id, Table: t.N, Row: r.N, Res: res})
+				if len(res.Path) < 2 {
+					continue
+				}
+				feats = append(feats, feature{
+					Type:     "Feature",
+					Geometry: geometry(res.Path),
+					Properties: map[string]any{
+						"id": id, "road": road, "table": t.N, "row": r.N, "segment": si + 1,
+						"text": s.Text, "row_text": r.Cells[1], "status": res.Status, "km": res.KM,
+						"points": res.Points, "note": res.Reason, "source": a.Fundstelle,
+					},
+				})
+			}
+		}
+	}
+	must(os.MkdirAll(*out, 0o755))
+	fc := map[string]any{"type": "FeatureCollection", "features": feats,
+		"license": "ODbL-1.0; contains OpenStreetMap data © OpenStreetMap contributors",
+		"source":  a.Fundstelle, "osm_date": *osmDate}
+	jb, err := json.Marshal(fc)
+	must(err)
+	must(os.WriteFile(filepath.Join(*out, "autobahn.geojson"), jb, 0o644))
+	must(os.WriteFile(filepath.Join(*out, "autobahn-report.md"), []byte(report(a, results, *osmDate)), 0o644))
+}
+
+type row struct {
+	ID         string
+	Table, Row int
+	Res        match.Result
+}
+
+func geometry(path [][]float64) map[string]any {
+	var lines [][][]float64
+	var cur [][]float64
+	for _, p := range path {
+		if p == nil {
+			if len(cur) > 1 {
+				lines = append(lines, cur)
+			}
+			cur = nil
+			continue
+		}
+		cur = append(cur, []float64{round(p[0]), round(p[1])})
+	}
+	if len(cur) > 1 {
+		lines = append(lines, cur)
+	}
+	if len(lines) == 1 {
+		return map[string]any{"type": "LineString", "coordinates": lines[0]}
+	}
+	return map[string]any{"type": "MultiLineString", "coordinates": lines}
+}
+
+func round(x float64) float64 { return math.Round(x*1e6) / 1e6 }
+
+func must(err error) {
+	if err != nil {
+		log.Fatal(err)
+	}
+}
+
+func report(a annex.Annex, rs []row, osmDate string) string {
+	var b strings.Builder
+	count := map[string]int{}
+	for _, r := range rs {
+		count[r.Res.Status]++
+	}
+	fmt.Fprintf(&b, "# Autobahn sections on OpenStreetMap\n\n")
+	fmt.Fprintf(&b, "Regulation: %s. OSM data: %s.\n\n", a.Fundstelle, osmDate)
+	fmt.Fprintf(&b, "| status | segments |\n|---|---:|\n| matched (both ends at a named junction or a road crossing) | %d |\n| approx (an end was placed by a rule, see notes) | %d |\n| unmatched (not placed) | %d |\n\n",
+		count["matched"], count["approx"], count["unmatched"])
+	b.WriteString("Nothing here is guessed silently: every end says how it was placed. Check `approx` rows before relying on them.\n\n")
+	sections := []string{"unmatched", "approx", "matched"}
+	for _, st := range sections {
+		fmt.Fprintf(&b, "## %s\n\n| row | segment | km | from | to | note |\n|---|---|---:|---|---|---|\n", st)
+		sorted := append([]row(nil), rs...)
+		sort.SliceStable(sorted, func(i, j int) bool { return sorted[i].Row < sorted[j].Row })
+		for _, r := range sorted {
+			if r.Res.Status != st {
+				continue
+			}
+			from, to := "", ""
+			if len(r.Res.Points) > 0 {
+				from = pt(r.Res.Points[0])
+				to = pt(r.Res.Points[len(r.Res.Points)-1])
+			}
+			fmt.Fprintf(&b, "| %s (Z. %d) | %s | %.1f | %s | %s | %s |\n", r.Res.Road, r.Row, esc(r.Res.Text), r.Res.KM, from, to, esc(r.Res.Reason))
+		}
+		b.WriteString("\n")
+	}
+	return b.String()
+}
+
+func pt(p match.Point) string {
+	s := p.Method
+	if p.Node != 0 {
+		s = fmt.Sprintf("[%s](https://www.openstreetmap.org/node/%d)", p.Method, p.Node)
+	}
+	if p.Note != "" && p.Method != "junction" {
+		s += ": " + esc(p.Note)
+	}
+	return s
+}
+
+func esc(s string) string { return strings.ReplaceAll(s, "|", "\\|") }

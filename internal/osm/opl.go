@@ -1,0 +1,169 @@
+// Package osm reads the subset of OpenStreetMap data the project needs from
+// an OPL file (osmium's text format, nodes before ways).
+package osm
+
+import (
+	"bufio"
+	"io"
+	"sort"
+	"strconv"
+	"strings"
+)
+
+// Data holds nodes, ways and junction nodes.
+type Data struct {
+	nodeID   []int64
+	lat, lon []float64
+	Ways     []Way
+	// Junctions maps node ID to the name/ref of a highway=motorway_junction.
+	Junctions map[int64]Junction
+}
+
+// Way is an OSM way with the tags the project uses.
+type Way struct {
+	ID      int64
+	Highway string
+	Ref     []string // split on ";", e.g. ["A 2", "E 30"]
+	Name    string
+	Oneway  string
+	Nodes   []int64
+}
+
+// Junction is a highway=motorway_junction node.
+type Junction struct {
+	Name string
+	Ref  string
+}
+
+// Coord returns the position of a node.
+func (d *Data) Coord(id int64) (lat, lon float64, ok bool) {
+	i := sort.Search(len(d.nodeID), func(i int) bool { return d.nodeID[i] >= id })
+	if i == len(d.nodeID) || d.nodeID[i] != id {
+		return 0, 0, false
+	}
+	return d.lat[i], d.lon[i], true
+}
+
+// Read parses OPL. Only ways with a highway tag are kept.
+func Read(r io.Reader) (*Data, error) {
+	d := &Data{Junctions: map[int64]Junction{}}
+	sc := bufio.NewScanner(r)
+	sc.Buffer(make([]byte, 1<<20), 1<<26)
+	sorted := true
+	for sc.Scan() {
+		line := sc.Text()
+		if len(line) < 2 {
+			continue
+		}
+		switch line[0] {
+		case 'n':
+			id, tags, x, y := parseNode(line)
+			if n := len(d.nodeID); n > 0 && d.nodeID[n-1] > id {
+				sorted = false
+			}
+			d.nodeID = append(d.nodeID, id)
+			d.lat = append(d.lat, y)
+			d.lon = append(d.lon, x)
+			if tags != "" && strings.Contains(tags, "highway=motorway_junction") {
+				t := parseTags(tags)
+				d.Junctions[id] = Junction{Name: t["name"], Ref: t["ref"]}
+			}
+		case 'w':
+			w, ok := parseWay(line)
+			if ok {
+				d.Ways = append(d.Ways, w)
+			}
+		}
+	}
+	if err := sc.Err(); err != nil {
+		return nil, err
+	}
+	if !sorted {
+		idx := make([]int, len(d.nodeID))
+		for i := range idx {
+			idx[i] = i
+		}
+		sort.Slice(idx, func(a, b int) bool { return d.nodeID[idx[a]] < d.nodeID[idx[b]] })
+		ids, la, lo := make([]int64, len(idx)), make([]float64, len(idx)), make([]float64, len(idx))
+		for i, j := range idx {
+			ids[i], la[i], lo[i] = d.nodeID[j], d.lat[j], d.lon[j]
+		}
+		d.nodeID, d.lat, d.lon = ids, la, lo
+	}
+	return d, nil
+}
+
+func fields(line string) (id int64, f map[byte]string) {
+	parts := strings.Split(line, " ")
+	id, _ = strconv.ParseInt(parts[0][1:], 10, 64)
+	f = map[byte]string{}
+	for _, p := range parts[1:] {
+		if p != "" {
+			f[p[0]] = p[1:]
+		}
+	}
+	return id, f
+}
+
+func parseNode(line string) (id int64, tags string, x, y float64) {
+	id, f := fields(line)
+	x, _ = strconv.ParseFloat(f['x'], 64)
+	y, _ = strconv.ParseFloat(f['y'], 64)
+	return id, f['T'], x, y
+}
+
+func parseWay(line string) (Way, bool) {
+	id, f := fields(line)
+	t := parseTags(f['T'])
+	if t["highway"] == "" {
+		return Way{}, false
+	}
+	w := Way{ID: id, Highway: t["highway"], Name: t["name"], Oneway: t["oneway"]}
+	for _, r := range strings.Split(t["ref"], ";") {
+		if r = strings.TrimSpace(r); r != "" {
+			w.Ref = append(w.Ref, r)
+		}
+	}
+	if nl := f['N']; nl != "" {
+		for _, n := range strings.Split(nl, ",") {
+			v, err := strconv.ParseInt(strings.TrimPrefix(n, "n"), 10, 64)
+			if err == nil {
+				w.Nodes = append(w.Nodes, v)
+			}
+		}
+	}
+	return w, true
+}
+
+// parseTags decodes "k=v,k2=v2" with OPL %hex% escapes.
+func parseTags(s string) map[string]string {
+	m := map[string]string{}
+	if s == "" {
+		return m
+	}
+	for _, kv := range strings.Split(s, ",") {
+		k, v, _ := strings.Cut(kv, "=")
+		m[unescape(k)] = unescape(v)
+	}
+	return m
+}
+
+func unescape(s string) string {
+	if !strings.Contains(s, "%") {
+		return s
+	}
+	var b strings.Builder
+	for i := 0; i < len(s); i++ {
+		if s[i] == '%' {
+			if j := strings.IndexByte(s[i+1:], '%'); j >= 0 {
+				if r, err := strconv.ParseUint(s[i+1:i+1+j], 16, 32); err == nil {
+					b.WriteRune(rune(r))
+					i += j + 1
+					continue
+				}
+			}
+		}
+		b.WriteByte(s[i])
+	}
+	return b.String()
+}

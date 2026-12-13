@@ -1,0 +1,48 @@
+name: network
+# Places the annex on current OpenStreetMap data and commits the result.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1" # weekly, Monday night
+permissions:
+  contents: write
+concurrency: network
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Cache OSM Germany
+        uses: actions/cache@v4
+        with:
+          path: germany-latest.osm.pbf
+          key: osm-de-${{ github.run_id }}
+          restore-keys: osm-de-
+      - name: OSM road extract
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool >/dev/null
+          if [ ! -f germany-latest.osm.pbf ] || [ -n "$(find germany-latest.osm.pbf -mtime +6)" ]; then
+            curl -fsSL -o germany-latest.osm.pbf https://download.geofabrik.de/europe/germany-latest.osm.pbf
+          fi
+          curl -fsSL -o germany.poly https://download.geofabrik.de/europe/germany.poly
+          osmium fileinfo -g header.option.osmosis_replication_timestamp germany-latest.osm.pbf | cut -c1-10 > osm-date.txt
+          osmium tags-filter germany-latest.osm.pbf \
+            w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link \
+            n/highway=motorway_junction -o roads.osm.pbf --overwrite
+          osmium cat roads.osm.pbf -f opl,add_metadata=false -o roads.opl --overwrite
+      - name: Place the sections
+        run: go run ./cmd/network -opl roads.opl -poly germany.poly -osm-date "$(cat osm-date.txt)" -out data/network
+      - name: Commit if changed
+        run: |
+          set -euo pipefail
+          git add data/network
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "network: OSM data of $(cat osm-date.txt)"
+          git push
