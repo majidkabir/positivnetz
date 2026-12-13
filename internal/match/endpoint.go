@@ -12,7 +12,7 @@ type Endpoint struct {
 	Kind    string   `json:"kind"` // AS, AK, AD, junction, BG, LG, start, road
 	Name    string   `json:"name,omitempty"`
 	Cross   []string `json:"cross,omitempty"`   // road refs named in the text
-	Hint    string   `json:"hint,omitempty"`    // a nearby junction ("nahe AK X")
+	Hint    string   `json:"hint,omitempty"`    // a nearby junction ("nahe AK X") or the junction on the crossing road
 	Country string   `json:"country,omitempty"` // for BG: the neighbour country
 }
 
@@ -31,7 +31,10 @@ var (
 	reParen  = regexp.MustCompile(`\s*\(([^()]*(?:\([^()]*\)[^()]*)*)\)`)
 	reHint   = regexp.MustCompile(`(?:nahe|vor)\s+((?:AK|AD|AS)\s+[^,()]+?)\s*$`)
 	reKm     = regexp.MustCompile(`bei km\s*[–-]?\s*[\d,]+\s*`)
-	reLeadIn = regexp.MustCompile(`^(?:zur Überleitung auf die|zum Anschluss an die|Übergang|Anschluss)\s+`)
+	reLeadIn = regexp.MustCompile(`^(?:zur Überleitung auf die|zum Anschluss an die|Übergang zur|Übergang|Anschluss|Ausfahrt|Abzweig auf|Abzweig|Einmündung|Kreuzung mit)\s+`)
+	reRefJct = regexp.MustCompile(`^((?:A|B) \d+[a-z]?),? (AS|AK|AD) (.+)$`)
+	rePLZ    = regexp.MustCompile(`\b\d{5}\b`)
+	reLocal  = regexp.MustCompile(`(?i)straße|weg\b|kreisel|kreisverkehr|stadtgrenze|ortsgrenze|hausnummer|gewerbegebiet|industriegebiet|autohof|tunnel|wendemöglichkeit|fährhafen`)
 )
 
 // ParseRow splits the text of an Autobahn row into segments.
@@ -176,8 +179,8 @@ func ParseEndpoint(t string) Endpoint {
 		}
 		e.Cross = nil
 		return e
-	case strings.HasPrefix(t, "LG "):
-		e.Kind, e.Name, e.Cross = "LG", strings.TrimPrefix(t, "LG "), nil
+	case strings.Contains(t, "LG "):
+		e.Kind, e.Name, e.Cross = "LG", t[strings.Index(t, "LG ")+3:], nil
 		return e
 	case strings.HasPrefix(t, "Autobahnanfang"):
 		e.Kind = "start"
@@ -196,6 +199,10 @@ func ParseEndpoint(t string) Endpoint {
 		inner = strings.TrimSpace(m[1])
 	}
 	bare := strings.TrimSpace(reParen.ReplaceAllString(t, ""))
+	if m := reRefJct.FindStringSubmatch(strings.ReplaceAll(bare, "BAB ", "A ")); m != nil { // "A 65 AS Wörther Kreuz"
+		e.Kind, e.Name, e.Cross = m[2], strings.TrimSpace(m[3]), []string{m[1]}
+		return e
+	}
 	for _, p := range []string{"AS", "AK", "AD"} {
 		if strings.HasPrefix(bare, p+" ") {
 			e.Kind, e.Name = p, strings.TrimSpace(bare[len(p)+1:])
@@ -220,15 +227,33 @@ func ParseEndpoint(t string) Endpoint {
 		if m := reHint.FindStringSubmatch(x); m != nil {
 			e.Hint = strings.TrimSpace(m[1])
 		}
+		for _, p := range []string{"AS ", "AK ", "AD "} { // "A 8 (AS Augsburg-West)": junction on the crossing road
+			if strings.HasPrefix(x, p) {
+				e.Hint = strings.TrimSpace(x)
+			}
+		}
 		rest := strings.TrimSpace(reLeadIn.ReplaceAllString(bare, ""))
 		if !reRef.MatchString(rest) { // "Anschluss Aachen-Europaplatz"
 			e.Kind, e.Name, e.Cross = "junction", rest, nil
+			if rePLZ.MatchString(t) || reLocal.MatchString(t) {
+				e.Kind = "local"
+			}
 		}
+		return e
+	}
+	if len(e.Cross) > 0 && reRef.FindString(norm2(bare)) != "" {
+		e.Kind = "road" // "B 256", "L 121/L 125 (56218 Mülheim-Kärlich)"
+		return e
+	}
+	if rePLZ.MatchString(t) || reLocal.MatchString(t) {
+		e.Kind, e.Name = "local", bare
 		return e
 	}
 	e.Kind, e.Name = "junction", bare
 	return e
 }
+
+func norm2(s string) string { return strings.ReplaceAll(s, "BAB ", "A ") }
 
 func canonRef(r string) string {
 	r = strings.ReplaceAll(r, "BAB", "A")

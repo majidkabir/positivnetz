@@ -22,17 +22,17 @@ Status: early work in progress.
   changed, row by row, against the 13th (BGBl. 2025 I Nr. 25). The same as
   data in `data/changes/`.
 
-- `data/network/autobahn.geojson`: the Autobahn rows placed on
-  OpenStreetMap, one feature per "von … bis …" section, each linked to its
+- `data/network/autobahn.geojson` and `bundesstrasse.geojson`: the federal
+  road rows placed on OpenStreetMap, one feature per "von … bis …" section, each linked to its
   table and row in the regulation. Rebuilt weekly by the `network` workflow.
-- `data/network/autobahn-report.md`: how every section end was placed, and
+- `data/network/*-report.md`: how every section end was placed, and
   every section that could not be placed (nothing is guessed silently).
 
 Rebuild with `go run ./cmd/annex` and `go run ./cmd/network -opl roads.opl
 -poly germany.poly` (see `.github/workflows/network.yml` for the OSM steps).
 
-Coming next: Bundesstraßen and the Länder lists, a map page and a route
-check.
+Coming next: street-level ends and the Länder lists, a map page and a
+route check.
 
 ## Licences
 

@@ -33,7 +33,8 @@ const OffRefPenalty = 5.0
 // NewIndex builds the lookup tables.
 func NewIndex(d *osm.Data) *Index {
 	ix := &Index{D: d, byRef: map[string][]int{}, jByID: d.Junctions, adj: map[int64][]gedge{}}
-	route := map[string]bool{"motorway": true, "motorway_link": true, "trunk": true, "trunk_link": true}
+	route := map[string]bool{"motorway": true, "motorway_link": true, "trunk": true, "trunk_link": true,
+		"primary": true, "primary_link": true, "secondary": true, "secondary_link": true, "tertiary": true, "tertiary_link": true}
 	for i, w := range d.Ways {
 		for _, r := range w.Ref {
 			ix.byRef[r] = append(ix.byRef[r], i)
@@ -284,7 +285,7 @@ func (p *pq) Pop() any          { o := *p; x := o[len(o)-1]; *p = o[:len(o)-1]; 
 // shortest returns the node path from any source to any target on the whole
 // motorway network, preferring ways that carry ref. It also returns the
 // real length and the length driven on ways without ref.
-func (ix *Index) shortest(ref string, src, dst []int64) (path []int64, length, offRef float64) {
+func (ix *Index) shortest(ref string, allowed map[string]bool, src, dst []int64) (path []int64, length, offRef float64) {
 	if len(src) == 0 || len(dst) == 0 {
 		return nil, 0, 0
 	}
@@ -337,6 +338,9 @@ func (ix *Index) shortest(ref string, src, dst []int64) (path []int64, length, o
 			return path, length, offRef
 		}
 		for _, e := range ix.adj[it.n] {
+			if !allowed[ix.D.Ways[e.way].Highway] {
+				continue
+			}
 			on, ok := refCache[e.way]
 			if !ok {
 				on = hasRef(e.way)

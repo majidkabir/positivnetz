@@ -37,8 +37,19 @@ var countryPt = map[string][2]float64{
 	"Tschechische Republik": {49.8, 15.0}, "Polen": {52.0, 18.0},
 }
 
+// Routing lists the highway types a route may use, per road class.
+var Routing = map[string]map[string]bool{
+	"A": {"motorway": true, "motorway_link": true, "trunk": true, "trunk_link": true},
+	"B": {"motorway": true, "motorway_link": true, "trunk": true, "trunk_link": true, "primary": true,
+		"primary_link": true, "secondary": true, "secondary_link": true, "tertiary": true, "tertiary_link": true},
+}
+
 // Place puts one segment of road ref on graph g.
 func (ix *Index) Place(g *Graph, road string, s Segment) Result {
+	allowed := Routing["B"]
+	if strings.HasPrefix(road, "A ") {
+		allowed = Routing["A"]
+	}
 	r := Result{Road: road, Segment: s, Text: s.Text}
 	if g.Empty() {
 		r.Status, r.Reason = "unmatched", "no OSM motorway carries ref "+road
@@ -60,7 +71,13 @@ func (ix *Index) Place(g *Graph, road string, s Segment) Result {
 		}
 		return r
 	}
-	eps := append([]Endpoint{s.From}, s.Via...)
+	eps := []Endpoint{s.From}
+	for _, v := range s.Via {
+		if v.Kind == "road" && len(v.Cross) == 1 && v.Cross[0] == road {
+			continue // "über B 4" on the B 4 itself says nothing
+		}
+		eps = append(eps, v)
+	}
 	if s.To.Text != "" {
 		eps = append(eps, s.To)
 	}
@@ -98,7 +115,7 @@ func (ix *Index) Place(g *Graph, road string, s Segment) Result {
 	cur := cands[0]
 	var path []int64
 	for i := 1; i < len(eps); i++ {
-		p, d, o := ix.shortest(road, cur, cands[i])
+		p, d, o := ix.shortest(road, allowed, cur, cands[i])
 		if p == nil {
 			r.Status = "unmatched"
 			r.Reason = fmt.Sprintf("no connected OSM route for %s from %q to %q", road, eps[i-1].Text, eps[i].Text)
@@ -128,7 +145,7 @@ func (ix *Index) Place(g *Graph, road string, s Segment) Result {
 	r.OffRefKM = math.Round(off/100) / 10
 	r.Status = "matched"
 	for _, p := range r.Points {
-		if p.Method != "junction" && p.Method != "crossing" {
+		if p.Method != "junction" && p.Method != "crossing" && p.Method != "state-border" {
 			r.Status = "approx"
 		}
 	}
@@ -151,7 +168,15 @@ func (ix *Index) resolve(g *Graph, road string, e Endpoint) ([]int64, Point) {
 	p := Point{Endpoint: e}
 	switch e.Kind {
 	case "LG":
-		p.Method, p.Note = "none", "state borders (LG) are not supported yet"
+		ns, note := ix.stateBorder(g, e.Name)
+		if len(ns) == 0 {
+			p.Method, p.Note = "none", note
+			return nil, p
+		}
+		p.Method, p.Note = "state-border", note
+		return ns, p
+	case "local":
+		p.Method, p.Note = "none", "street-level place; needs the full street network (not done yet)"
 		return nil, p
 	case "BG":
 		pt, ok := countryPt[e.Country]
@@ -211,6 +236,32 @@ func (ix *Index) resolve(g *Graph, road string, e Endpoint) ([]int64, Point) {
 		if js := ix.junctionsOn(g, e.Name, e.Kind); len(js) > 0 {
 			p.Method = "junction"
 			return js, p
+		}
+		// "AS Haiger/Burbach (A 45)" on a B road: the junction is on the A road
+		for _, c := range e.Cross {
+			if c == road {
+				continue
+			}
+			if js := ix.junctionsOn(ix.RoadGraph(c), e.Name, e.Kind); len(js) > 0 {
+				if ns := ix.nearestOn(g, js, 3000); len(ns) > 0 {
+					p.Method, p.Note = "crossing", "where "+road+" meets "+c+" at "+e.Kind+" "+e.Name
+					return ns, p
+				}
+			}
+		}
+	}
+	if e.Kind == "road" && e.Hint != "" && len(e.Cross) > 0 {
+		kind, name, _ := strings.Cut(e.Hint, " ")
+		for _, c := range e.Cross {
+			if c == road {
+				continue
+			}
+			if js := ix.junctionsOn(ix.RoadGraph(c), name, kind); len(js) > 0 {
+				if ns := ix.nearestOn(g, js, 3000); len(ns) > 0 {
+					p.Method, p.Note = "crossing", "where "+road+" meets "+c+" at "+e.Hint
+					return ns, p
+				}
+			}
 		}
 	}
 	for _, c := range e.Cross {
@@ -339,4 +390,58 @@ func (ix *Index) farthestEnd(g *Graph, other []int64) int64 {
 		}
 	}
 	return best
+}
+
+var states = []string{"Baden-Württemberg", "Bayern", "Berlin", "Brandenburg", "Bremen", "Hamburg", "Hessen",
+	"Mecklenburg-Vorpommern", "Niedersachsen", "Nordrhein-Westfalen", "Rheinland-Pfalz", "Saarland", "Sachsen-Anhalt",
+	"Sachsen", "Schleswig-Holstein", "Thüringen"}
+
+// stateBorder finds where g crosses the border between the two states named
+// in text ("Bayern/Thüringen").
+func (ix *Index) stateBorder(g *Graph, text string) ([]int64, string) {
+	t := strings.ReplaceAll(text, "Baden Württemberg", "Baden-Württemberg")
+	var found []string
+	for _, st := range states {
+		if strings.Contains(t, st) && !(st == "Sachsen" && strings.Contains(t, "Sachsen-Anhalt") && strings.Count(t, "Sachsen") == 1) {
+			found = append(found, st)
+			t = strings.Replace(t, st, "", 1)
+		}
+	}
+	if len(found) != 2 {
+		return nil, "could not read two state names"
+	}
+	a, b := ix.D.Boundaries[found[0]], ix.D.Boundaries[found[1]]
+	if len(a) == 0 || len(b) == 0 {
+		return nil, "state boundary not in the OSM extract"
+	}
+	inA := map[int64]bool{}
+	for _, w := range a {
+		inA[w] = true
+	}
+	border := &Graph{adj: map[int64][]edge{}}
+	for _, w := range b {
+		if !inA[w] {
+			continue
+		}
+		nodes := ix.D.BoundaryWays[w]
+		for k := 1; k < len(nodes); k++ {
+			border.adj[nodes[k-1]] = append(border.adj[nodes[k-1]], edge{nodes[k], 0})
+			border.adj[nodes[k]] = append(border.adj[nodes[k]], edge{nodes[k-1], 0})
+		}
+	}
+	for n := range border.adj {
+		border.nodes = append(border.nodes, n)
+	}
+	if len(border.nodes) == 0 {
+		return nil, "no shared border between " + found[0] + " and " + found[1]
+	}
+	ns := ix.crossing(g, border, 400)
+	if len(ns) == 0 {
+		return nil, "road does not reach the " + found[0] + "/" + found[1] + " border in OSM"
+	}
+	note := "where the road crosses the " + found[0] + "/" + found[1] + " border"
+	if len(ns) > 1 {
+		note += fmt.Sprintf(" (%d places; the one that gives the shortest section is used)", len(ns))
+	}
+	return ns, note
 }

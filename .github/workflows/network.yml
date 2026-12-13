@@ -32,8 +32,8 @@ jobs:
           curl -fsSL -o germany.poly https://download.geofabrik.de/europe/germany.poly
           osmium fileinfo -g header.option.osmosis_replication_timestamp germany-latest.osm.pbf | cut -c1-10 > osm-date.txt
           osmium tags-filter germany-latest.osm.pbf \
-            w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link \
-            n/highway=motorway_junction -o roads.osm.pbf --overwrite
+            w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary,secondary_link,tertiary,tertiary_link \
+            n/highway=motorway_junction r/admin_level=2,4 -o roads.osm.pbf --overwrite
           osmium cat roads.osm.pbf -f opl,add_metadata=false -o roads.opl --overwrite
       - name: Place the sections
         run: go run ./cmd/network -opl roads.opl -poly germany.poly -osm-date "$(cat osm-date.txt)" -out data/network
