@@ -68,7 +68,9 @@ jobs:
           # smaller roads, for crossings with L/K/St roads (separate file: GitHub's 100 MB limit)
           osmium tags-filter germany-latest.osm.pbf \
             w/highway=secondary,secondary_link,tertiary,tertiary_link \
-            -o out/osm/minor.osm.pbf --overwrite
+            -o minor.osm.pbf --overwrite
+          osmium extract -b 5.5,50.6,15.5,55.2 minor.osm.pbf -o out/osm/minor-north.osm.pbf --overwrite
+          osmium extract -b 5.5,47.2,15.5,50.6 minor.osm.pbf -o out/osm/minor-south.osm.pbf --overwrite
           ls -la out/osm
       - name: Store on raw branch
         run: |
