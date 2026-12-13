@@ -1,0 +1,71 @@
+name: fetch-raw
+# Downloads the official sources and a road-only OSM extract and stores them
+# on the "raw" branch, so parsing can be developed and reviewed offline.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/fetch-raw.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Law (current consolidated annex)
+        run: |
+          set -euo pipefail
+          mkdir -p out/law/current out/law/previous
+          ua="positivnetz-fetch/0.1 (+https://github.com/majidkabir/positivnetz)"
+          base=https://www.gesetze-im-internet.de/lkw_berlstvausnv
+          curl -fsSL -A "$ua" -o out/law/current/xml.zip "$base/xml.zip"
+          curl -fsSL -A "$ua" -o out/law/current/anlage.html "$base/anlage.html"
+          curl -fsSL -A "$ua" -o out/law/current/lkw_berlstvausnv.pdf "$base/LKW_berlStVAusnV.pdf" || echo "pdf not found"
+          (cd out/law/current && unzip -o xml.zip && ls -la)
+      - name: Law (previous annex from the Internet Archive)
+        run: |
+          set -euo pipefail
+          # newest snapshot before the 14th amendment came into force (21.11.2026)
+          for u in anlage.html xml.zip; do
+            curl -fsSL -o "out/law/previous/$u" \
+              "https://web.archive.org/web/20261119000000id_/https://www.gesetze-im-internet.de/lkw_berlstvausnv/$u" || echo "no snapshot for $u"
+          done
+          curl -fsSL "https://web.archive.org/cdx/search/cdx?url=gesetze-im-internet.de/lkw_berlstvausnv/anlage.html&output=json&from=2024" \
+            -o out/law/previous/cdx-anlage.json || true
+          ls -la out/law/previous
+      - name: Cache OSM Germany
+        id: osmcache
+        uses: actions/cache@v4
+        with:
+          path: germany-latest.osm.pbf
+          key: osm-de-${{ github.run_id }}
+          restore-keys: osm-de-
+      - name: OSM Germany extract (roads only)
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool >/dev/null
+          if [ ! -f germany-latest.osm.pbf ] || [ -n "$(find germany-latest.osm.pbf -mtime +6)" ]; then
+            curl -fsSL -o germany-latest.osm.pbf https://download.geofabrik.de/europe/germany-latest.osm.pbf
+          fi
+          osmium fileinfo -e germany-latest.osm.pbf | grep -E 'Timestamp|osmosis_replication_timestamp|Number of' | head -8 | tee out/osm-fileinfo.txt
+          mkdir -p out/osm
+          osmium tags-filter germany-latest.osm.pbf \
+            w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link \
+            n/highway=motorway_junction \
+            -o out/osm/roads.osm.pbf --overwrite
+          ls -la out/osm
+      - name: Store on raw branch
+        run: |
+          set -euo pipefail
+          cd out
+          date -u +%FT%TZ > fetched_at.txt
+          sha256sum law/*/* osm/* > SHA256SUMS || true
+          find . -size +95M -print -delete
+          git init -q -b raw
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "raw sources $(cat fetched_at.txt)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" raw
