@@ -63,7 +63,7 @@ jobs:
           osmium tags-filter germany-latest.osm.pbf \
             w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link \
             n/highway=motorway_junction \
-            r/boundary=administrative \
+            r/admin_level=2,4 \
             -o out/osm/roads.osm.pbf --overwrite
           ls -la out/osm
       - name: Store on raw branch
