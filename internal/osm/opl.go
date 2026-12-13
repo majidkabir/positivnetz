@@ -17,6 +17,11 @@ type Data struct {
 	Ways     []Way
 	// Junctions maps node ID to the name/ref of a highway=motorway_junction.
 	Junctions map[int64]Junction
+	// Boundaries maps the name of a country/state boundary relation
+	// (admin_level 2 or 4) to its member way IDs.
+	Boundaries map[string][]int64
+	// BoundaryWays holds the node lists of ways without a highway tag.
+	BoundaryWays map[int64][]int64
 }
 
 // Way is an OSM way with the tags the project uses.
@@ -44,12 +49,39 @@ func (d *Data) Coord(id int64) (lat, lon float64, ok bool) {
 	return d.lat[i], d.lon[i], true
 }
 
-// Read parses OPL. Only ways with a highway tag are kept.
-func Read(r io.Reader) (*Data, error) {
-	d := &Data{Junctions: map[int64]Junction{}}
+// Read parses one or more OPL files. Ways with a highway tag are kept as
+// roads; other ways are kept as possible boundary members.
+func Read(rs ...io.Reader) (*Data, error) {
+	d := &Data{Junctions: map[int64]Junction{}, Boundaries: map[string][]int64{}, BoundaryWays: map[int64][]int64{}}
+	seenWay := map[int64]bool{}
+	sorted := true
+	for _, r := range rs {
+		if err := d.read(r, seenWay, &sorted); err != nil {
+			return nil, err
+		}
+	}
+	if !sorted {
+		d.sortNodes()
+	}
+	// drop boundary ways no relation uses
+	used := map[int64]bool{}
+	for _, ws := range d.Boundaries {
+		for _, w := range ws {
+			used[w] = true
+		}
+	}
+	for id := range d.BoundaryWays {
+		if !used[id] {
+			delete(d.BoundaryWays, id)
+		}
+	}
+	return d, nil
+}
+
+func (d *Data) read(r io.Reader, seenWay map[int64]bool, sortedp *bool) error {
 	sc := bufio.NewScanner(r)
 	sc.Buffer(make([]byte, 1<<20), 1<<26)
-	sorted := true
+	sorted := *sortedp
 	for sc.Scan() {
 		line := sc.Text()
 		if len(line) < 2 {
@@ -58,7 +90,7 @@ func Read(r io.Reader) (*Data, error) {
 		switch line[0] {
 		case 'n':
 			id, tags, x, y := parseNode(line)
-			if n := len(d.nodeID); n > 0 && d.nodeID[n-1] > id {
+			if n := len(d.nodeID); n > 0 && d.nodeID[n-1] >= id {
 				sorted = false
 			}
 			d.nodeID = append(d.nodeID, id)
@@ -70,15 +102,38 @@ func Read(r io.Reader) (*Data, error) {
 			}
 		case 'w':
 			w, ok := parseWay(line)
+			if seenWay[w.ID] {
+				continue
+			}
+			seenWay[w.ID] = true
 			if ok {
 				d.Ways = append(d.Ways, w)
+			} else if len(w.Nodes) > 1 {
+				d.BoundaryWays[w.ID] = w.Nodes
+			}
+		case 'r':
+			id, f := fields(line)
+			_ = id
+			t := parseTags(f['T'])
+			if t["boundary"] != "administrative" || (t["admin_level"] != "2" && t["admin_level"] != "4") || t["name"] == "" {
+				continue
+			}
+			for _, m := range strings.Split(f['M'], ",") {
+				if strings.HasPrefix(m, "w") {
+					ref, _, _ := strings.Cut(m[1:], "@")
+					if v, err := strconv.ParseInt(ref, 10, 64); err == nil {
+						d.Boundaries[t["name"]] = append(d.Boundaries[t["name"]], v)
+					}
+				}
 			}
 		}
 	}
-	if err := sc.Err(); err != nil {
-		return nil, err
-	}
-	if !sorted {
+	*sortedp = sorted
+	return sc.Err()
+}
+
+func (d *Data) sortNodes() {
+	{
 		idx := make([]int, len(d.nodeID))
 		for i := range idx {
 			idx[i] = i
@@ -88,9 +143,17 @@ func Read(r io.Reader) (*Data, error) {
 		for i, j := range idx {
 			ids[i], la[i], lo[i] = d.nodeID[j], d.lat[j], d.lon[j]
 		}
-		d.nodeID, d.lat, d.lon = ids, la, lo
+		// drop duplicates (a node can be in several files)
+		k := 0
+		for i := range ids {
+			if i > 0 && ids[i] == ids[k-1] {
+				continue
+			}
+			ids[k], la[k], lo[k] = ids[i], la[i], lo[i]
+			k++
+		}
+		d.nodeID, d.lat, d.lon = ids[:k], la[:k], lo[:k]
 	}
-	return d, nil
 }
 
 func fields(line string) (id int64, f map[byte]string) {
@@ -115,9 +178,6 @@ func parseNode(line string) (id int64, tags string, x, y float64) {
 func parseWay(line string) (Way, bool) {
 	id, f := fields(line)
 	t := parseTags(f['T'])
-	if t["highway"] == "" {
-		return Way{}, false
-	}
 	w := Way{ID: id, Highway: t["highway"], Name: t["name"], Oneway: t["oneway"]}
 	for _, r := range strings.Split(t["ref"], ";") {
 		if r = strings.TrimSpace(r); r != "" {
@@ -132,7 +192,7 @@ func parseWay(line string) (Way, bool) {
 			}
 		}
 	}
-	return w, true
+	return w, w.Highway != ""
 }
 
 // parseTags decodes "k=v,k2=v2" with OPL %hex% escapes.

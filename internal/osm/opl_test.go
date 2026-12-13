@@ -38,3 +38,32 @@ func TestRead(t *testing.T) {
 		t.Error("missing node found")
 	}
 }
+
+func TestBoundariesAndFiles(t *testing.T) {
+	a := `n1 x10.0 y50.0
+n2 x10.1 y50.0
+w5 Tboundary=administrative Nn1,n2
+w6 Tbuilding=yes Nn1,n2
+r9 Tboundary=administrative,admin_level=4,name=Bayern Mw5@outer
+`
+	b := `n1 x10.0 y50.0
+n3 x10.2 y50.0
+w7 Thighway=primary,ref=B%20%4 Nn1,n3
+`
+	d, err := Read(strings.NewReader(a), strings.NewReader(b))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if ws := d.Boundaries["Bayern"]; len(ws) != 1 || ws[0] != 5 {
+		t.Errorf("boundaries = %v", d.Boundaries)
+	}
+	if _, ok := d.BoundaryWays[5]; !ok || len(d.BoundaryWays) != 1 {
+		t.Errorf("boundary ways = %v", d.BoundaryWays)
+	}
+	if _, _, ok := d.Coord(3); !ok {
+		t.Error("node from second file missing")
+	}
+	if len(d.Ways) != 1 {
+		t.Errorf("ways = %d", len(d.Ways))
+	}
+}

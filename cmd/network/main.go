@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"io"
 	"log"
 	"math"
 	"os"
@@ -20,7 +21,7 @@ import (
 )
 
 func main() {
-	oplPath := flag.String("opl", "", "OPL road extract (osmium cat -f opl)")
+	oplPath := flag.String("opl", "", "OPL road extracts (osmium cat -f opl), comma-separated")
 	polyPath := flag.String("poly", "", "Geofabrik germany.poly (optional, for border ends)")
 	annexPath := flag.String("annex", "data/annex/2026-I-345.json", "parsed annex")
 	osmDate := flag.String("osm-date", "", "date of the OSM data, for the report")
@@ -33,10 +34,14 @@ func main() {
 	must(json.Unmarshal(b, &a))
 	version := strings.TrimSuffix(filepath.Base(*annexPath), ".json")
 
-	f, err := os.Open(*oplPath)
-	must(err)
-	d, err := osm.Read(bufio.NewReaderSize(f, 1<<20))
-	f.Close()
+	var readers []io.Reader
+	for _, p := range strings.Split(*oplPath, ",") {
+		f, err := os.Open(p)
+		must(err)
+		defer f.Close()
+		readers = append(readers, bufio.NewReaderSize(f, 1<<20))
+	}
+	d, err := osm.Read(readers...)
 	must(err)
 	log.Printf("osm: %d ways, %d junctions", len(d.Ways), len(d.Junctions))
 	ix := match.NewIndex(d)
@@ -53,42 +58,60 @@ func main() {
 		Geometry   map[string]any `json:"geometry"`
 		Properties map[string]any `json:"properties"`
 	}
-	var feats []feature
-	var results []row
-	for _, t := range a.Tables {
-		if t.Kind != "autobahn" {
-			continue
-		}
-		for _, r := range t.Rows {
-			road := r.Cells[0]
-			g := ix.RoadGraph(road, "motorway", "trunk")
-			for si, s := range match.ParseRow(r.Cells[1]) {
-				res := ix.Place(g, road, s)
-				id := fmt.Sprintf("%s/t%d/r%d/s%d", version, t.N, r.N, si+1)
-				results = append(results, row{ID: id, Table: t.N, Row: r.N, Res: res})
-				if len(res.Path) < 2 {
-					continue
+	must(os.MkdirAll(*out, 0o755))
+	for _, kind := range []string{"autobahn", "bundesstrasse"} {
+		var feats []feature
+		var results []row
+		for _, t := range a.Tables {
+			if t.Kind != kind {
+				continue
+			}
+			for _, r := range t.Rows {
+				road := roadRef(r.Cells[0])
+				g := ix.RoadGraph(road, "motorway", "trunk")
+				if kind == "bundesstrasse" {
+					g = ix.RoadGraph(road, "motorway", "trunk", "primary", "secondary")
 				}
-				feats = append(feats, feature{
-					Type:     "Feature",
-					Geometry: geometry(res.Path),
-					Properties: map[string]any{
-						"id": id, "road": road, "table": t.N, "row": r.N, "segment": si + 1,
-						"text": s.Text, "row_text": r.Cells[1], "status": res.Status, "km": res.KM,
-						"points": res.Points, "note": res.Reason, "source": a.Fundstelle,
-					},
-				})
+				for si, s := range match.ParseRow(r.Cells[1]) {
+					res := ix.Place(g, road, s)
+					id := fmt.Sprintf("%s/t%d/r%d/s%d", version, t.N, r.N, si+1)
+					results = append(results, row{ID: id, Table: t.N, Row: r.N, Res: res})
+					if len(res.Path) < 2 {
+						continue
+					}
+					feats = append(feats, feature{
+						Type:     "Feature",
+						Geometry: geometry(res.Path),
+						Properties: map[string]any{
+							"id": id, "road": road, "table": t.N, "row": r.N, "segment": si + 1,
+							"text": s.Text, "row_text": r.Cells[1], "status": res.Status, "km": res.KM,
+							"points": res.Points, "note": res.Reason, "source": a.Fundstelle,
+						},
+					})
+				}
 			}
 		}
+		fc := map[string]any{"type": "FeatureCollection", "features": feats,
+			"license": "ODbL-1.0; contains OpenStreetMap data © OpenStreetMap contributors",
+			"source":  a.Fundstelle, "osm_date": *osmDate}
+		jb, err := json.Marshal(fc)
+		must(err)
+		must(os.WriteFile(filepath.Join(*out, kind+".geojson"), jb, 0o644))
+		must(os.WriteFile(filepath.Join(*out, kind+"-report.md"), []byte(report(a, kind, results, *osmDate)), 0o644))
+		log.Printf("%s: %d segments", kind, len(results))
 	}
-	must(os.MkdirAll(*out, 0o755))
-	fc := map[string]any{"type": "FeatureCollection", "features": feats,
-		"license": "ODbL-1.0; contains OpenStreetMap data © OpenStreetMap contributors",
-		"source":  a.Fundstelle, "osm_date": *osmDate}
-	jb, err := json.Marshal(fc)
-	must(err)
-	must(os.WriteFile(filepath.Join(*out, "autobahn.geojson"), jb, 0o644))
-	must(os.WriteFile(filepath.Join(*out, "autobahn-report.md"), []byte(report(a, results, *osmDate)), 0o644))
+}
+
+// roadRef turns "B 5 (Bergedorfer Straße)" or "B 16 B 2 B 25" into "B 5"/"B 16".
+func roadRef(s string) string {
+	if i := strings.Index(s, " ("); i > 0 {
+		s = s[:i]
+	}
+	f := strings.Fields(s)
+	if len(f) >= 2 {
+		return f[0] + " " + f[1]
+	}
+	return s
 }
 
 type row struct {
@@ -127,13 +150,15 @@ func must(err error) {
 	}
 }
 
-func report(a annex.Annex, rs []row, osmDate string) string {
+var kindName = map[string]string{"autobahn": "Autobahn", "bundesstrasse": "Bundesstraße"}
+
+func report(a annex.Annex, kind string, rs []row, osmDate string) string {
 	var b strings.Builder
 	count := map[string]int{}
 	for _, r := range rs {
 		count[r.Res.Status]++
 	}
-	fmt.Fprintf(&b, "# Autobahn sections on OpenStreetMap\n\n")
+	fmt.Fprintf(&b, "# %s sections on OpenStreetMap\n\n", kindName[kind])
 	fmt.Fprintf(&b, "Regulation: %s. OSM data: %s.\n\n", a.Fundstelle, osmDate)
 	fmt.Fprintf(&b, "| status | segments |\n|---|---:|\n| matched (both ends at a named junction or a road crossing) | %d |\n| approx (an end was placed by a rule, see notes) | %d |\n| unmatched (not placed) | %d |\n\n",
 		count["matched"], count["approx"], count["unmatched"])
