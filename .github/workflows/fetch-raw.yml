@@ -17,17 +17,24 @@ jobs:
     steps:
       - name: Law (current consolidated annex)
         run: |
-          set -euo pipefail
-          mkdir -p out/law/current out/law/previous
+          set -uo pipefail
+          mkdir -p out/law/current out/law/previous out/law/bgbl
           ua="positivnetz-fetch/0.1 (+https://github.com/majidkabir/positivnetz)"
+          get() { # url file: direct first, then the newest Internet Archive copy
+            curl -4 -fsSL --retry 2 --connect-timeout 20 --max-time 120 -A "$ua" -o "$2" "$1" && { echo "direct: $1"; return 0; }
+            curl -fsSL --retry 2 --max-time 180 -o "$2" "https://web.archive.org/web/2027id_/$1" && { echo "archive: $1"; return 0; }
+            echo "FAILED: $1"; rm -f "$2"; return 0
+          }
           base=https://www.gesetze-im-internet.de/lkw_berlstvausnv
-          curl -fsSL -A "$ua" -o out/law/current/xml.zip "$base/xml.zip"
-          curl -fsSL -A "$ua" -o out/law/current/anlage.html "$base/anlage.html"
-          curl -fsSL -A "$ua" -o out/law/current/lkw_berlstvausnv.pdf "$base/LKW_berlStVAusnV.pdf" || echo "pdf not found"
-          (cd out/law/current && unzip -o xml.zip && ls -la)
+          get "$base/xml.zip" out/law/current/xml.zip
+          get "$base/anlage.html" out/law/current/anlage.html
+          [ -f out/law/current/xml.zip ] && (cd out/law/current && unzip -o xml.zip)
+          # the amending ordinance itself (BGBl. 2026 I Nr. 345)
+          for f in VO.html VO.xml; do get "https://www.recht.bund.de/bgbl/1/2026/345/$f" "out/law/bgbl/$f"; done
+          ls -la out/law/*
       - name: Law (previous annex from the Internet Archive)
         run: |
-          set -euo pipefail
+          set -uo pipefail
           # newest snapshot before the 14th amendment came into force (21.11.2026)
           for u in anlage.html xml.zip; do
             curl -fsSL -o "out/law/previous/$u" \
