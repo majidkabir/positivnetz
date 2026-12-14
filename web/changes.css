@@ -8,3 +8,7 @@ h2 { margin-top: 28px; text-transform: none; letter-spacing: 0; font-size: 18px;
 .c.added { border-color: var(--ok); } .c.removed { border-color: #b3261e; } .c.changed { border-color: var(--check); }
 .c b { display: inline-block; min-width: 82px; }
 del { color: #b3261e; } ins { color: #1f7a4a; text-decoration: none; }
+#t td { vertical-align: top; font-size: 14px; }
+#t td:first-child { white-space: nowrap; font-weight: 600; }
+#t td:nth-child(2) { white-space: nowrap; color: var(--muted); }
+p label { display: inline-block; margin-right: 14px; }

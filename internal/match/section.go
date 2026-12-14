@@ -18,15 +18,28 @@ type Point struct {
 
 // Result is one placed (or not placed) segment.
 type Result struct {
-	Road     string      `json:"road"`
-	Segment  Segment     `json:"-"`
-	Text     string      `json:"text"`
-	Status   string      `json:"status"` // matched, approx, unmatched
-	Reason   string      `json:"reason,omitempty"`
-	Points   []Point     `json:"points"`
-	KM       float64     `json:"km,omitempty"`
-	OffRefKM float64     `json:"off_ref_km,omitempty"` // driven on ways not tagged with the road number
-	Path     [][]float64 `json:"-"`                    // lon, lat
+	Road     string  `json:"road"`
+	Segment  Segment `json:"-"`
+	Text     string  `json:"text"`
+	Status   string  `json:"status"` // matched, approx, unmatched
+	Reason   string  `json:"reason,omitempty"`
+	Points   []Point `json:"points"`
+	KM       float64 `json:"km,omitempty"`
+	OffRefKM float64 `json:"off_ref_km,omitempty"` // driven on ways not tagged with the road number
+	// Restrictions found on the OSM ways of the section (closures, weight
+	// limits below 40 t). From OSM, not from the regulation.
+	Restrictions []Restriction `json:"restrictions,omitempty"`
+	Path         [][]float64   `json:"-"` // lon, lat
+}
+
+// Restriction is a closure or weight limit on part of a section.
+type Restriction struct {
+	Kind  string  `json:"kind"` // closed, hgv-no, maxweight
+	Value float64 `json:"value,omitempty"`
+	KM    float64 `json:"km"`
+	Ways  []int64 `json:"osm_ways"`
+	Lat   float64 `json:"lat"` // where it starts
+	Lon   float64 `json:"lon"`
 }
 
 // approximate centres of the neighbour countries, used to pick the right
@@ -141,13 +154,38 @@ func (ix *Index) Place(g *Graph, road string, s Segment) Result {
 		la, lo, _ := ix.D.Coord(n)
 		r.Path = append(r.Path, []float64{lo, la})
 	}
+	if rs := ix.restrictions(road, path); len(rs) > 0 {
+		// Only report restrictions the section cannot avoid: often a parallel
+		// carriageway or collector lane carries the trucks instead.
+		// ends are widened to 500 m: at borders the end node can sit on a
+		// car-only lane while trucks use the lane beside it
+		rad := func(p Point) float64 {
+			if p.Method == "border" { // truck customs lanes can be far from the car lanes
+				return 2000
+			}
+			return 500
+		}
+		from := ix.around(g, path[0], rad(r.Points[0]))
+		to := ix.around(g, path[len(path)-1], rad(r.Points[len(r.Points)-1]))
+		if p, d, _ := ix.shortestAvoid(road, allowed, restricted, from, to); p == nil || d > 1.1*total+1000 {
+			r.Restrictions = rs
+		}
+	}
 	r.KM = math.Round(total/100) / 10
 	r.OffRefKM = math.Round(off/100) / 10
 	r.Status = "matched"
 	for _, p := range r.Points {
-		if p.Method != "junction" && p.Method != "crossing" && p.Method != "state-border" {
+		exact := p.Method == "junction" || p.Method == "crossing" || p.Method == "state-border" ||
+			(p.Method == "border" && ix.Border != nil)
+		if !exact {
 			r.Status = "approx"
 		}
+	}
+	// A route that mostly leaves the road is not the road: do not draw it.
+	if total > 0 && off/total > 0.25 && r.OffRefKM > 1 {
+		r.Status, r.Path = "unmatched", nil
+		r.Reason = fmt.Sprintf("OSM route leaves %s for %.1f of %.1f km; not drawn", road, r.OffRefKM, r.KM)
+		return r
 	}
 	if r.OffRefKM > 2 {
 		r.Status = "approx"
@@ -156,9 +194,12 @@ func (ix *Index) Place(g *Graph, road string, s Segment) Result {
 	first, last := r.Points[0], r.Points[len(r.Points)-1]
 	if len(eps) == 2 {
 		straight := haversine(first.Lat, first.Lon, last.Lat, last.Lon) / 1000
-		if straight > 1 && r.KM > 2.2*straight {
-			r.Status = "approx"
-			r.Reason = fmt.Sprintf("check: route is %.1f km but the ends are only %.1f km apart", r.KM, straight)
+		// a long route that stays on the road's own ways is the road's shape
+		// (rings like the A 99); one that also uses other roads is a detour
+		if straight > 1 && r.KM > 2.2*straight && off > 0.1*total {
+			r.Status, r.Path = "unmatched", nil
+			r.Reason = fmt.Sprintf("OSM route is %.1f km for ends %.1f km apart and uses %.1f km of other roads; not drawn", r.KM, straight, r.OffRefKM)
+			return r
 		}
 	}
 	return r
@@ -184,7 +225,12 @@ func (ix *Index) resolve(g *Graph, road string, e Endpoint) ([]int64, Point) {
 			p.Method, p.Note = "none", "unknown country"
 			return nil, p
 		}
-		ends := g.deadEnds()
+		var ends []int64
+		for _, n := range g.deadEnds() {
+			if !ix.onRestricted(n) { // not a car-only customs lane
+				ends = append(ends, n)
+			}
+		}
 		note := "open road end nearest to " + e.Country
 		if ix.Border != nil {
 			var near []int64
@@ -444,4 +490,90 @@ func (ix *Index) stateBorder(g *Graph, text string) ([]int64, string) {
 		note += fmt.Sprintf(" (%d places; the one that gives the shortest section is used)", len(ns))
 	}
 	return ns, note
+}
+
+// restrictions sums closures and weight limits (< 40 t) along a node path,
+// on ways that carry the road's own number only.
+func (ix *Index) restrictions(road string, path []int64) []Restriction {
+	acc := map[string]*Restriction{}
+	var order []string
+	for i := 1; i < len(path); i++ {
+		a, b := path[i-1], path[i]
+		for _, e := range ix.adj[a] {
+			if e.to != b {
+				continue
+			}
+			w := ix.D.Ways[e.way]
+			onRoad := false
+			for _, r := range w.Ref {
+				if r == road {
+					onRoad = true
+				}
+			}
+			if !onRoad {
+				break
+			}
+			var key, kind string
+			var val float64
+			switch {
+			case w.Access == "no":
+				key, kind = "closed", "closed"
+			case w.Access == "hgv=no":
+				key, kind = "hgv-no", "hgv-no"
+			case w.MaxWeight > 0 && w.MaxWeight < 40:
+				key, kind, val = fmt.Sprintf("maxweight-%g", w.MaxWeight), "maxweight", w.MaxWeight
+			}
+			if key != "" {
+				r, ok := acc[key]
+				if !ok {
+					r = &Restriction{Kind: kind, Value: val}
+					r.Lat, r.Lon, _ = ix.D.Coord(a)
+					acc[key] = r
+					order = append(order, key)
+				}
+				r.KM += e.len / 1000
+				if len(r.Ways) == 0 || r.Ways[len(r.Ways)-1] != w.ID {
+					r.Ways = append(r.Ways, w.ID)
+				}
+			}
+			break
+		}
+	}
+	var out []Restriction
+	for _, k := range order {
+		r := *acc[k]
+		r.KM = math.Round(r.KM*10) / 10
+		if r.KM < 0.05 {
+			continue
+		}
+		out = append(out, r)
+	}
+	return out
+}
+
+// onRestricted reports whether every way at node n is closed or limited.
+func (ix *Index) onRestricted(n int64) bool {
+	es := ix.adj[n]
+	if len(es) == 0 {
+		return false
+	}
+	for _, e := range es {
+		if !restricted(&ix.D.Ways[e.way]) {
+			return false
+		}
+	}
+	return true
+}
+
+// around returns the nodes of g within m metres of node n (n included).
+func (ix *Index) around(g *Graph, n int64, m float64) []int64 {
+	la, lo, _ := ix.D.Coord(n)
+	out := []int64{n}
+	for _, x := range g.nodes {
+		xl, xo, _ := ix.D.Coord(x)
+		if math.Abs(xl-la) < 0.03 && math.Abs(xo-lo) < 0.05 && x != n && haversine(la, lo, xl, xo) <= m {
+			out = append(out, x)
+		}
+	}
+	return out
 }

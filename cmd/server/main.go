@@ -48,7 +48,10 @@ func main() {
 		}
 		r, err := os.ReadFile(filepath.Join(*dataDir, "network", kind+"-report.md"))
 		must(err)
-		add("/data/"+kind+"-report.md", "text/markdown; charset=utf-8", r)
+		add("/data/"+kind+"-report.md", "text/plain; charset=utf-8", r)
+		if sj, err := os.ReadFile(filepath.Join(*dataDir, "network", kind+"-sections.json")); err == nil {
+			add("/data/"+kind+"-sections.json", "application/json", sj)
+		}
 	}
 	chs, err := filepath.Glob(filepath.Join(*dataDir, "changes", "*.json"))
 	must(err)

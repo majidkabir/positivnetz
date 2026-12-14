@@ -86,6 +86,7 @@ func main() {
 							"id": id, "road": road, "table": t.N, "row": r.N, "segment": si + 1,
 							"text": s.Text, "row_text": r.Cells[1], "status": res.Status, "km": res.KM,
 							"points": res.Points, "note": res.Reason, "source": a.Fundstelle,
+							"restrictions": res.Restrictions,
 						},
 					})
 				}
@@ -102,6 +103,25 @@ func main() {
 		must(err)
 		must(os.WriteFile(filepath.Join(*out, kind+".geojson"), jb, 0o644))
 		must(os.WriteFile(filepath.Join(*out, kind+"-report.md"), []byte(report(a, kind, results, *osmDate)), 0o644))
+		// every section, placed or not, without geometry: for the lists on the site
+		type item struct {
+			ID     string        `json:"id"`
+			Road   string        `json:"road"`
+			Table  int           `json:"table"`
+			Row    int           `json:"row"`
+			Text   string        `json:"text"`
+			Status string        `json:"status"`
+			Reason string        `json:"reason,omitempty"`
+			KM     float64       `json:"km,omitempty"`
+			Points []match.Point `json:"points"`
+		}
+		var items []item
+		for _, r := range results {
+			items = append(items, item{r.ID, r.Res.Road, r.Table, r.Row, r.Res.Text, r.Res.Status, r.Res.Reason, r.Res.KM, r.Res.Points})
+		}
+		ib, err := json.Marshal(items)
+		must(err)
+		must(os.WriteFile(filepath.Join(*out, kind+"-sections.json"), ib, 0o644))
 		log.Printf("%s: %d segments", kind, len(results))
 	}
 }
@@ -164,7 +184,7 @@ func report(a annex.Annex, kind string, rs []row, osmDate string) string {
 	}
 	fmt.Fprintf(&b, "# %s sections on OpenStreetMap\n\n", kindName[kind])
 	fmt.Fprintf(&b, "Regulation: %s. OSM data: %s.\n\n", a.Fundstelle, osmDate)
-	fmt.Fprintf(&b, "| status | segments |\n|---|---:|\n| matched (both ends at a named junction or a road crossing) | %d |\n| approx (an end was placed by a rule, see notes) | %d |\n| unmatched (not placed) | %d |\n\n",
+	fmt.Fprintf(&b, "| status | segments |\n|---|---:|\n| matched (each end at a named junction, a road crossing, a state border or the national border) | %d |\n| approx (an end was placed by a rule, see notes) | %d |\n| unmatched (not placed) | %d |\n\n",
 		count["matched"], count["approx"], count["unmatched"])
 	b.WriteString("Nothing here is guessed silently: every end says how it was placed. Check `approx` rows before relying on them.\n\n")
 	sections := []string{"unmatched", "approx", "matched"}

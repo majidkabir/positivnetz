@@ -286,6 +286,16 @@ func (p *pq) Pop() any          { o := *p; x := o[len(o)-1]; *p = o[:len(o)-1]; 
 // motorway network, preferring ways that carry ref. It also returns the
 // real length and the length driven on ways without ref.
 func (ix *Index) shortest(ref string, allowed map[string]bool, src, dst []int64) (path []int64, length, offRef float64) {
+	return ix.shortestAvoid(ref, allowed, nil, src, dst)
+}
+
+// restricted reports whether a way is closed or limited below 40 t.
+func restricted(w *osm.Way) bool {
+	return w.Access == "no" || w.Access == "hgv=no" || (w.MaxWeight > 0 && w.MaxWeight < 40)
+}
+
+// shortestAvoid is shortest without the ways for which avoid returns true.
+func (ix *Index) shortestAvoid(ref string, allowed map[string]bool, avoid func(*osm.Way) bool, src, dst []int64) (path []int64, length, offRef float64) {
 	if len(src) == 0 || len(dst) == 0 {
 		return nil, 0, 0
 	}
@@ -338,7 +348,7 @@ func (ix *Index) shortest(ref string, allowed map[string]bool, src, dst []int64)
 			return path, length, offRef
 		}
 		for _, e := range ix.adj[it.n] {
-			if !allowed[ix.D.Ways[e.way].Highway] {
+			if !allowed[ix.D.Ways[e.way].Highway] || (avoid != nil && avoid(&ix.D.Ways[e.way])) {
 				continue
 			}
 			on, ok := refCache[e.way]

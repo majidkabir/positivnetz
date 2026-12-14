@@ -31,7 +31,11 @@ type Way struct {
 	Ref     []string // split on ";", e.g. ["A 2", "E 30"]
 	Name    string
 	Oneway  string
-	Nodes   []int64
+	// Access is "no" when the way is closed to traffic; MaxWeight is the
+	// maxweight tag in tonnes (0 when absent or not a plain number).
+	Access    string
+	MaxWeight float64
+	Nodes     []int64
 }
 
 // Junction is a highway=motorway_junction node.
@@ -178,7 +182,13 @@ func parseNode(line string) (id int64, tags string, x, y float64) {
 func parseWay(line string) (Way, bool) {
 	id, f := fields(line)
 	t := parseTags(f['T'])
-	w := Way{ID: id, Highway: t["highway"], Name: t["name"], Oneway: t["oneway"]}
+	w := Way{ID: id, Highway: t["highway"], Name: t["name"], Oneway: t["oneway"], Access: t["access"]}
+	if t["hgv"] == "no" && w.Access == "" {
+		w.Access = "hgv=no"
+	}
+	if mw, err := strconv.ParseFloat(strings.TrimSpace(strings.TrimSuffix(t["maxweight"], " t")), 64); err == nil {
+		w.MaxWeight = mw
+	}
 	for _, r := range strings.Split(t["ref"], ";") {
 		if r = strings.TrimSpace(r); r != "" {
 			w.Ref = append(w.Ref, r)

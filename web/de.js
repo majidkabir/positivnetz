@@ -1,0 +1,47 @@
+"use strict";
+// German wording for the notes in the data (which are English) and German
+// number format. Shared by the map and the list page.
+
+const dec = (x) => String(x).replace(/(\d)\.(\d)/g, "$1,$2");
+
+const DE_NOTES = [
+  [/^open road end at the German border, on the (.+) side$/, "offenes Straßenende an der Bundesgrenze, Seite $1"],
+  [/^open road end nearest to junction (.+)$/, "offenes Straßenende nahe Knoten $1"],
+  [/^open road end nearest to (.+)$/, "offenes Straßenende, das $1 am nächsten liegt"],
+  [/^road end farthest from the other endpoint$/, "Straßenende, das am weitesten vom anderen Ende entfernt ist"],
+  [/^where (.+) meets (.+) at (.+)$/, "wo $1 bei $3 auf $2 trifft"],
+  [/^where (.+) meets (\S+ \S+) \(several places; nearest used\)$/, "wo $1 auf $2 trifft (mehrere Stellen; die nächstgelegene genutzt)"],
+  [/^where (.+) meets (.+)$/, "wo $1 auf $2 trifft"],
+  [/^placed at (.+), the point the text says it is near$/, "bei $1 gesetzt (laut Text „nahe“)"],
+  [/^junction of that name is on another road; nearest point used$/, "gleichnamiger Knoten liegt an einer anderen Straße; nächster Punkt genutzt"],
+  [/^where the road crosses the (.+) border \((\d+) places; the one that gives the shortest section is used\)$/, "wo die Straße die Landesgrenze $1 quert ($2 Stellen; die mit dem kürzesten Abschnitt genutzt)"],
+  [/^where the road crosses the (.+) border$/, "wo die Straße die Landesgrenze $1 quert"],
+  [/^check: route is (.+) km but the ends are only (.+) km apart$/, "Prüfen: Strecke $1 km, die Enden liegen aber nur $2 km auseinander"],
+  [/^check: (.+) km of the route are on OSM ways not tagged (.+)$/, "Prüfen: $1 km der Strecke liegen auf OSM-Wegen ohne die Nummer $2"],
+  [/^OSM route leaves (.+) for (.+) of (.+) km; not drawn$/, "die OSM-Strecke verlässt die $1 auf $2 von $3 km; daher nicht gezeichnet"],
+  [/^OSM route is (.+) km for ends (.+) km apart and uses (.+) km of other roads; not drawn$/, "die OSM-Strecke ist $1 km lang für Enden $2 km auseinander und nutzt $3 km anderer Straßen; daher nicht gezeichnet"],
+  [/^no OSM motorway carries ref (.+)$/, "in OpenStreetMap trägt keine Autobahn die Nummer $1"],
+  [/^could not read a start and an end$/, "Anfang und Ende sind im Text nicht eindeutig lesbar"],
+  [/^no connected OSM route for (.+) from "(.+)" to "(.+)"$/, "keine durchgehende OSM-Strecke der $1 von „$2“ bis „$3“"],
+  [/^street-level place; needs the full street network \(not done yet\)$/, "Ort auf Straßenebene (Adresse, Einmündung); dafür fehlt noch das vollständige Straßennetz"],
+  [/^no OSM junction or crossing found$/, "kein passender OSM-Knoten und keine Kreuzung gefunden"],
+  [/^could not read two state names$/, "zwei Ländernamen nicht lesbar"],
+  [/^road does not reach the (.+) border in OSM$/, "die Straße erreicht in OSM die Landesgrenze $1 nicht"],
+  [/^road has no open end at the border$/, "kein offenes Straßenende an der Grenze"],
+  [/^decided later$/, "nicht bestimmbar"],
+];
+
+function de(s) {
+  if (!s) return s;
+  const m = s.match(/^endpoint not found: "(.+)" \((.*)\)$/);
+  if (m) return `Ende nicht gefunden: „${m[1]}“ (${de(m[2])})`;
+  for (const [re, t] of DE_NOTES) if (re.test(s)) return dec(s.replace(re, t));
+  return s;
+}
+
+const RESTR = {
+  closed: () => "laut OSM gesperrt",
+  "hgv-no": () => "laut OSM für Lkw gesperrt",
+  maxweight: (r) => `laut OSM Gewichtsgrenze ${dec(r.value)} t`,
+};
+const restrText = (r) => `${(RESTR[r.kind] || (() => r.kind))(r)} auf ${dec(r.km)} km`;

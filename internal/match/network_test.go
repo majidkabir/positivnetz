@@ -90,3 +90,53 @@ func TestNorm(t *testing.T) {
 		}
 	}
 }
+
+// A 2 with a 3.5 t bridge (w2). In the second network a parallel
+// carriageway (w4) avoids it, so the limit is not reported.
+const bridge = `n1 x7.00 y51.00
+n2 Thighway=motorway_junction,name=West x7.00 y51.05
+n3 x7.00 y51.06
+n4 Thighway=motorway_junction,name=Ost x7.00 y51.10
+w1 Thighway=motorway,ref=A%20%2 Nn1,n2
+w2 Thighway=motorway,ref=A%20%2,maxweight=3.5 Nn2,n3
+w3 Thighway=motorway,ref=A%20%2 Nn3,n4
+`
+
+func place(t *testing.T, opl string) Result {
+	t.Helper()
+	d, err := osm.Read(strings.NewReader(opl))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ix := NewIndex(d)
+	g := ix.RoadGraph("A 2", "motorway")
+	return ix.Place(g, "A 2", ParseRow("von AS West bis AS Ost")[0])
+}
+
+func TestRestrictions(t *testing.T) {
+	r := place(t, bridge)
+	if len(r.Restrictions) != 1 || r.Restrictions[0].Kind != "maxweight" || r.Restrictions[0].Value != 3.5 {
+		t.Fatalf("restrictions = %+v", r.Restrictions)
+	}
+	r = place(t, bridge+"n5 x7.001 y51.055\nw4 Thighway=motorway,ref=A%20%2 Nn2,n5,n3\n")
+	if len(r.Restrictions) != 0 {
+		t.Errorf("avoidable limit reported: %+v", r.Restrictions)
+	}
+}
+
+func TestDetourNotDrawn(t *testing.T) {
+	// the only link between West and Ost is a long way without the number
+	opl := `n1 Thighway=motorway_junction,name=West x7.00 y51.00
+n2 x7.00 y51.001
+n3 x7.30 y51.05
+n4 x7.00 y51.019
+n5 Thighway=motorway_junction,name=Ost x7.00 y51.02
+w1 Thighway=motorway,ref=A%20%2 Nn1,n2
+w2 Thighway=motorway,ref=A%20%9 Nn2,n3,n4
+w3 Thighway=motorway,ref=A%20%2 Nn4,n5
+`
+	r := place(t, opl)
+	if r.Status != "unmatched" || r.Path != nil || !strings.Contains(r.Reason, "not drawn") {
+		t.Errorf("status=%s reason=%q", r.Status, r.Reason)
+	}
+}
