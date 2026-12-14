@@ -1,0 +1,32 @@
+name: live-check
+# Daily: is the newest image live on sootcase.org? The weekly data run builds a
+# new image; the server pulls it. If the live site is still on an older build a
+# day and a half later, this run fails and GitHub emails the repo owner.
+on:
+  schedule:
+    - cron: "43 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 50
+      - name: Compare live build with main
+        run: |
+          live=$(curl -fsS https://sootcase.org/positivnetz/data/meta.json | jq -r '.build // "none"')
+          head=$(git rev-parse HEAD)
+          echo "live: $live"
+          echo "main: $head"
+          if [ "$live" = "$head" ]; then echo "up to date"; exit 0; fi
+          age=$(( $(date +%s) - $(git log -1 --format=%ct HEAD) ))
+          echo "main is $((age/3600)) h old"
+          if [ "$age" -gt 129600 ]; then
+            echo "::error::sootcase.org/positivnetz is not on the newest build (live $live, main $head). Pull the image on the server."
+            exit 1
+          fi
+          echo "newest build is less than 36 h old; the server may not have pulled it yet"
