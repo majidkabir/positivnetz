@@ -23,6 +23,7 @@ type Index struct {
 	addrBy  map[string][]osm.Address // normalised street -> addresses
 	places  map[string][]osm.Place   // normalised name -> places
 	jByName map[string][]int64       // normalised junction core -> nodes
+	pois    []osm.Place              // rest areas, services, fuel stations
 }
 
 type edge struct {
@@ -92,6 +93,19 @@ func NewIndex(d *osm.Data) *Index {
 	ix.wayBox = make([]box, len(d.Ways))
 	for i, w := range d.Ways {
 		b := emptyBox()
+		if w.Highway == "services" || w.Highway == "rest_area" {
+			// an area, not a road: keep its centre as a point of interest
+			for _, n := range w.Nodes {
+				if la, lo, ok := d.Coord(n); ok {
+					b.add(la, lo)
+				}
+			}
+			ix.wayBox[i] = emptyBox()
+			if w.Name != "" && !b.empty() {
+				ix.pois = append(ix.pois, osm.Place{Name: w.Name, Kind: w.Highway, Lat: (b.minLat + b.maxLat) / 2, Lon: (b.minLon + b.maxLon) / 2})
+			}
+			continue
+		}
 		for k, n := range w.Nodes {
 			la, lo, ok := d.Coord(n)
 			if !ok {
@@ -134,6 +148,11 @@ func NewIndex(d *osm.Data) *Index {
 		ix.addrBy[k] = append(ix.addrBy[k], a)
 	}
 	for _, p := range d.Places {
+		switch p.Kind {
+		case "services", "rest_area", "fuel":
+			ix.pois = append(ix.pois, p)
+			continue
+		}
 		k := StreetKey(p.Name)
 		ix.places[k] = append(ix.places[k], p)
 	}

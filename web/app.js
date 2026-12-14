@@ -100,7 +100,7 @@ function roadOrder(a, b) {
 
 const ready = Promise.all([load(), mapReady]);
 
-ready.then(() => {
+ready.then(async () => {
   for (const kind of Object.keys(KINDS)) {
     map.addSource(kind, { type: "geojson", data: data[kind] });
     map.addLayer({
@@ -125,6 +125,21 @@ ready.then(() => {
       map.setLayoutProperty(kind + "-casing", "visibility", v);
     });
   }
+  // Autohöfe and Rastplätze
+  const sr = await fetch("data/stops.geojson");
+  data.stops = sr.ok ? await sr.json() : { type: "FeatureCollection", features: [] };
+  map.addSource("stops", { type: "geojson", data: data.stops });
+  map.addLayer({ id: "stops", type: "circle", source: "stops", minzoom: 6,
+    paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 6, 4, 12, 8], "circle-color": "#1d5fa8",
+      "circle-opacity": ["match", ["get", "status"], "matched", 1, 0.55],
+      "circle-stroke-color": "#fff", "circle-stroke-width": 1.5 } });
+  map.on("click", "stops", (e) => showStop(e.features[0].properties));
+  map.on("mouseenter", "stops", () => (map.getCanvas().style.cursor = "pointer"));
+  map.on("mouseleave", "stops", () => (map.getCanvas().style.cursor = ""));
+  document.getElementById("l-stops").addEventListener("change", (ev) =>
+    map.setLayoutProperty("stops", "visibility", ev.target.checked ? "visible" : "none"));
+  document.getElementById("stopcount").textContent = `(${data.stops.features.length})`;
+
   // closures and weight limits from OSM, as points
   const pts = [];
   for (const kind of Object.keys(KINDS)) for (const f of data[kind].features) {
@@ -166,6 +181,29 @@ function zoomRoad(road) {
 
 function coords(g) {
   return g.type === "LineString" ? g.coordinates : g.coordinates.flat();
+}
+
+const STOPKIND = { autohof: "Autohof (Fahrtstrecke zum Autohof freigegeben)", rastplatz: "Geeigneter Rastplatz" };
+const STOPMETHOD = { address: "nach Adresse gesetzt", "osm-name": "nach Namen in OSM gesetzt",
+  "between-exits": "zwischen den beiden Anschlussstellen gesetzt (Rastplatz in OSM nicht gefunden)",
+  exit: "an der Anschlussstelle gesetzt (Autohof in OSM nicht gefunden)" };
+
+function showStop(p) {
+  const d = document.getElementById("detail");
+  d.replaceChildren();
+  d.hidden = false;
+  d.append(el("h3", p.name));
+  d.append(el("div", `${STOPKIND[p.kind] || p.kind} · ${p.land}`, { class: "muted" }));
+  const dl = el("dl");
+  const row = (k, v) => { dl.append(el("dt", k)); const dd = el("dd"); dd.append(v); dl.append(dd); };
+  if (p.exit) row("Anschluss", p.exit);
+  if (p.road) row(p.kind === "autohof" ? "Knoten" : "Strecke", p.road);
+  const src = el("span");
+  src.append(`Anlage zu § 2 Abs. 1, Tabelle ${p.table}, Zeile ${p.row} – `, el("a", "Verordnungstext", { href: LAW, rel: "noopener" }));
+  row("Quelle", src);
+  row("Position", STOPMETHOD[p.method] || "–");
+  d.append(dl);
+  d.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
 function showLand(f) {

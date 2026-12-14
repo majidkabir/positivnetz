@@ -180,3 +180,44 @@ func mergeSections(b []byte, fixes map[string]json.RawMessage, counts map[string
 	}
 	return nb, out
 }
+
+// stops combines <land>-stops.geojson (Autohöfe, Rastplätze).
+func stops(dir string) ([]byte, map[string]int, error) {
+	files, err := filepath.Glob(filepath.Join(dir, "*-stops.geojson"))
+	if err != nil || len(files) == 0 {
+		return nil, nil, err
+	}
+	sort.Strings(files)
+	var feats []json.RawMessage
+	counts := map[string]int{}
+	for _, f := range files {
+		b, err := os.ReadFile(f)
+		if err != nil {
+			return nil, nil, err
+		}
+		var fc struct {
+			Features []json.RawMessage `json:"features"`
+		}
+		if err := json.Unmarshal(b, &fc); err != nil {
+			return nil, nil, err
+		}
+		for _, ft := range fc.Features {
+			var x struct {
+				Geometry   json.RawMessage `json:"geometry"`
+				Properties struct {
+					Status string `json:"status"`
+				} `json:"properties"`
+			}
+			json.Unmarshal(ft, &x)
+			counts[x.Properties.Status]++
+			if string(x.Geometry) != "null" && len(x.Geometry) > 0 {
+				feats = append(feats, ft)
+			}
+		}
+	}
+	if feats == nil {
+		feats = []json.RawMessage{}
+	}
+	b, err := json.Marshal(map[string]any{"type": "FeatureCollection", "features": feats})
+	return b, counts, err
+}

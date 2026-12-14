@@ -54,3 +54,27 @@ func TestPlaceRoute(t *testing.T) {
 		t.Errorf("unknown streets placed: %+v", miss)
 	}
 }
+
+func TestPlaceStop(t *testing.T) {
+	opl := town + `n20 Thighway=rest_area,name=Rastplatz%20%Fuchsberg%20%Nord x8.01 y53.0
+n21 Thighway=motorway_junction,name=Südstadt x8.02 y53.0
+n22 Taddr:street=Am%20%Hof,addr:housenumber=3,addr:postcode=12345 x8.005 y53.003
+`
+	d, err := osm.Read(strings.NewReader(opl))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ix := NewIndex(d)
+	if s := ix.PlaceStop("Autohof Hafen (Am Hof 3, 12345 Hafenstadt)", "AS Nordstadt", "A 1/L 5"); s.Method != "address" || s.Lat != 53.003 {
+		t.Errorf("address stop: %+v", s)
+	}
+	if s := ix.PlaceStop("Tankstelle mit Raststätte Fuchsberg", "zwischen AS Nordstadt und AS Südstadt", "A 1"); s.Method != "osm-name" {
+		t.Errorf("named rest area: %+v", s)
+	}
+	if s := ix.PlaceStop("Rastanlage Km 12,3", "zwischen AS Nordstadt und AS Südstadt", "A 1"); s.Method != "between-exits" || s.Status != "approx" {
+		t.Errorf("between exits: %+v", s)
+	}
+	if s := ix.PlaceStop("Autohof X", "AS Gibtsnicht", "A 1"); s.Status != "unmatched" {
+		t.Errorf("unknown stop placed: %+v", s)
+	}
+}

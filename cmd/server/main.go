@@ -66,6 +66,10 @@ func main() {
 		add("/data/laender-sections.json", "application/json", ls)
 		meta["laender"] = lc
 	}
+	if sb, sc, err := stops(filepath.Join(*dataDir, "network", "laender")); err == nil && sb != nil {
+		add("/data/stops.geojson", "application/geo+json", sb)
+		meta["stops"] = sc
+	}
 	chs, err := filepath.Glob(filepath.Join(*dataDir, "changes", "*.json"))
 	must(err)
 	var latest string

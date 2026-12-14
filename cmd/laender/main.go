@@ -102,6 +102,27 @@ func main() {
 	if *federal != "" {
 		retryFederal(ix, *federal, *out, *land, a.Fundstelle)
 	}
+	// Autohöfe and Rastplätze of this Land: points
+	var stops []map[string]any
+	for _, t := range a.Tables {
+		if (t.Kind != "autohof" && t.Kind != "rastplatz") || t.Land != *land {
+			continue
+		}
+		for _, r := range t.Rows {
+			if len(r.Cells) < 3 {
+				continue // e.g. "In Schleswig-Holstein sind sämtliche Autohöfe ... anfahrbar."
+			}
+			st := ix.PlaceStop(r.Cells[0], r.Cells[1], r.Cells[2])
+			props := map[string]any{"id": fmt.Sprintf("%s/t%d/r%d", version, t.N, r.N), "kind": t.Kind, "land": *land,
+				"table": t.N, "row": r.N, "name": st.Name, "exit": st.Exit, "road": st.Road, "status": st.Status,
+				"method": st.Method, "note": st.Note}
+			f := map[string]any{"type": "Feature", "properties": props, "geometry": nil}
+			if st.Status != "unmatched" {
+				f["geometry"] = map[string]any{"type": "Point", "coordinates": []float64{round(st.Lon), round(st.Lat)}}
+			}
+			stops = append(stops, f)
+		}
+	}
 	must(os.MkdirAll(*out, 0o755))
 	slug := strings.ToLower(strings.NewReplacer("ä", "ae", "ö", "oe", "ü", "ue", " ", "-").Replace(*land))
 	fc := map[string]any{"type": "FeatureCollection", "features": feats, "counts": counts, "land": *land,
@@ -112,6 +133,11 @@ func main() {
 	ib, err := json.Marshal(items)
 	must(err)
 	must(os.WriteFile(filepath.Join(*out, slug+"-sections.json"), ib, 0o644))
+	if len(stops) > 0 {
+		sb, err := json.Marshal(map[string]any{"type": "FeatureCollection", "features": stops})
+		must(err)
+		must(os.WriteFile(filepath.Join(*out, slug+"-stops.geojson"), sb, 0o644))
+	}
 	log.Printf("%s: %v", *land, counts)
 }
 

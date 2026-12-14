@@ -158,6 +158,16 @@ func (d *Data) read(r io.Reader, seenWay map[int64]bool, sortedp *bool) error {
 						d.Places = append(d.Places, Place{t["name"], t["place"], y, x})
 					}
 				}
+				if strings.Contains(tags, "highway=services") || strings.Contains(tags, "highway=rest_area") || strings.Contains(tags, "amenity=fuel") {
+					t := parseTags(tags)
+					if t["name"] != "" {
+						k := t["highway"]
+						if k == "" {
+							k = "fuel"
+						}
+						d.Places = append(d.Places, Place{t["name"], k, y, x})
+					}
+				}
 			}
 		case 'w':
 			w, ok := parseWay(line)

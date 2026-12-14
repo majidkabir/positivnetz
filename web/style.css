@@ -33,3 +33,4 @@ a { color: #0b5cad; }
 .restr { background: #fdecea; border-left: 4px solid #c62828; padding: 6px 9px; font-size: 13.5px; }
 .info { background: #e8f1fb; border-left: 4px solid #0b5cad; padding: 8px 10px; font-size: 13.5px; }
 .els { margin: 0; padding-left: 16px; } .els li { margin: 2px 0; }
+.dot.blue { background: #1d5fa8; box-shadow: 0 0 0 1px #1d5fa8; }

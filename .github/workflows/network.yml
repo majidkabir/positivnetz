@@ -46,6 +46,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -qm "network: OSM data of $(cat osm-date.txt)"
+          git pull --rebase -q origin "${GITHUB_REF_NAME}"
           git push
   laender:
     needs: build
@@ -74,7 +75,7 @@ jobs:
           osmium tags-filter germany-latest.osm.pbf \
             w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary,secondary_link,tertiary,tertiary_link,unclassified,residential,living_street,service,road,construction \
             nwr/addr:housenumber n/place r/boundary=postal_code r/admin_level=2,4 \
-            n/highway=motorway_junction -o detail.osm.pbf --overwrite
+            n/highway=motorway_junction nwr/highway=services,rest_area nwr/amenity=fuel -o detail.osm.pbf --overwrite
           rm germany-latest.osm.pbf.tmp 2>/dev/null || true
           mkdir -p lands
           echo '{"directory":"lands","extracts":[' > extracts.json
@@ -111,7 +112,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -qm "network: Länder lists"
-          git pull --rebase -q origin main
+          git pull --rebase -q origin "${GITHUB_REF_NAME}"
           git push
   image:
     needs: [build, laender]
