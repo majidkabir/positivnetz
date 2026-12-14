@@ -239,6 +239,24 @@ func (ix *Index) Place(rt Route, land box) Result {
 	res := Result{Elements: []ElementResult{}}
 	area := ix.areaOf(rt)
 	if area.empty() {
+		// no postcode or town: a row like this starts at an exit and stays
+		// local, so search near that exit, not the whole Land
+		for _, e := range rt.Elements {
+			if e.Junction == "" {
+				continue
+			}
+			if ns := ix.junction(e, land); len(ns) > 0 {
+				for _, n := range ns {
+					if la, lo, ok := ix.D.Coord(n); ok {
+						area.add(la, lo)
+					}
+				}
+				area = area.grow(25000)
+			}
+			break
+		}
+	}
+	if area.empty() {
 		area = land
 	}
 	// resolve every element to a set of ways (or nodes for junctions)
@@ -471,8 +489,10 @@ func (ix *Index) Place(rt Route, land box) Result {
 	res.KM = math.Round(total/100) / 10
 	res.Status = "matched"
 	if total < 50 {
-		res.Status = "approx"
-		res.Reason = "start and end fall on the same point in OSM"
+		// nothing to draw: do not count it as placed
+		res.Status, res.Lines, res.KM = "unmatched", nil, 0
+		res.Reason = "start and end fall on the same point in OSM; not drawn"
+		return res
 	}
 	if skipped > 0 {
 		res.Status = "approx"
