@@ -442,6 +442,12 @@ func (ix *Index) Place(rt Route, land box) Result {
 			res.Status = "approx"
 		}
 	}
+	if total > 1000 && onNamed/total < 0.2 {
+		// most of the line would be a guess: say so instead of drawing it
+		res.Status, res.Lines = "unmatched", nil
+		res.Reason = fmt.Sprintf("only %.0f%% of the OSM route is on the named roads; not drawn", 100*onNamed/total)
+		return res
+	}
 	if total > 1000 && onNamed/total < 0.5 {
 		res.Status = "approx"
 		res.Reason = strings.TrimPrefix(res.Reason+"; ", "; ") + fmt.Sprintf("only %.0f%% of the route is on the named roads", 100*onNamed/total)
