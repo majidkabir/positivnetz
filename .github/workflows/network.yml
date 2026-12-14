@@ -28,9 +28,9 @@ jobs:
           set -euo pipefail
           sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool >/dev/null
           if [ ! -f germany-latest.osm.pbf ] || [ -n "$(find germany-latest.osm.pbf -mtime +6)" ]; then
-            curl -fsSL -o germany-latest.osm.pbf https://download.geofabrik.de/europe/germany-latest.osm.pbf
+            curl -fsSL --retry 5 --retry-all-errors --retry-delay 20 -o germany-latest.osm.pbf https://download.geofabrik.de/europe/germany-latest.osm.pbf
           fi
-          curl -fsSL -o germany.poly https://download.geofabrik.de/europe/germany.poly
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 20 -o germany.poly https://download.geofabrik.de/europe/germany.poly
           osmium fileinfo -g header.option.osmosis_replication_timestamp germany-latest.osm.pbf | cut -c1-10 > osm-date.txt
           osmium tags-filter germany-latest.osm.pbf \
             w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary,secondary_link,tertiary,tertiary_link \
