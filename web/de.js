@@ -42,15 +42,48 @@ const DE_NOTES = [
   [/^street not found in OSM in this area$/, "Straße in OSM in diesem Gebiet nicht gefunden"],
   [/^whole street drawn; the house number limit is not applied$/, "ganze Straße gezeichnet; die Begrenzung auf die Hausnummer ist nicht umgesetzt"],
   [/^no connected OSM route from "(.+)" to "(.+)"$/, "keine durchgehende OSM-Strecke von „$1“ bis „$2“"],
+  [/^only (\d+)% of the OSM route is on the named roads; not drawn$/, "nur $1 % der OSM-Strecke liegen auf den genannten Straßen; daher nicht gezeichnet"],
+  [/^start and end fall on the same point in OSM; not drawn$/, "Anfang und Ende fallen in OSM auf denselben Punkt; daher nicht gezeichnet"],
+  [/^the text gives only one end, and in OSM the street goes on past it \(or meets it more than once\); not drawn$/, "der Text nennt nur ein Ende, und die Straße geht in OSM dort weiter (oder trifft mehrfach darauf); daher nicht gezeichnet"],
+  [/^the text gives only one end; drawn from the far end of the street$/, "der Text nennt nur ein Ende; vom anderen Ende der Straße an gezeichnet"],
+  [/^the text gives only one end; start taken where the street meets the next placed Positivnetz section$/, "der Text nennt nur ein Ende; Anfang dort, wo die Straße auf den nächsten verorteten Abschnitt trifft"],
+  [/^spelled "(.+)" in OSM$/, "in OSM „$1“ geschrieben"],
+  [/^a street name is spelled differently in OSM$/, "ein Name ist in OSM anders geschrieben"],
+  [/^drawn between the two places where the road meets the road named at both ends$/, "zwischen den beiden Stellen gezeichnet, an denen die Straße auf die an beiden Enden genannte Straße trifft"],
+  [/^the postcode in the text does not fit; placed by the town name$/, "die Postleitzahl im Text passt nicht; nach dem Ortsnamen verortet"],
+  [/^no junction of that name in OSM; placed where the slip road signed "(.+)" meets the road$/, "kein Knoten dieses Namens in OSM; dort gesetzt, wo die mit „$1“ beschilderte Rampe die Straße erreicht"],
 ];
 
 function de(s) {
   if (!s) return s;
-  if (s.includes("; ") && !DE_NOTES.some(([re]) => re.test(s))) return s.split("; ").map(de).join("; ");
   const m = s.match(/^endpoint not found: "(.+)" \((.*)\)$/);
   if (m) return `Ende nicht gefunden: „${m[1]}“ (${de(m[2])})`;
-  for (const [re, t] of DE_NOTES) if (re.test(s)) return dec(s.replace(re, t));
-  return s;
+  const one = (x) => {
+    for (const [re, t] of DE_NOTES) if (re.test(x)) return dec(x.replace(re, t));
+    return null;
+  };
+  const whole = one(s);
+  if (whole !== null || !s.includes("; ")) return whole ?? s;
+  // several notes joined with "; ", some of which contain "; " themselves:
+  // take the longest run of parts that is one known note
+  const parts = s.split("; ");
+  const out = [];
+  for (let i = 0; i < parts.length; ) {
+    let j = parts.length;
+    for (; j > i; j--) {
+      const t = one(parts.slice(i, j).join("; "));
+      if (t !== null) {
+        out.push(t);
+        break;
+      }
+    }
+    if (j === i) {
+      out.push(parts[i]);
+      j = i + 1;
+    }
+    i = j;
+  }
+  return out.join("; ");
 }
 
 const RESTR = {
