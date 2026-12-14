@@ -15,6 +15,20 @@ const Route = (() => {
   };
   const cell = (p) => `${Math.floor(p[1] * 200)},${Math.floor(p[0] * 130)}`; // ~550 m cells
 
+  // the map lines are simplified: long straight stretches have few points.
+  // Add a point every 80 m so exits and interchanges find the line.
+  function densify(l) {
+    const out = [];
+    for (let k = 0; k < l.length; k++) {
+      if (k > 0) {
+        const a = l[k - 1], b = l[k], d = dist(a, b), n = Math.floor(d / 80);
+        for (let j = 1; j < n; j++) out.push([a[0] + ((b[0] - a[0]) * j) / n, a[1] + ((b[1] - a[1]) * j) / n]);
+      }
+      out.push(l[k]);
+    }
+    return out;
+  }
+
   function build(collections) {
     const pts = [], adj = [], grid = new Map(), owner = [];
     const id = new Map();
@@ -54,7 +68,7 @@ const Route = (() => {
         }
         for (const l of lines) {
           let prev = -1;
-          for (const p of l) {
+          for (const p of densify(l)) {
             const i = node(p, fid);
             if (prev >= 0 && prev !== i) link(prev, i, dist(pts[prev], p), fid);
             prev = i;
@@ -127,11 +141,13 @@ const Route = (() => {
   function check(a, b) {
     const s = nearest(a, 3000), t = nearest(b, 3000);
     if (s < 0 || t < 0) return { error: s < 0 ? "start" : "end" };
+    // how far the clicked points are from the network: the "last mile"
+    const off = { start: dist(a, graph.pts[s]), end: dist(b, graph.pts[t]), startAt: graph.pts[s], endAt: graph.pts[t] };
     const fromS = search(s, t);
     if (isFinite(fromS.d[t])) {
       const path = [], used = new Set();
       for (let v = t; v >= 0; v = fromS.prev[v]) { path.push(graph.pts[v]); if (fromS.via[v] && fromS.via[v] !== "join") used.add(fromS.via[v]); }
-      return { ok: true, km: fromS.d[t] / 1000, path: path.reverse(), sections: [...used] };
+      return { ok: true, km: fromS.d[t] / 1000, path: path.reverse(), sections: [...used], off };
     }
     // no path: the gap is the closest pair between what s and t can reach
     const fromT = search(t, -1);
@@ -156,8 +172,8 @@ const Route = (() => {
         }
       }
     }
-    if (best[0] < 0) return { ok: false, gap: null };
-    return { ok: false, gap: { from: graph.pts[best[0]], to: graph.pts[best[1]], km: bd / 1000 } };
+    if (best[0] < 0) return { ok: false, gap: null, off };
+    return { ok: false, gap: { from: graph.pts[best[0]], to: graph.pts[best[1]], km: bd / 1000 }, off };
   }
 
   return { build, check, ready: () => graph !== null };

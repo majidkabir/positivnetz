@@ -221,6 +221,45 @@ func (ix *Index) fuzzyOn(g *Graph, want string) []int64 {
 	return hits
 }
 
+// signedExit finds where slip roads signed with the exit's name (the
+// destination tag) meet g. It is used when OSM has no junction node of that
+// name, as at newly opened exits. Hits in two places are not used.
+func (ix *Index) signedExit(g *Graph, name string) []int64 {
+	want := norm(name)
+	if want == "" {
+		return nil
+	}
+	var hits []int64
+	for _, w := range ix.D.Ways {
+		match := false
+		for _, d := range w.Destination {
+			if norm(d) == want {
+				match = true
+				break
+			}
+		}
+		if !match {
+			continue
+		}
+		for _, n := range w.Nodes {
+			if _, ok := g.adj[n]; ok {
+				hits = append(hits, n)
+			}
+		}
+	}
+	if len(hits) == 0 {
+		return nil
+	}
+	la, lo, _ := ix.D.Coord(hits[0])
+	for _, h := range hits[1:] {
+		hl, ho, _ := ix.D.Coord(h)
+		if haversine(la, lo, hl, ho) > 3000 {
+			return nil
+		}
+	}
+	return hits
+}
+
 // junctionsAnywhere finds matching junction nodes on any road.
 func (ix *Index) junctionsAnywhere(name string) []int64 {
 	want := norm(name)

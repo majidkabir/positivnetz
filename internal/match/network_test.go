@@ -154,3 +154,28 @@ w1 Thighway=motorway,ref=A%20%3 Nn1,n2,n3
 		t.Errorf("interchanges = %+v", r.Interchanges)
 	}
 }
+
+// A new exit with no junction node yet: only its slip road is signed.
+func TestSignedExit(t *testing.T) {
+	const n = `n1 x7.00 y51.00
+n2 Thighway=motorway_junction,name=Kreuz%20%Mitte x7.00 y51.05
+n3 x7.00 y51.10
+n4 x7.00 y51.15
+n5 x7.01 y51.10
+w1 Thighway=motorway,ref=A%20%1 Nn1,n2,n3,n4
+w2 Thighway=motorway_link,destination=Neustadt-Nord;B%20%95 Nn3,n5
+`
+	d, err := osm.Read(strings.NewReader(n))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ix := NewIndex(d)
+	g := ix.RoadGraph("A 1", "motorway")
+	r := ix.Place(g, "A 1", ParseRow("von AK Mitte bis AS Neustadt-Nord")[0])
+	if r.Status == "unmatched" || r.Points[1].Node != 3 || r.Points[1].Method != "exit-sign" {
+		t.Fatalf("got %s %s, end %+v", r.Status, r.Reason, r.Points[1])
+	}
+	if u := ix.Place(g, "A 1", ParseRow("von AK Mitte bis AS Neustadt-Süd")[0]); u.Status != "unmatched" {
+		t.Errorf("other name matched: %s", u.Status)
+	}
+}

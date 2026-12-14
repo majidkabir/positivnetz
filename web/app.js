@@ -331,12 +331,24 @@ function runCheck() {
     drawCheck(pts);
     return;
   }
-  if (r.ok) {
+  const offLines = [];
+  const offText = [];
+  for (const [k, at, click, label] of [["start", r.off.startAt, picks[0], "Start"], ["end", r.off.endAt, picks[1], "Ziel"]]) {
+    if (r.off[k] > 100) {
+      offLines.push({ type: "Feature", properties: { t: "gap" }, geometry: { type: "LineString", coordinates: [click, at] } });
+      offText.push(`${label}: ${dec((r.off[k] / 1000).toFixed(1))} km bis zum nächsten verorteten Abschnitt`);
+    }
+  }
+  if (r.ok && offText.length) {
+    out.append(el("p", `Nicht ganz im Positivnetz: ${offText.join("; ")} (rot gestrichelt). Dieses Stück ist nicht freigegeben oder noch nicht verortet. Der Rest ist verbunden (${dec(r.km.toFixed(1))} km).`, { class: "note" }));
+    drawCheck([...pts, ...offLines, { type: "Feature", properties: { t: "path" }, geometry: { type: "LineString", coordinates: r.path } }]);
+  } else if (r.ok) {
     out.append(el("p", `Verbunden: ${dec(r.km.toFixed(1))} km auf dem verorteten Positivnetz, über ${r.sections.length} Abschnitte.`, { class: "ok" }));
     drawCheck([...pts, { type: "Feature", properties: { t: "path" }, geometry: { type: "LineString", coordinates: r.path } }]);
   } else if (r.gap) {
-    out.append(el("p", `Keine durchgehende Verbindung. Die kleinste Lücke im verorteten Netz ist ${dec(r.gap.km.toFixed(1))} km lang (rot gestrichelt).`, { class: "note" }));
-    drawCheck([...pts, { type: "Feature", properties: { t: "gap" }, geometry: { type: "LineString", coordinates: [r.gap.from, r.gap.to] } }]);
+    const extra = offText.length ? ` Außerdem: ${offText.join("; ")}.` : "";
+    out.append(el("p", `Keine durchgehende Verbindung. Die kleinste Lücke im verorteten Netz ist ${dec(r.gap.km.toFixed(1))} km lang (rot gestrichelt).${extra}`, { class: "note" }));
+    drawCheck([...pts, ...offLines, { type: "Feature", properties: { t: "gap" }, geometry: { type: "LineString", coordinates: [r.gap.from, r.gap.to] } }]);
     const b = new maplibregl.LngLatBounds(r.gap.from, r.gap.from).extend(r.gap.to);
     map.fitBounds(b, { padding: 120, maxZoom: 13 });
   } else {

@@ -32,5 +32,17 @@ ok(r.ok, "end snapping: " + JSON.stringify(r));
 r = R.check([9.5, 51.0], [8.0, 50.0]);
 ok(r.error === "start", "start off network: " + JSON.stringify(r));
 
+// last mile: a depot 500 m beside the line is reported, not hidden
+R.build([["autobahn", { features: [A] }]]);
+r = R.check([8.05, 50.0], [8.15, 50.0045]);
+ok(r.ok && r.off.end > 450 && r.off.end < 550 && r.off.start < 50, "last mile: " + JSON.stringify(r.off));
+
+// an exit in the middle of a long straight segment connects (densify)
+const L = line("long", [[8.0, 51.0], [8.3, 51.0]]);
+const X = line("x", [[8.15, 51.0004], [8.15, 51.05]]);
+R.build([["autobahn", { features: [L] }], ["laender", { features: [X] }]]);
+r = R.check([8.0, 51.0], [8.15, 51.05]);
+ok(r.ok, "exit on a long segment: " + JSON.stringify(r).slice(0, 200));
+
 console.log(fail ? `${fail} failed` : "route.js: all ok");
 process.exit(fail ? 1 : 0);

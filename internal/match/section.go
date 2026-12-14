@@ -369,6 +369,12 @@ func (ix *Index) resolve(g *Graph, road string, e Endpoint) ([]int64, Point) {
 			}
 		}
 	}
+	if e.Name != "" && (e.Kind == "AS" || e.Kind == "") {
+		if ns := ix.signedExit(g, e.Name); len(ns) > 0 {
+			p.Method, p.Note = "exit-sign", "no junction of that name in OSM; placed where the slip road signed \""+e.Name+"\" meets the road"
+			return ns, p
+		}
+	}
 	p.Method, p.Note = "none", "no OSM junction or crossing found"
 	return nil, p
 }
