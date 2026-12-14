@@ -54,7 +54,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      max-parallel: 5 # Geofabrik refuses too many downloads at once
+      max-parallel: 8
       matrix:
         include:
           - { slug: baden-wuerttemberg, name: "Baden-Württemberg" }
@@ -80,14 +80,22 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
+      - name: Cache OSM Germany
+        uses: actions/cache/restore@v4
+        with:
+          path: germany-latest.osm.pbf
+          key: osm-de-${{ github.run_id }}
+          restore-keys: osm-de-
       - name: Street-level extract of the Land
         run: |
           set -euo pipefail
           sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool >/dev/null
-          # Geofabrik's state extracts include a small margin around the border
-          get() { curl -fsSL --retry 6 --retry-all-errors --retry-delay 45 -o land.osm.pbf "$1"; }
-          get "https://download.geofabrik.de/europe/germany/${{ matrix.slug }}-latest.osm.pbf" || \
-            get "https://download.openstreetmap.fr/extracts/europe/germany/${{ matrix.slug }}-latest.osm.pbf"
+          if [ ! -f germany-latest.osm.pbf ]; then
+            curl -fsSL --retry 8 --retry-all-errors --retry-delay 45 -o germany-latest.osm.pbf https://download.geofabrik.de/europe/germany-latest.osm.pbf
+          fi
+          # the Land's outline (with Geofabrik's margin around the border)
+          osmium extract -p "sources/polys/${{ matrix.slug }}.poly" -s simple germany-latest.osm.pbf -o land.osm.pbf --overwrite
+          rm germany-latest.osm.pbf
           osmium tags-filter land.osm.pbf \
             w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary,secondary_link,tertiary,tertiary_link,unclassified,residential,living_street,service,road,construction \
             nwr/addr:housenumber n/place r/boundary=postal_code r/admin_level=2,4 \

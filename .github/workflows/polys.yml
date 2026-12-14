@@ -1,0 +1,27 @@
+name: polys
+# Stores Geofabrik's outlines of the 16 Länder in sources/polys (small text
+# files), so the weekly run does not need 16 downloads.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  polys:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          mkdir -p sources/polys
+          for land in baden-wuerttemberg bayern berlin brandenburg bremen hamburg hessen mecklenburg-vorpommern niedersachsen nordrhein-westfalen rheinland-pfalz saarland sachsen sachsen-anhalt schleswig-holstein thueringen; do
+            curl -fsSL --retry 8 --retry-all-errors --retry-delay 30 -o "sources/polys/$land.poly" "https://download.geofabrik.de/europe/germany/$land.poly"
+            sleep 3
+          done
+          ls -la sources/polys
+          git add sources/polys
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "sources: Länder outlines from Geofabrik"
+          git pull --rebase -q origin "${GITHUB_REF_NAME}"
+          git push
