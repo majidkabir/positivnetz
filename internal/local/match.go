@@ -26,6 +26,9 @@ type Index struct {
 	pois    []osm.Place              // rest areas, services, fuel stations
 	// destBy: slip roads by the exit name on their sign (destination tag)
 	destBy map[string][]int
+	// Net holds the points of the Positivnetz already placed (federal roads
+	// and other Länder sections), to find the missing start of a section.
+	Net map[[2]int64]bool
 	// Land is the name of the Land this index covers (for "LG" borders).
 	Land string
 }
@@ -501,6 +504,19 @@ func (ix *Index) Place(rt Route, land box) Result {
 					}
 				}
 				if found != 1 {
+					// the street goes on: start where it meets the network
+					var netHits [][]int64
+					var netLen float64
+					for _, m := range meet {
+						if p, l, ok := ix.toNetwork(m, own); ok {
+							netHits, netLen = append(netHits, p), l
+						}
+					}
+					if len(netHits) == 1 {
+						path, total, onNamed = netHits[0], netLen, netLen
+						oneEnd = "the text gives only one end; start taken where the street meets the next placed Positivnetz section"
+						break
+					}
 					res.Status = "unmatched"
 					res.Reason = "the text gives only one end, and in OSM the street goes on past it (or meets it more than once); not drawn"
 					return res
@@ -537,6 +553,36 @@ func (ix *Index) Place(rt Route, land box) Result {
 		cur = []int64{path[len(path)-1]}
 	}
 	reason := oneEnd
+	// "von Abzweig L 347 über L 174 bis Abzweig L 347": the middle road
+	// between its two meeting points with the road named at both ends
+	between := func() ([]int64, float64, bool) {
+		if len(fs) != 3 || !sameWays(fs[0].ways, fs[2].ways) || len(fs[1].ways) == 0 {
+			return nil, 0, false
+		}
+		meet := intersect(nodesOf(fs[0], nil), nodesOf(fs[1], nil))
+		var spots []int64
+		for _, m := range meet {
+			la, lo, _ := ix.D.Coord(m)
+			near := false
+			for _, o := range spots {
+				ol, oo, _ := ix.D.Coord(o)
+				if hav(la, lo, ol, oo) < 150 {
+					near = true
+				}
+			}
+			if !near {
+				spots = append(spots, m)
+			}
+		}
+		if len(spots) != 2 {
+			return nil, 0, false
+		}
+		p, l, ln := ix.route(spots[:1], spots[1:], fs[1].ways, searchArea, false)
+		if p == nil || l < 50 || ln < 0.8*l {
+			return nil, 0, false
+		}
+		return p, l, true
+	}
 	if total < 50 && len(path) > 0 {
 		// "Krieger Straße bis Abzweig Waldstraße": only the end is given. If
 		// the street stops there, the section is the street from its far end.
@@ -551,6 +597,12 @@ func (ix *Index) Place(rt Route, land box) Result {
 		if p, l := ix.farEnd(path[len(path)-1], own); l >= 50 {
 			path, total, onNamed = p, l, l
 			reason = "the text gives only one end; drawn from the far end of the street"
+		} else if p, l, ok := between(); ok {
+			path, total, onNamed = p, l, l
+			reason = "drawn between the two places where the road meets the road named at both ends"
+		} else if p, l, ok := ix.toNetwork(path[len(path)-1], own); ok && l >= 50 {
+			path, total, onNamed = p, l, l
+			reason = "the text gives only one end; start taken where the street meets the next placed Positivnetz section"
 		}
 	}
 	var line [][2]float64
@@ -601,6 +653,84 @@ func (ix *Index) Place(rt Route, land box) Result {
 		}
 	}
 	return res
+}
+
+// NetKey is how points of placed lines are compared with OSM nodes.
+func NetKey(lon, lat float64) [2]int64 {
+	return [2]int64{int64(math.Round(lon * 1e6)), int64(math.Round(lat * 1e6))}
+}
+
+// AddNet adds placed lines (lon, lat) to the network used by toNetwork.
+func (ix *Index) AddNet(lines [][][2]float64) {
+	if ix.Net == nil {
+		ix.Net = map[[2]int64]bool{}
+	}
+	for _, l := range lines {
+		for _, p := range l {
+			ix.Net[NetKey(p[0], p[1])] = true
+		}
+	}
+}
+
+// toNetwork looks for the start of a section whose text gives only its end
+// m: walking along the street (own ways) away from m, the nearest point that
+// is already on the Positivnetz. It answers only if exactly one direction
+// reaches the network within 10 km; the path runs from there to m.
+func (ix *Index) toNetwork(m int64, own map[int]bool) ([]int64, float64, bool) {
+	if len(ix.Net) == 0 || len(own) == 0 {
+		return nil, 0, false
+	}
+	var hits [][]int64
+	var hitLen float64
+	seenFirst := map[int64]bool{}
+	for _, first := range ix.adj[m] {
+		if !own[int(first.way)] || seenFirst[first.to] {
+			continue
+		}
+		seenFirst[first.to] = true
+		dist := map[int64]float64{m: 0, first.to: first.len}
+		prev := map[int64]int64{first.to: m}
+		h := &pq{}
+		heap.Push(h, item{first.to, first.len})
+		found := int64(0)
+		for h.Len() > 0 {
+			it := heap.Pop(h).(item)
+			if it.d > dist[it.n] || it.d > 10000 {
+				continue
+			}
+			if la, lo, ok := ix.D.Coord(it.n); ok && it.d >= 30 && ix.Net[NetKey(lo, la)] {
+				found = it.n
+				break
+			}
+			for _, e := range ix.adj[it.n] {
+				if !own[int(e.way)] || e.to == m {
+					continue
+				}
+				nd := it.d + e.len
+				if d, ok := dist[e.to]; !ok || nd < d {
+					dist[e.to] = nd
+					prev[e.to] = it.n
+					heap.Push(h, item{e.to, nd})
+				}
+			}
+		}
+		if found == 0 {
+			continue
+		}
+		var p []int64
+		for n := found; ; n = prev[n] {
+			p = append(p, n)
+			if n == m {
+				break
+			}
+		}
+		hits = append(hits, p)
+		hitLen = dist[found]
+	}
+	if len(hits) != 1 {
+		return nil, 0, false
+	}
+	return hits[0], hitLen, true
 }
 
 func sameWays(a, b map[int]bool) bool {

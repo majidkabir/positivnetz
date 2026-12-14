@@ -75,6 +75,12 @@ func main() {
 	items := []item{}
 	var feats []feature
 	counts := map[string]int{}
+	type placedRow struct {
+		it  item
+		rt  local.Route
+		res local.Result
+	}
+	var placed []placedRow
 	for _, t := range a.Tables {
 		if t.Kind != "land" || t.Land != *land {
 			continue
@@ -92,12 +98,33 @@ func main() {
 				it := item{ID: fmt.Sprintf("%s/t%d/r%d/s%d", version, t.N, r.N, si+1), Land: *land, Table: t.N, Row: r.N,
 					Section: si + 1, Road: road, Text: rt.Text, Status: res.Status, Reason: res.Reason, KM: res.KM,
 					OneWay: rt.OneWay, Elements: res.Elements}
-				items = append(items, it)
-				counts[res.Status]++
-				if g := geometry(res.Lines); g != nil {
-					feats = append(feats, feature{"Feature", g, it})
-				}
+				placed = append(placed, placedRow{it, rt, res})
 			}
+		}
+	}
+	// second pass: a row that gives only its end starts where its street meets
+	// the rest of the Positivnetz (federal roads and the rows placed above)
+	for _, p := range placed {
+		ix.AddNet(p.res.Lines)
+	}
+	if *federal != "" {
+		for _, kind := range []string{"autobahn", "bundesstrasse"} {
+			ix.AddNet(federalLines(filepath.Join(*federal, kind+".geojson")))
+		}
+	}
+	for i, p := range placed {
+		if p.res.Status == "unmatched" && (strings.Contains(p.res.Reason, "only one end") || strings.Contains(p.res.Reason, "same point")) {
+			if res := ix.Place(p.rt, bounds); res.Status != "unmatched" {
+				placed[i].res = res
+				placed[i].it.Status, placed[i].it.Reason, placed[i].it.KM, placed[i].it.Elements = res.Status, res.Reason, res.KM, res.Elements
+			}
+		}
+	}
+	for _, p := range placed {
+		items = append(items, p.it)
+		counts[p.res.Status]++
+		if g := geometry(p.res.Lines); g != nil {
+			feats = append(feats, feature{"Feature", g, p.it})
 		}
 	}
 	if *federal != "" {
@@ -140,6 +167,39 @@ func main() {
 		must(os.WriteFile(filepath.Join(*out, slug+"-stops.geojson"), sb, 0o644))
 	}
 	log.Printf("%s: %v", *land, counts)
+}
+
+// federalLines reads the lines of a federal GeoJSON file (missing file: none).
+func federalLines(path string) [][][2]float64 {
+	b, err := os.ReadFile(path)
+	if err != nil {
+		return nil
+	}
+	var fc struct {
+		Features []struct {
+			Geometry struct {
+				Type        string          `json:"type"`
+				Coordinates json.RawMessage `json:"coordinates"`
+			} `json:"geometry"`
+		} `json:"features"`
+	}
+	must(json.Unmarshal(b, &fc))
+	var out [][][2]float64
+	for _, f := range fc.Features {
+		switch f.Geometry.Type {
+		case "LineString":
+			var l [][2]float64
+			if json.Unmarshal(f.Geometry.Coordinates, &l) == nil {
+				out = append(out, l)
+			}
+		case "MultiLineString":
+			var ls [][][2]float64
+			if json.Unmarshal(f.Geometry.Coordinates, &ls) == nil {
+				out = append(out, ls...)
+			}
+		}
+	}
+	return out
 }
 
 func geometry(lines [][][2]float64) map[string]any {
