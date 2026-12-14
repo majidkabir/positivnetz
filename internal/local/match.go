@@ -437,7 +437,20 @@ func (ix *Index) Place(rt Route, land box) Result {
 		}
 	}
 	searchArea = searchArea.grow(3000)
-	cur := nodesOf(fs[0], nil)
+	// "von Kreisverkehr L 74/Dieselstraße" with "Dieselstraße" next: the start
+	// is where L 74 meets it, not the whole of Dieselstraße
+	startExcl := map[int]bool{}
+	if len(fs) > 1 {
+		for wi := range fs[0].ways {
+			if fs[1].ways[wi] {
+				startExcl[wi] = true
+			}
+		}
+		if len(startExcl) == len(fs[0].ways) {
+			startExcl = nil
+		}
+	}
+	cur := nodesOf(fs[0], startExcl)
 	if fs[0].el.HouseNo != "" && len(fs[0].nodes) == 0 {
 		// "von Große Rampe 10 bis L 22": start at the address
 		if n, exact, ok := ix.addressNode(fs[0], rt.PLZ); ok {
