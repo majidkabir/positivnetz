@@ -30,7 +30,7 @@ const Route = (() => {
   }
 
   function build(collections) {
-    const pts = [], adj = [], grid = new Map(), owner = [];
+    const pts = [], adj = [], grid = new Map(), owner = [], status = new Map();
     const id = new Map();
     const node = (p, fid) => {
       const k = p[0].toFixed(5) + "," + p[1].toFixed(5);
@@ -52,6 +52,7 @@ const Route = (() => {
         if (!g) continue;
         const lines = g.type === "LineString" ? [g.coordinates] : g.coordinates;
         const fid = kind + ":" + f.properties.id;
+        status.set(fid, f.properties.status);
         let xs = f.properties.interchanges || [];
         if (typeof xs === "string") xs = JSON.parse(xs);
         for (const x of xs) {
@@ -96,10 +97,10 @@ const Route = (() => {
       for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
         if (list[i].fid === list[j].fid) continue;
         const d = dist(list[i].p, list[j].p);
-        if (d < 3000) link(node(list[i].p, list[i].fid), node(list[j].p, list[j].fid), d, "join");
+        if (d < 3000) link(node(list[i].p, list[i].fid), node(list[j].p, list[j].fid), d, "xchg");
       }
     }
-    graph = { pts, adj, grid };
+    graph = { pts, adj, grid, status };
   }
 
   function nearest(p, maxM) {
@@ -119,7 +120,8 @@ const Route = (() => {
   }
 
   // Dijkstra with a binary heap; returns {dist, prev} from src
-  function search(src, dst) {
+  // skip(fid) leaves out the edges of some sections (only exact placements)
+  function search(src, dst, skip) {
     const n = graph.pts.length;
     const d = new Float64Array(n).fill(Infinity), prev = new Int32Array(n).fill(-1), via = new Array(n);
     const heap = [[0, src]];
@@ -131,6 +133,7 @@ const Route = (() => {
       if (du > d[u]) continue;
       if (u === dst) break;
       for (const [v, w, fid] of graph.adj[u]) {
+        if (skip && skip(fid)) continue;
         if (du + w < d[v]) { d[v] = du + w; prev[v] = u; via[v] = fid; push([d[v], v]); }
       }
     }
@@ -145,9 +148,25 @@ const Route = (() => {
     const off = { start: dist(a, graph.pts[s]), end: dist(b, graph.pts[t]), startAt: graph.pts[s], endAt: graph.pts[t] };
     const fromS = search(s, t);
     if (isFinite(fromS.d[t])) {
-      const path = [], used = new Set();
-      for (let v = t; v >= 0; v = fromS.prev[v]) { path.push(graph.pts[v]); if (fromS.via[v] && fromS.via[v] !== "join") used.add(fromS.via[v]); }
-      return { ok: true, km: fromS.d[t] / 1000, path: path.reverse(), sections: [...used], off };
+      const path = [], used = new Set(), joins = [];
+      for (let v = t; v >= 0; v = fromS.prev[v]) {
+        path.push(graph.pts[v]);
+        const via = fromS.via[v];
+        if (via === "join" || via === "xchg") {
+          // a link the data does not show: section ends close together, or
+          // two motorways at an interchange of the same name
+          const len = fromS.d[v] - fromS.d[fromS.prev[v]];
+          if (len >= 10) joins.push({ kind: via, m: len, at: graph.pts[v] });
+        } else if (via) used.add(via);
+      }
+      const approx = [...used].filter((f) => graph.status.get(f) === "approx");
+      let exactKm = null;
+      if (approx.length) {
+        // is there also a path over exactly placed sections only?
+        const ex = search(s, t, (f) => graph.status.get(f) === "approx");
+        if (isFinite(ex.d[t])) exactKm = ex.d[t] / 1000;
+      }
+      return { ok: true, km: fromS.d[t] / 1000, path: path.reverse(), sections: [...used], approx, exactKm, joins, off };
     }
     // no path: the gap is the closest pair between what s and t can reach
     const fromT = search(t, -1);

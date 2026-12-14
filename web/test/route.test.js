@@ -44,5 +44,19 @@ R.build([["autobahn", { features: [L] }], ["laender", { features: [X] }]]);
 r = R.check([8.0, 51.0], [8.15, 51.05]);
 ok(r.ok, "exit on a long segment: " + JSON.stringify(r).slice(0, 200));
 
+// approximate sections and assumed links are reported
+{
+  const P = line("p", [[9.0, 50.0], [9.1, 50.0]], { status: "matched" });
+  const Q = line("q", [[9.1005, 50.0], [9.2, 50.0]], { status: "approx" }); // 36 m gap to P
+  R.build([["laender", { features: [P, Q] }]]);
+  const r = R.check([9.0, 50.0], [9.2, 50.0]);
+  ok(r.ok && r.approx.length === 1 && r.exactKm === null, "approx reported: " + JSON.stringify({ a: r.approx, e: r.exactKm }));
+  ok(r.joins.length === 1 && r.joins[0].m > 30 && r.joins[0].m < 40 && r.joins[0].kind === "join", "join reported: " + JSON.stringify(r.joins));
+  const E = line("e", [[9.1, 50.0], [9.15, 50.001], [9.2, 50.0]], { status: "matched" });
+  R.build([["laender", { features: [P, Q, E] }]]);
+  const r2 = R.check([9.0, 50.0], [9.2, 50.0]);
+  ok(r2.ok && (r2.approx.length === 0 || r2.exactKm !== null), "exact alternative found: " + JSON.stringify({ a: r2.approx, e: r2.exactKm }));
+}
+
 console.log(fail ? `${fail} failed` : "route.js: all ok");
 process.exit(fail ? 1 : 0);

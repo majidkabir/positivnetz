@@ -167,6 +167,8 @@ ready.then(async () => {
     paint: { "line-color": "#0b5cad", "line-width": 7, "line-opacity": 0.55 } });
   map.addLayer({ id: "check-gap", type: "line", source: "check", filter: ["==", ["get", "t"], "gap"],
     paint: { "line-color": "#c62828", "line-width": 4, "line-dasharray": [1.5, 1.2] } });
+  map.addLayer({ id: "check-join", type: "circle", source: "check", filter: ["==", ["get", "t"], "join"],
+    paint: { "circle-radius": 6, "circle-color": "#ef8a00", "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
   map.addLayer({ id: "check-pts", type: "circle", source: "check", filter: ["==", ["get", "t"], "pt"],
     paint: { "circle-radius": 7, "circle-color": "#0b5cad", "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
   setupCheck();
@@ -339,12 +341,29 @@ function runCheck() {
       offText.push(`${label}: ${dec((r.off[k] / 1000).toFixed(1))} km bis zum nächsten verorteten Abschnitt`);
     }
   }
-  if (r.ok && offText.length) {
-    out.append(el("p", `Nicht ganz im Positivnetz: ${offText.join("; ")} (rot gestrichelt). Dieses Stück ist nicht freigegeben oder noch nicht verortet. Der Rest ist verbunden (${dec(r.km.toFixed(1))} km).`, { class: "note" }));
-    drawCheck([...pts, ...offLines, { type: "Feature", properties: { t: "path" }, geometry: { type: "LineString", coordinates: r.path } }]);
-  } else if (r.ok) {
-    out.append(el("p", `Verbunden: ${dec(r.km.toFixed(1))} km auf dem verorteten Positivnetz, über ${r.sections.length} Abschnitte.`, { class: "ok" }));
-    drawCheck([...pts, { type: "Feature", properties: { t: "path" }, geometry: { type: "LineString", coordinates: r.path } }]);
+  if (r.ok) {
+    // what the connection rests on: approximate sections and assumed links
+    const doubts = [];
+    if (r.approx.length) {
+      doubts.push(`${r.approx.length} von ${r.sections.length} Abschnitten ${r.approx.length === 1 ? "ist" : "sind"} nur näherungsweise verortet` +
+        (r.exactKm !== null ? ` (über nur genau verortete Abschnitte gibt es auch eine Verbindung, ${dec(r.exactKm.toFixed(1))} km)` : " (über nur genau verortete Abschnitte gibt es keine Verbindung)"));
+    }
+    if (r.joins.length) {
+      const max = Math.max(...r.joins.map((j) => j.m));
+      const xs = r.joins.filter((j) => j.kind === "xchg").length;
+      doubts.push(`an ${r.joins.length} ${r.joins.length === 1 ? "Stelle" : "Stellen"} berühren sich zwei Abschnitte in den Daten nicht; dort wird die Verbindung angenommen (größter Abstand ${dec(Math.round(max))} m${xs ? `, ${xs === r.joins.length && xs === 1 ? "an einem Autobahnkreuz über die Rampen" : `${xs} davon an Autobahnkreuzen über die Rampen`}` : ""}; orange Punkte)`);
+    }
+    const parts = [...offText.map((t) => `${t} (rot gestrichelt; nicht freigegeben oder noch nicht verortet)`), ...doubts];
+    if (parts.length) {
+      out.append(el("p", `Verbindung gefunden (${dec(r.km.toFixed(1))} km, ${r.sections.length} ${r.sections.length === 1 ? "Abschnitt" : "Abschnitte"}), aber nicht gesichert:`, { class: "note" }));
+      const ul = el("ul", null, { class: "note" });
+      parts.forEach((t) => ul.append(el("li", t)));
+      out.append(ul);
+    } else {
+      out.append(el("p", `Verbunden: ${dec(r.km.toFixed(1))} km auf dem verorteten Positivnetz, über ${r.sections.length} genau verortete Abschnitte.`, { class: "ok" }));
+    }
+    const joinPts = r.joins.map((j) => ({ type: "Feature", properties: { t: "join" }, geometry: { type: "Point", coordinates: j.at } }));
+    drawCheck([...pts, ...offLines, { type: "Feature", properties: { t: "path" }, geometry: { type: "LineString", coordinates: r.path } }, ...joinPts]);
   } else if (r.gap) {
     const extra = offText.length ? ` Außerdem: ${offText.join("; ")}.` : "";
     out.append(el("p", `Keine durchgehende Verbindung. Die kleinste Lücke im verorteten Netz ist ${dec(r.gap.km.toFixed(1))} km lang (rot gestrichelt).${extra}`, { class: "note" }));
@@ -355,5 +374,5 @@ function runCheck() {
     out.append(el("p", "Keine Verbindung gefunden.", { class: "note" }));
     drawCheck(pts);
   }
-  out.append(el("p", "Geprüft wird nur das verortete Netz: noch nicht verortete Abschnitte fehlen, eine Lücke kann daher auch dort liegen. Fahrtrichtungen werden nicht geprüft. Keine Rechtsauskunft.", { class: "muted" }));
+  out.append(el("p", "Geprüft wird nur, ob die Strecke auf dem verorteten Positivnetz liegt: noch nicht verortete Abschnitte fehlen, eine Lücke kann daher auch dort liegen. Nicht geprüft werden Fahrtrichtungen, Höhen, Brücken, Achslasten, Kurvenradien, Baustellen und Sperrungen. Keine Rechtsauskunft und keine Freigabe für eine Fahrt.", { class: "muted" }));
 }

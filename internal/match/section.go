@@ -238,7 +238,7 @@ func (ix *Index) resolve(g *Graph, road string, e Endpoint) ([]int64, Point) {
 		p.Method, p.Note = "state-border", note
 		return ns, p
 	case "local":
-		p.Method, p.Note = "none", "street-level place; needs the full street network (not done yet)"
+		p.Method, p.Note = "none", "street-level place; tried again on the street network of the Land"
 		return nil, p
 	case "BG":
 		pt, ok := countryPt[e.Country]
