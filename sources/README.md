@@ -10,3 +10,7 @@ work, § 5 UrhG). One folder per amendment the annex was last changed by:
 
 `2025-I-25` was taken from the Internet Archive copy of `xml.zip`, because
 gesetze-im-internet.de only serves the current version.
+
+`polys/` holds the outlines of Germany and the 16 Länder from Geofabrik
+(© OpenStreetMap contributors, ODbL), used to cut the OSM data. They are kept
+here so the weekly run downloads only the OSM data itself.
