@@ -20,6 +20,9 @@ type file struct {
 	ctype    string
 }
 
+// commit is set at build time (-X main.commit=…) and shown in meta.json.
+var commit = "dev"
+
 func main() {
 	addr := flag.String("addr", ":8080", "listen address")
 	webDir := flag.String("web", "web", "static files")
@@ -90,6 +93,7 @@ func main() {
 	if *imprint != "" {
 		meta["imprint_url"] = *imprint
 	}
+	meta["build"] = commit
 	mb, _ := json.Marshal(meta)
 	add("/data/meta.json", "application/json", mb)
 
