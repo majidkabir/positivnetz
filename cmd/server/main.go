@@ -24,7 +24,8 @@ func main() {
 	addr := flag.String("addr", ":8080", "listen address")
 	webDir := flag.String("web", "web", "static files")
 	dataDir := flag.String("data", "data", "data folder of the repository")
-	legal := flag.String("legal-url", os.Getenv("LEGAL_URL"), "link to Impressum/Datenschutz shown on the page (or env LEGAL_URL)")
+	legal := flag.String("legal-url", os.Getenv("LEGAL_URL"), "link to the privacy page shown on the page (or env LEGAL_URL)")
+	imprint := flag.String("imprint-url", os.Getenv("IMPRINT_URL"), "link to the Impressum shown on the page (or env IMPRINT_URL)")
 	flag.Parse()
 
 	files := map[string]*file{}
@@ -69,6 +70,9 @@ func main() {
 	}
 	if *legal != "" {
 		meta["legal_url"] = *legal
+	}
+	if *imprint != "" {
+		meta["imprint_url"] = *imprint
 	}
 	mb, _ := json.Marshal(meta)
 	add("/data/meta.json", "application/json", mb)
