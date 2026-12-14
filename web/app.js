@@ -116,7 +116,7 @@ ready.then(async () => {
         "line-width": ["interpolate", ["linear"], ["zoom"], 5, kind === "autobahn" ? 2 : kind === "laender" ? 1.6 : 2.4, 12, 6],
       },
     });
-    map.on("click", kind, (e) => show(kind, e.features[0]));
+    map.on("click", kind, (e) => { if (!picking) show(kind, e.features[0]); });
     map.on("mouseenter", kind, () => (map.getCanvas().style.cursor = "pointer"));
     map.on("mouseleave", kind, () => (map.getCanvas().style.cursor = ""));
     document.getElementById("l-" + kind).addEventListener("change", (ev) => {
@@ -159,6 +159,16 @@ ready.then(async () => {
   map.on("mouseenter", "restr", () => (map.getCanvas().style.cursor = "pointer"));
   map.on("mouseleave", "restr", () => (map.getCanvas().style.cursor = ""));
   document.getElementById("restrcount").textContent = pts.length ? `(${pts.length})` : "(keine)";
+  // route check
+  Route.build(["autobahn", "bundesstrasse", "laender"].map((k) => [k, data[k]]));
+  map.addSource("check", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+  map.addLayer({ id: "check-line", type: "line", source: "check", filter: ["==", ["get", "t"], "path"],
+    paint: { "line-color": "#0b5cad", "line-width": 7, "line-opacity": 0.55 } });
+  map.addLayer({ id: "check-gap", type: "line", source: "check", filter: ["==", ["get", "t"], "gap"],
+    paint: { "line-color": "#c62828", "line-width": 4, "line-dasharray": [1.5, 1.2] } });
+  map.addLayer({ id: "check-pts", type: "circle", source: "check", filter: ["==", ["get", "t"], "pt"],
+    paint: { "circle-radius": 7, "circle-color": "#0b5cad", "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
+  setupCheck();
   map.addSource("sel", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
   map.addLayer({ id: "sel", type: "line", source: "sel", paint: { "line-color": "#0b5cad", "line-width": 7, "line-opacity": 0.45 } }, "autobahn-casing");
   document.getElementById("road").addEventListener("change", (ev) => zoomRoad(ev.target.value.trim()));
@@ -277,4 +287,60 @@ function show(kind, hit) {
   if (p.status !== "matched") d.append(el("p", "Mindestens ein Ende wurde nach einer Regel gesetzt. Bitte mit dem Verordnungstext abgleichen.", { class: "note" }));
   map.getSource("sel").setData({ type: "FeatureCollection", features: [f] });
   d.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+// ---- route check UI ----
+let picking = 0, picks = [];
+function setupCheck() {
+  const btn = document.getElementById("check-start");
+  btn.disabled = false;
+  btn.addEventListener("click", () => {
+    picking = 1; picks = [];
+    document.getElementById("check-out").textContent = "Klicken Sie auf der Karte den Start.";
+    map.getCanvas().style.cursor = "crosshair";
+    drawCheck([]);
+  });
+  map.on("click", (e) => {
+    if (!picking) return;
+    e.preventDefault();
+    picks.push([e.lngLat.lng, e.lngLat.lat]);
+    drawCheck(picks.map((p) => ({ type: "Feature", properties: { t: "pt" }, geometry: { type: "Point", coordinates: p } })));
+    if (picking === 1) {
+      picking = 2;
+      document.getElementById("check-out").textContent = "Jetzt das Ziel anklicken.";
+      return;
+    }
+    picking = 0;
+    map.getCanvas().style.cursor = "";
+    runCheck();
+  });
+}
+
+function drawCheck(features) {
+  map.getSource("check").setData({ type: "FeatureCollection", features });
+}
+
+function runCheck() {
+  const out = document.getElementById("check-out");
+  out.replaceChildren();
+  const r = Route.check(picks[0], picks[1]);
+  const pts = picks.map((p) => ({ type: "Feature", properties: { t: "pt" }, geometry: { type: "Point", coordinates: p } }));
+  if (r.error) {
+    out.append(el("p", `${r.error === "start" ? "Der Start" : "Das Ziel"} liegt mehr als 3 km vom verorteten Netz entfernt. Bitte näher an eine Linie klicken.`, { class: "note" }));
+    drawCheck(pts);
+    return;
+  }
+  if (r.ok) {
+    out.append(el("p", `Verbunden: ${dec(r.km.toFixed(1))} km auf dem verorteten Positivnetz, über ${r.sections.length} Abschnitte.`, { class: "ok" }));
+    drawCheck([...pts, { type: "Feature", properties: { t: "path" }, geometry: { type: "LineString", coordinates: r.path } }]);
+  } else if (r.gap) {
+    out.append(el("p", `Keine durchgehende Verbindung. Die kleinste Lücke im verorteten Netz ist ${dec(r.gap.km.toFixed(1))} km lang (rot gestrichelt).`, { class: "note" }));
+    drawCheck([...pts, { type: "Feature", properties: { t: "gap" }, geometry: { type: "LineString", coordinates: [r.gap.from, r.gap.to] } }]);
+    const b = new maplibregl.LngLatBounds(r.gap.from, r.gap.from).extend(r.gap.to);
+    map.fitBounds(b, { padding: 120, maxZoom: 13 });
+  } else {
+    out.append(el("p", "Keine Verbindung gefunden.", { class: "note" }));
+    drawCheck(pts);
+  }
+  out.append(el("p", "Geprüft wird nur das verortete Netz: noch nicht verortete Abschnitte fehlen, eine Lücke kann daher auch dort liegen. Fahrtrichtungen werden nicht geprüft. Keine Rechtsauskunft.", { class: "muted" }));
 }

@@ -86,7 +86,7 @@ func main() {
 							"id": id, "road": road, "table": t.N, "row": r.N, "segment": si + 1,
 							"text": s.Text, "row_text": r.Cells[1], "status": res.Status, "km": res.KM,
 							"points": res.Points, "note": res.Reason, "source": a.Fundstelle,
-							"restrictions": res.Restrictions,
+							"restrictions": res.Restrictions, "interchanges": res.Interchanges,
 						},
 					})
 				}

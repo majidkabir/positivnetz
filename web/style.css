@@ -34,3 +34,6 @@ a { color: #0b5cad; }
 .info { background: #e8f1fb; border-left: 4px solid #0b5cad; padding: 8px 10px; font-size: 13.5px; }
 .els { margin: 0; padding-left: 16px; } .els li { margin: 2px 0; }
 .dot.blue { background: #1d5fa8; box-shadow: 0 0 0 1px #1d5fa8; }
+button { font: inherit; padding: 7px 12px; border-radius: 6px; border: 1px solid #0b5cad; background: #0b5cad; color: #fff; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+.ok { color: #1f7a4a; font-weight: 600; }

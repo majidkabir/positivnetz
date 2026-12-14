@@ -140,3 +140,17 @@ w3 Thighway=motorway,ref=A%20%2 Nn4,n5
 		t.Errorf("status=%s reason=%q", r.Status, r.Reason)
 	}
 }
+
+func TestInterchanges(t *testing.T) {
+	opl := `n1 Thighway=motorway_junction,name=West x7.00 y51.00
+n2 Thighway=motorway_junction,name=Kreuz%20%Mitte x7.00 y51.05
+n3 Thighway=motorway_junction,name=Ost x7.00 y51.10
+w1 Thighway=motorway,ref=A%20%3 Nn1,n2,n3
+`
+	d, _ := osm.Read(strings.NewReader(opl))
+	ix := NewIndex(d)
+	r := ix.Place(ix.RoadGraph("A 3", "motorway"), "A 3", ParseRow("von AS West bis AS Ost")[0])
+	if len(r.Interchanges) != 1 || r.Interchanges[0].Key != NormName("AK Mitte") {
+		t.Errorf("interchanges = %+v", r.Interchanges)
+	}
+}

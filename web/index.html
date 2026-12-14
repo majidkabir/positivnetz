@@ -31,6 +31,12 @@
       <datalist id="roads"></datalist>
     </section>
     <section>
+      <h2>Strecke prüfen</h2>
+      <p class="muted">Liegt eine Fahrt von A nach B ganz im Positivnetz? Start und Ziel auf der Karte anklicken.</p>
+      <button id="check-start" type="button" disabled>Start und Ziel wählen</button>
+      <div id="check-out"></div>
+    </section>
+    <section>
       <h2>Ebenen</h2>
       <label><input type="checkbox" id="l-autobahn" checked> Bundesautobahnen</label>
       <label><input type="checkbox" id="l-bundesstrasse" checked> Bundesstraßen</label>
@@ -63,6 +69,7 @@
 </main>
 <script src="vendor/maplibre-gl.js"></script>
 <script src="de.js"></script>
+<script src="route.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
