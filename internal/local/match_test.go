@@ -404,3 +404,19 @@ w3 Thighway=residential,name=Frankenberger%20%Straße Nn6,n7
 		t.Errorf("got %s %v %q", res.Status, res.KM, res.Reason)
 	}
 }
+
+func TestWholeIsPoint(t *testing.T) {
+	const opl = `n1 Thighway=motorway_junction,name=Paderborn-Zentrum x8.000 y53.000
+n2 x8.010 y53.000
+w1 Thighway=motorway_link Nn1,n2
+`
+	d, err := osm.Read(strings.NewReader(opl))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ix := NewIndex(d)
+	res := ix.Place(ParseRow("", "", "B 64 an Auffahrt A 33 AS Paderborn-Zentrum")[0], ix.Bounds())
+	if res.Status == "matched" && len(res.Lines) == 0 {
+		t.Errorf("placed with nothing to draw: %+v", res)
+	}
+}
