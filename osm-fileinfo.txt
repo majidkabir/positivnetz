@@ -1,0 +1,7 @@
+    osmosis_replication_timestamp=2026-12-13T21:20:59Z
+  Timestamps:
+  Number of changesets: 0
+  Number of nodes: 444568592
+  Number of ways: 71817531
+  Number of relations: 919514
+  Number of buffers: 739637 (avg 699 objects per buffer)
