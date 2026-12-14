@@ -40,12 +40,15 @@ var (
 	reNoise      = regexp.MustCompile(`(?i)^(?:(?:links|rechts|geradeaus)\s+(?:abbiegen\s+)?(?:auf|in)(?:\s+die)?|weiter(?:\s+(?:auf|in|bis|über))?|abbiegen\s+(?:auf|in)|abzweig(?:ung)?(?:\s+auf)?|einmündung|übergang(?:\s+(?:auf|zur?|in))?|anschluss(?:\s+an)?|auffahrt|ausfahrt|abfahrt(?:\s+auf)?|kreisverkehr|kreisel|kreuzung(?:\s+mit)?|zufahrt(?:\s+grundstück)?|grundstück|richtung|in|auf|nach|zur?|die|der|den|dem|ab|hausnummer|nr\.)\s+`)
 	reAPlain     = regexp.MustCompile(`^(A\s?\d+)\s*\(([^()]+)\)$`)
 	reTrailJunk  = regexp.MustCompile(`(?i)\s+(?:in|nach|zu\b.*|zum\b.*|zur\b.*|ab|bzw\..*|bei\b.*)$`)
-	rePrefixJunk = regexp.MustCompile(`(?i)^(?:kommunalstraße|werkszufahrt|zufahrt|einfahrt|ausfahrt|dort|danach|anschließend)\s+`)
-	reKVInstr    = regexp.MustCompile(`(?i)(?:\b(?:im|am|in den|über den)\s+)?(?:kreisverkehr|kreisel|kvp)\s*(?:\(?\s*(?:erste|zweite|dritte|vierte|1\.|2\.|3\.|4\.)\s+ausfahrt\)?)|(?:erste|zweite|dritte|vierte)\s+ausfahrt\b`)
-	reAKAD       = regexp.MustCompile(`^(?:(?:A|BAB)\s?\d+\s*,?\s*)?\(?(?:AK|AD)\s+([^()\[\],;]+?)\s*(?:\((?:Ausfahrt|Einfahrt|AS)[^()]*\))?\)?$`)
-	reASNoName   = regexp.MustCompile(`^(?:A\s?\d+\s*)?AS\s+\d+[a-z]?\s*\(([^()]+)\)$`)
-	reKreisel    = regexp.MustCompile(`(?i)^(?:kreisverkehrsplatz|kreisverkehr|kreisel|kreuzung)\b`)
-	reDropAll    = regexp.MustCompile(`(?i)\b(?:nur\s+(?:in\s+)?(?:beschriebener|angegebener|der angegebenen)\s+fahrtrichtung|im falle einer sperrung.*|kreis\s+[\wäöüß-]+|nebenstrecke)\b`)
+	rePrefixJunk = regexp.MustCompile(`(?i)^(?:kommunalstraße|werkszufahrt|zufahrt|einfahrt|ausfahrt|dort|danach|anschließend|komplette[rs]?|gesamte[rs]?|gewerbegebiet)\s+`)
+	reGemeinde   = regexp.MustCompile(`\s+der\s+(?:Gemeinde|Stadt)\b.*$`)
+	// "Hamburger Straße zwischen Fringsstraße und Wesermünder Straße"
+	reZwischen = regexp.MustCompile(`^([^,]+?)\s+zwischen\s+(.+?)\s+und\s+(.+)$`)
+	reKVInstr  = regexp.MustCompile(`(?i)(?:\b(?:im|am|in den|über den)\s+)?(?:kreisverkehr|kreisel|kvp)\s*(?:\(?\s*(?:erste|zweite|dritte|vierte|1\.|2\.|3\.|4\.)\s+ausfahrt\)?)|(?:erste|zweite|dritte|vierte)\s+ausfahrt\b`)
+	reAKAD     = regexp.MustCompile(`^(?:(?:A|BAB)\s?\d+\s*,?\s*)?\(?(?:AK|AD)\s+([^()\[\],;]+?)\s*(?:\((?:Ausfahrt|Einfahrt|AS)[^()]*\))?\)?$`)
+	reASNoName = regexp.MustCompile(`^(?:A\s?\d+\s*)?AS\s+\d+[a-z]?\s*\(([^()]+)\)$`)
+	reKreisel  = regexp.MustCompile(`(?i)^(?:kreisverkehrsplatz|kreisverkehr|kreisel|kreuzung)\b`)
+	reDropAll  = regexp.MustCompile(`(?i)\b(?:nur\s+(?:in\s+)?(?:beschriebener|angegebener|der angegebenen)\s+fahrtrichtung|im falle einer sperrung.*|kreis\s+[\wäöüß-]+|nebenstrecke)\b`)
 )
 
 var reSections = regexp.MustCompile(`;\s*(?:[Vv]on\s)|\s+sowie\s+(?:von\s)?`)
@@ -97,7 +100,11 @@ func ParseRow(road, houseNo, text string) []Route {
 
 // parseOne reads one section and then ties "bis Hausnummer 7" to its street.
 func parseOne(road, houseNo, text string) Route {
-	r := parseOneRaw(road, houseNo, reHausnr.ReplaceAllString(reVom.ReplaceAllString(text, "${1}von "), "§HN$1"))
+	t := text
+	if m := reZwischen.FindStringSubmatch(t); m != nil && !strings.Contains(t, " von ") && !strings.Contains(t, " bis ") {
+		t = m[1] + " von " + m[2] + " bis " + m[3]
+	}
+	r := parseOneRaw(road, houseNo, reHausnr.ReplaceAllString(reVom.ReplaceAllString(t, "${1}von "), "§HN$1"))
 	r.Text = text
 	attachHouseNumbers(&r, subjectOf(road))
 	return r
@@ -511,6 +518,7 @@ func elem(s, role string) Element {
 			}
 			p = strings.TrimSpace(reTrailJunk.ReplaceAllString(p, ""))
 			p = strings.TrimSpace(rePrefixJunk.ReplaceAllString(p, ""))
+			p = strings.TrimSpace(reGemeinde.ReplaceAllString(p, ""))
 			if m := reHouse.FindStringSubmatch(p); m != nil && !reRefL.MatchString(p) {
 				if e.HouseNo == "" && part == x {
 					e.HouseNo = strings.ReplaceAll(m[2], " ", "")

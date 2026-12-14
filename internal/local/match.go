@@ -4,6 +4,7 @@ import (
 	"container/heap"
 	"fmt"
 	"math"
+	"regexp"
 	"sort"
 	"strings"
 	"unicode"
@@ -32,6 +33,8 @@ type Index struct {
 	// Hint holds the ends of the neighbouring rows in the table: rows often
 	// chain ("Krieger Straße bis Abzweig Waldstraße", "Waldstraße bis …").
 	Hint map[[2]int64]bool
+	// fuzzyExit is set by junction lookups that matched a name one letter off
+	fuzzyExit string
 	// Land is the name of the Land this index covers (for "LG" borders).
 	Land string
 }
@@ -239,6 +242,37 @@ func (ix *Index) TownOnRoad(towns []string, road string) bool {
 
 // Place puts one route on the street network.
 func (ix *Index) Place(rt Route, land box) Result {
+	res := ix.place(rt, land)
+	// "Gewerbestraße 3 – 9, 32275 Lehrte": Lehrte is 31275. When little is
+	// found in the postcode and the town is one place in this Land, try it.
+	if res.Status == "unmatched" && len(rt.PLZ) > 0 && len(rt.Towns) > 0 &&
+		(strings.HasPrefix(res.Reason, "only ") && strings.Contains(res.Reason, "places found") || strings.HasPrefix(res.Reason, "street not found")) {
+		unique := true
+		for _, t := range rt.Towns {
+			n := 0
+			for _, pl := range ix.places[StreetKey(t)] {
+				if pl.Kind == "city" || pl.Kind == "town" || pl.Kind == "village" {
+					n++
+				}
+			}
+			if n != 1 {
+				unique = false
+			}
+		}
+		if unique {
+			r2 := rt
+			r2.PLZ = nil
+			if res2 := ix.place(r2, land); res2.Status != "unmatched" {
+				res2.Status = "approx"
+				res2.Reason = strings.TrimPrefix(res2.Reason+"; ", "; ") + "the postcode in the text does not fit; placed by the town name"
+				return res2
+			}
+		}
+	}
+	return res
+}
+
+func (ix *Index) place(rt Route, land box) Result {
 	if land == (box{}) {
 		land = emptyBox()
 	}
@@ -265,6 +299,7 @@ func (ix *Index) Place(rt Route, land box) Result {
 	if area.empty() {
 		area = land
 	}
+	wideArea := emptyBox()
 	// resolve every element to a set of ways (or nodes for junctions)
 	type found struct {
 		ways   map[int]bool
@@ -281,6 +316,7 @@ func (ix *Index) Place(rt Route, land box) Result {
 			f.border = e.Border
 			er.Found = "border"
 		} else if e.Junction != "" {
+			ix.fuzzyExit = ""
 			f.nodes = ix.junction(e, area.grow(15000))
 			if len(f.nodes) == 0 && e.Motorway != "" {
 				// "AS Zierenberg (A 44)" 30 km from the postcode: an exit
@@ -291,12 +327,28 @@ func (ix *Index) Place(rt Route, land box) Result {
 			}
 			if len(f.nodes) > 0 {
 				er.Found = "junction"
+				if ix.fuzzyExit != "" {
+					er.Note = "spelled \"" + ix.fuzzyExit + "\" in OSM"
+				}
 			}
 		} else {
 			for _, nm := range e.Names {
 				for _, wi := range ix.waysNamed(nm, area) {
 					f.ways[wi] = true
 					named[wi] = true
+				}
+			}
+			if len(f.ways) == 0 {
+				// a federal road ("B 72") is one road in the Land: if it is not
+				// near the postcode, the route reaches it from further away
+				for _, nm := range e.Names {
+					if reFederalRef.MatchString(nm) {
+						for _, wi := range ix.waysNamed(nm, land) {
+							f.ways[wi] = true
+							named[wi] = true
+							wideArea = wideArea.union(ix.wayBox[wi])
+						}
+					}
 				}
 			}
 			if len(f.ways) == 0 {
@@ -435,6 +487,9 @@ func (ix *Index) Place(rt Route, land box) Result {
 				searchArea = searchArea.union(p)
 			}
 		}
+	}
+	if !wideArea.empty() {
+		searchArea = searchArea.union(wideArea)
 	}
 	searchArea = searchArea.grow(3000)
 	// "von Kreisverkehr L 74/Dieselstraße" with "Dieselstraße" next: the start
@@ -875,6 +930,8 @@ func (ix *Index) waysNamed(name string, area box) []int {
 	return out
 }
 
+var reFederalRef = regexp.MustCompile(`^[AB] \d+[a-z]?$`)
+
 // fuzzyNamed finds the one street in the area whose name is one letter
 // away from name. Short names and road numbers are never guessed.
 func (ix *Index) fuzzyNamed(name string, area box) ([]int, string) {
@@ -992,6 +1049,39 @@ func (ix *Index) junctionOne(e Element, near box) []int64 {
 		}
 		if !oneCluster(ix, out, 3000) {
 			out = nil
+		}
+	}
+	if len(out) == 0 {
+		// "AS Heinberg" for OSM "Heinsberg": one letter off, one place only
+		want := []rune(match.NormName(e.Junction))
+		if len(want) >= 8 {
+			hit := ""
+			var hs []int64
+			for k, ns := range ix.jByName {
+				kr := []rune(k)
+				if d := len(kr) - len(want); d > 1 || d < -1 || !within1(kr, want) {
+					continue
+				}
+				var in []int64
+				for _, n := range ns {
+					la, lo, _ := ix.D.Coord(n)
+					if near.empty() || near.has(la, lo) {
+						in = append(in, n)
+					}
+				}
+				if len(in) == 0 {
+					continue
+				}
+				if hit != "" && hit != k {
+					hs = nil
+					break
+				}
+				hit, hs = k, in
+			}
+			if oneCluster(ix, hs, 3000) && len(hs) > 0 {
+				out = hs
+				ix.fuzzyExit = ix.D.Junctions[hs[0]].Name
+			}
 		}
 	}
 	if len(out) == 0 && strings.Contains(e.Junction, " ") {

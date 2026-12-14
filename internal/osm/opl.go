@@ -267,6 +267,10 @@ func parseWay(line string) (Way, bool) {
 	id, f := fields(line)
 	t := parseTags(f['T'])
 	w := Way{ID: id, Highway: t["highway"], Name: t["name"], Oneway: t["oneway"], Access: t["access"]}
+	if bn := t["bridge:name"]; bn != "" && bn != w.Name {
+		// "Moorfleeter Brücke": bridges are often named only here
+		w.Name = strings.TrimPrefix(w.Name+";"+bn, ";")
+	}
 	if t["hgv"] == "no" && w.Access == "" {
 		w.Access = "hgv=no"
 	}
