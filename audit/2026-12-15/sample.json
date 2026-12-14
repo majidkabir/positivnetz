@@ -1,0 +1,2962 @@
+[
+ {
+  "id": "2026-I-345/t4/r123/s1",
+  "land": "Bayern",
+  "status": "approx",
+  "reason": "3 of 7 places not found in OSM and left out",
+  "km": 0.6,
+  "road_cell": "B 173 St 2197",
+  "text": "von A 73 (AS Lichtenfels-Süd) über B 173, St 2197, Bamberger Straße, Reundorfer Straße bis auf Höhe der 1. oder 2. Einmündung Rudolf-Diesel-Straße und einschließlich Rudolf-Diesel-Straße, 96215 Lichtenfels",
+  "points_lat_lon": [
+   [
+    50.131706,
+    11.045316
+   ],
+   [
+    50.130909,
+    11.045087
+   ],
+   [
+    50.131111,
+    11.046211
+   ],
+   [
+    50.132016,
+    11.046777
+   ],
+   [
+    50.13305,
+    11.045847
+   ],
+   [
+    50.132844,
+    11.044552
+   ]
+  ],
+  "line_parts": 1,
+  "n": 1
+ },
+ {
+  "id": "2026-I-345/t4/r72/s1",
+  "land": "Bayern",
+  "status": "approx",
+  "reason": "1 of 6 places not found in OSM and left out",
+  "km": 12.2,
+  "road_cell": "B 16",
+  "text": "von A 9 (AS Manching) über B 16, AS Gewerbepark Geisenfeld/Ilmendorf, Germanenstraße und Bajuwarenstraße bis Bajuwarenstraße 4, 85290 Geisenfeld",
+  "points_lat_lon": [
+   [
+    48.707197,
+    11.486519
+   ],
+   [
+    48.71171,
+    11.503788
+   ],
+   [
+    48.722804,
+    11.523196
+   ],
+   [
+    48.72752,
+    11.551105
+   ],
+   [
+    48.730077,
+    11.591633
+   ],
+   [
+    48.740222,
+    11.630913
+   ]
+  ],
+  "line_parts": 1,
+  "n": 2
+ },
+ {
+  "id": "2026-I-345/t3/r101/s1",
+  "land": "Baden-Württemberg",
+  "status": "approx",
+  "reason": "only 48% of the route is on the named roads",
+  "km": 3.7,
+  "road_cell": "",
+  "text": "A 81, AS 6 (Osterburken), B 292, L 515 in Richtung Osterburken, Industriepark 110, in 74706 Osterburken",
+  "points_lat_lon": [
+   [
+    49.408857,
+    9.473441
+   ],
+   [
+    49.408364,
+    9.471683
+   ],
+   [
+    49.409556,
+    9.464945
+   ],
+   [
+    49.416073,
+    9.450538
+   ],
+   [
+    49.419931,
+    9.446028
+   ],
+   [
+    49.423618,
+    9.449017
+   ]
+  ],
+  "line_parts": 1,
+  "n": 3
+ },
+ {
+  "id": "2026-I-345/t4/r265/s1",
+  "land": "Bayern",
+  "status": "approx",
+  "reason": "only 34% of the route is on the named roads",
+  "km": 1.8,
+  "road_cell": "M 1",
+  "text": "von A 94 (AS Feldkirchen-Ost) über M 1 und Weißenfelder Straße bis Weißenfelder Straße 1, 85551 Kirchheim-Heimstetten",
+  "points_lat_lon": [
+   [
+    48.143105,
+    11.750275
+   ],
+   [
+    48.144139,
+    11.746967
+   ],
+   [
+    48.145456,
+    11.745703
+   ],
+   [
+    48.147744,
+    11.746311
+   ],
+   [
+    48.150838,
+    11.750309
+   ],
+   [
+    48.153797,
+    11.753828
+   ]
+  ],
+  "line_parts": 1,
+  "n": 4
+ },
+ {
+  "id": "2026-I-345/t3/r152/s1",
+  "land": "Baden-Württemberg",
+  "status": "approx",
+  "reason": "1 of 10 places not found in OSM and left out",
+  "km": 6.7,
+  "road_cell": "",
+  "text": "A 5 AK Offenburg, auf B 33a, B 33 bis Abfahrt Offenburg, links auf Südring, bis L 99, rechts auf L 99, bis Kreuzung Drei Linden, links auf Drei Linden, bis Drei Linden 6 in 77746 Schutterwald",
+  "points_lat_lon": [
+   [
+    48.475297,
+    7.90313
+   ],
+   [
+    48.471692,
+    7.908203
+   ],
+   [
+    48.46645,
+    7.929767
+   ],
+   [
+    48.464087,
+    7.929472
+   ],
+   [
+    48.459055,
+    7.917224
+   ],
+   [
+    48.45232,
+    7.904653
+   ]
+  ],
+  "line_parts": 1,
+  "n": 5
+ },
+ {
+  "id": "2026-I-345/t4/r279/s1",
+  "land": "Bayern",
+  "status": "approx",
+  "reason": "1 of 5 places not found in OSM and left out; only 42% of the route is on the named roads",
+  "km": 1.7,
+  "road_cell": "",
+  "text": "von A 8 (AS Neusäß) über Hirblinger Straße und Nürnberger Straße bis Güterverkehrszentrum Augsburg, Nürnberger Straße 4, 86156 Augsburg",
+  "points_lat_lon": [
+   [
+    48.41731,
+    10.837106
+   ],
+   [
+    48.418344,
+    10.837757
+   ],
+   [
+    48.420161,
+    10.837546
+   ],
+   [
+    48.418241,
+    10.838123
+   ],
+   [
+    48.414176,
+    10.839769
+   ],
+   [
+    48.413407,
+    10.844208
+   ]
+  ],
+  "line_parts": 1,
+  "n": 6
+ },
+ {
+  "id": "2026-I-345/t19/r49/s1",
+  "land": "Schleswig-Holstein",
+  "status": "approx",
+  "reason": "1 of 4 places not found in OSM and left out",
+  "km": 0.4,
+  "road_cell": "B 205",
+  "text": "von Issarstraße, 24539 Neumünster über Leinestraße, Boostedter Straße bis B 205, 24539 Neumünster",
+  "points_lat_lon": [
+   [
+    54.040053,
+    10.011892
+   ],
+   [
+    54.039276,
+    10.012545
+   ],
+   [
+    54.039181,
+    10.013332
+   ],
+   [
+    54.039422,
+    10.015003
+   ],
+   [
+    54.039047,
+    10.015211
+   ],
+   [
+    54.038683,
+    10.014441
+   ]
+  ],
+  "line_parts": 1,
+  "n": 7
+ },
+ {
+  "id": "2026-I-345/t14/r587/s1",
+  "land": "Nordrhein-Westfalen",
+  "status": "matched",
+  "reason": "",
+  "km": 0.6,
+  "road_cell": "Gemeindestraße",
+  "text": "Flutstraße von B 9 (Klever Ring) bis Kanalstraße, 47533 Kleve",
+  "points_lat_lon": [
+   [
+    51.799892,
+    6.140253
+   ],
+   [
+    51.798491,
+    6.139838
+   ],
+   [
+    51.797614,
+    6.139735
+   ],
+   [
+    51.796759,
+    6.139632
+   ],
+   [
+    51.795783,
+    6.139735
+   ],
+   [
+    51.794947,
+    6.139708
+   ]
+  ],
+  "line_parts": 1,
+  "n": 8
+ },
+ {
+  "id": "2026-I-345/t15/r87/s1",
+  "land": "Rheinland-Pfalz",
+  "status": "approx",
+  "reason": "",
+  "km": 0.2,
+  "road_cell": "Gemeindestraße",
+  "text": "von K 31 über Im Alten Zoll bis In den Lachenäckern 6, 67360 Lingenfeld",
+  "points_lat_lon": [
+   [
+    49.235697,
+    8.357703
+   ],
+   [
+    49.23588,
+    8.35778
+   ],
+   [
+    49.236529,
+    8.357753
+   ],
+   [
+    49.236529,
+    8.357753
+   ],
+   [
+    49.236551,
+    8.357625
+   ],
+   [
+    49.236752,
+    8.356412
+   ]
+  ],
+  "line_parts": 1,
+  "n": 9
+ },
+ {
+  "id": "2026-I-345/t14/r690/s1",
+  "land": "Nordrhein-Westfalen",
+  "status": "approx",
+  "reason": "a street name is spelled differently in OSM",
+  "km": 0.3,
+  "road_cell": "Gemeindestraße",
+  "text": "Am Sturzenberg von Im Schwalbenohl bis Finnentroper Straße, 57439 Attendorn",
+  "points_lat_lon": [
+   [
+    51.128817,
+    7.913055
+   ],
+   [
+    51.128775,
+    7.913091
+   ],
+   [
+    51.128731,
+    7.91306
+   ],
+   [
+    51.127712,
+    7.912766
+   ],
+   [
+    51.127428,
+    7.912741
+   ],
+   [
+    51.126351,
+    7.912968
+   ]
+  ],
+  "line_parts": 1,
+  "n": 10
+ },
+ {
+  "id": "2026-I-345/t3/r79/s1",
+  "land": "Baden-Württemberg",
+  "status": "approx",
+  "reason": "",
+  "km": 1.2,
+  "road_cell": "",
+  "text": "Habichtshöfe 8, in 74129 Möckmühl, L 1047, Baierklinge 2, in 74129 Möckmühl",
+  "points_lat_lon": [
+   [
+    49.291893,
+    9.367098
+   ],
+   [
+    49.294251,
+    9.368389
+   ],
+   [
+    49.294622,
+    9.368618
+   ],
+   [
+    49.296856,
+    9.374182
+   ],
+   [
+    49.29753,
+    9.376423
+   ],
+   [
+    49.298903,
+    9.377301
+   ]
+  ],
+  "line_parts": 1,
+  "n": 11
+ },
+ {
+  "id": "2026-I-345/t14/r737/s1",
+  "land": "Nordrhein-Westfalen",
+  "status": "approx",
+  "reason": "",
+  "km": 0.5,
+  "road_cell": "Gemeindestraße",
+  "text": "Henry-Everling-Straße von B 233 (Unnaer Straße) bis Henry-Everling-Straße 1, 59174 Kamen",
+  "points_lat_lon": [
+   [
+    51.58117,
+    7.667875
+   ],
+   [
+    51.581545,
+    7.668334
+   ],
+   [
+    51.581921,
+    7.669214
+   ],
+   [
+    51.583146,
+    7.66884
+   ],
+   [
+    51.5838,
+    7.668578
+   ],
+   [
+    51.584887,
+    7.668089
+   ]
+  ],
+  "line_parts": 1,
+  "n": 12
+ },
+ {
+  "id": "2026-I-345/t14/r631/s1",
+  "land": "Nordrhein-Westfalen",
+  "status": "approx",
+  "reason": "",
+  "km": 0.8,
+  "road_cell": "Gemeindestraße",
+  "text": "Dieselstraße von Kreisverkehr L 74/Dieselstraße bis Dieselstraße 35, 42489 Wülfrath",
+  "points_lat_lon": [
+   [
+    51.299826,
+    7.062658
+   ],
+   [
+    51.299902,
+    7.061453
+   ],
+   [
+    51.298579,
+    7.059603
+   ],
+   [
+    51.297688,
+    7.057634
+   ],
+   [
+    51.296781,
+    7.05767
+   ],
+   [
+    51.295924,
+    7.054839
+   ]
+  ],
+  "line_parts": 1,
+  "n": 13
+ },
+ {
+  "id": "2026-I-345/t16/r2/s1",
+  "land": "Saarland",
+  "status": "approx",
+  "reason": "1 of 4 places not found in OSM and left out",
+  "km": 2.9,
+  "road_cell": "B 41",
+  "text": "von A 623 (AS Saarbrücken-Ludwigsberg) bis Containerbahnhof, Dudweiler Landstraße 4, 66123 Saarbrücken",
+  "points_lat_lon": [
+   [
+    49.258757,
+    6.993354
+   ],
+   [
+    49.252922,
+    6.99686
+   ],
+   [
+    49.253997,
+    7.005408
+   ],
+   [
+    49.250247,
+    7.004897
+   ],
+   [
+    49.245847,
+    7.005632
+   ],
+   [
+    49.243094,
+    7.002212
+   ]
+  ],
+  "line_parts": 1,
+  "n": 14
+ },
+ {
+  "id": "2026-I-345/t11/r95/s1",
+  "land": "Hessen",
+  "status": "matched",
+  "reason": "",
+  "km": 1.6,
+  "road_cell": "K 818 (Hanauer Landstraße)",
+  "text": "von Ratswegkreisel bis Anschluss Osthafenplatz, 60314 Frankfurt",
+  "points_lat_lon": [
+   [
+    50.11812,
+    8.730986
+   ],
+   [
+    50.11682,
+    8.727904
+   ],
+   [
+    50.115399,
+    8.723783
+   ],
+   [
+    50.113976,
+    8.719577
+   ],
+   [
+    50.11254,
+    8.715412
+   ],
+   [
+    50.111384,
+    8.711939
+   ]
+  ],
+  "line_parts": 1,
+  "n": 15
+ },
+ {
+  "id": "2026-I-345/t14/r136/s1",
+  "land": "Nordrhein-Westfalen",
+  "status": "approx",
+  "reason": "1 of 3 places not found in OSM and left out",
+  "km": 0.1,
+  "road_cell": "Gemeindestraße",
+  "text": "Rather Straße 51 von Daimler-Werk bis Abzweig B 1 (Heinrich-Erhardt-Straße), 40476 Düsseldorf",
+  "points_lat_lon": [
+   [
+    51.254428,
+    6.786024
+   ],
+   [
+    51.254264,
+    6.785994
+   ],
+   [
+    51.25423,
+    6.786002
+   ],
+   [
+    51.254072,
+    6.786036
+   ],
+   [
+    51.254026,
+    6.786047
+   ],
+   [
+    51.253948,
+    6.786059
+   ]
+  ],
+  "line_parts": 1,
+  "n": 16
+ },
+ {
+  "id": "2026-I-345/t3/r90/s1",
+  "land": "Baden-Württemberg",
+  "status": "approx",
+  "reason": "1 of 4 places not found in OSM and left out",
+  "km": 2.1,
+  "road_cell": "",
+  "text": "von A 81 (AS 17 Stuttgart-Zuffenhausen) über B 10 Richtung S-Zuffenhausen/S-Zentrum/Korntal, Schwieberdingerstraße (AS Richtung S-Neuwirtshaus), Porschestraße",
+  "points_lat_lon": [
+   [
+    48.842754,
+    9.177111
+   ],
+   [
+    48.841309,
+    9.172369
+   ],
+   [
+    48.841662,
+    9.165663
+   ],
+   [
+    48.840855,
+    9.157737
+   ],
+   [
+    48.838848,
+    9.155328
+   ],
+   [
+    48.837157,
+    9.156023
+   ]
+  ],
+  "line_parts": 1,
+  "n": 17
+ },
+ {
+  "id": "2026-I-345/t14/r149/s1",
+  "land": "Nordrhein-Westfalen",
+  "status": "matched",
+  "reason": "",
+  "km": 0.2,
+  "road_cell": "Gemeindestraße",
+  "text": "Daniel-Eckhardt-Straße von Abzweig Hausnummer 19 bis Hausnummer 7, 45356 Essen",
+  "points_lat_lon": [
+   [
+    51.499579,
+    6.985512
+   ],
+   [
+    51.499652,
+    6.985451
+   ],
+   [
+    51.499808,
+    6.985238
+   ],
+   [
+    51.499979,
+    6.985633
+   ],
+   [
+    51.500053,
+    6.986085
+   ],
+   [
+    51.500057,
+    6.986613
+   ]
+  ],
+  "line_parts": 1,
+  "n": 18
+ },
+ {
+  "id": "2026-I-345/t13/r242/s1",
+  "land": "Niedersachsen",
+  "status": "approx",
+  "reason": "",
+  "km": 3.6,
+  "road_cell": "K 233",
+  "text": "von A 31 (AS Geeste) über K 233, Schachtbaustraße bis Ewerathstraße 9, 49744 Dalum-Geeste",
+  "points_lat_lon": [
+   [
+    52.585977,
+    7.179458
+   ],
+   [
+    52.587499,
+    7.181627
+   ],
+   [
+    52.587748,
+    7.195499
+   ],
+   [
+    52.587678,
+    7.209701
+   ],
+   [
+    52.588031,
+    7.215896
+   ],
+   [
+    52.583432,
+    7.21255
+   ]
+  ],
+  "line_parts": 1,
+  "n": 19
+ },
+ {
+  "id": "2026-I-345/t4/r37/s1",
+  "land": "Bayern",
+  "status": "approx",
+  "reason": "",
+  "km": 5.6,
+  "road_cell": "B 14 St 2240",
+  "text": "von A 9 (AS Lauf) über B 14, St 2240, Laufer Straße und Industriestraße bis Industriestraße 22, 91227 Leinburg-Diepersdorf",
+  "points_lat_lon": [
+   [
+    49.501023,
+    11.286743
+   ],
+   [
+    49.498172,
+    11.287832
+   ],
+   [
+    49.488938,
+    11.282024
+   ],
+   [
+    49.479851,
+    11.28266
+   ],
+   [
+    49.469937,
+    11.280228
+   ],
+   [
+    49.460734,
+    11.287634
+   ]
+  ],
+  "line_parts": 1,
+  "n": 20
+ },
+ {
+  "id": "2026-I-345/t4/r277/s1",
+  "land": "Bayern",
+  "status": "approx",
+  "reason": "3 of 6 places not found in OSM and left out",
+  "km": 0.2,
+  "road_cell": "WUN 14",
+  "text": "von A 93 (AS Wunsiedel/Rathaushütte), WUN 14 (bis Abschnitt 40, Station 7,5), Ortsstraße (20 m ab WUN 14) und Straße (50 m ab Ortsstraße) Marktredwitz bis Grundstückseinfahrt Logistikzentrum Fa. EDEKA in 95615 Marktredwitz",
+  "points_lat_lon": [
+   [
+    50.037965,
+    12.105574
+   ],
+   [
+    50.037486,
+    12.105287
+   ],
+   [
+    50.037352,
+    12.104601
+   ],
+   [
+    50.037547,
+    12.104147
+   ],
+   [
+    50.037841,
+    12.103999
+   ],
+   [
+    50.038329,
+    12.104067
+   ]
+  ],
+  "line_parts": 1,
+  "n": 21
+ },
+ {
+  "id": "2026-I-345/t14/r666/s1",
+  "land": "Nordrhein-Westfalen",
+  "status": "matched",
+  "reason": "",
+  "km": 0.6,
+  "road_cell": "Gemeindestraße",
+  "text": "Geestemünder Straße von Abfahrt/Auffahrt Industriestraße/Geestemünder Straße (Ost) bis Franz-Greiß-Straße in 50735 Köln-Niehl",
+  "points_lat_lon": [
+   [
+    51.002632,
+    6.947526
+   ],
+   [
+    51.00264,
+    6.946667
+   ],
+   [
+    51.002649,
+    6.945615
+   ],
+   [
+    51.00261,
+    6.944312
+   ],
+   [
+    51.002611,
+    6.941774
+   ],
+   [
+    51.002622,
+    6.939191
+   ]
+  ],
+  "line_parts": 1,
+  "n": 22
+ },
+ {
+  "id": "2026-I-345/t15/r41/s1",
+  "land": "Rheinland-Pfalz",
+  "status": "approx",
+  "reason": "the text gives only one end; drawn from the far end of the street",
+  "km": 0.5,
+  "road_cell": "K 1",
+  "text": "von Industriestraße, 67240 Bobenheim-Roxheim bis Hofgut Petersau, 67227 Frankenthal (Pfalz)",
+  "points_lat_lon": [
+   [
+    49.573223,
+    8.360291
+   ],
+   [
+    49.57309,
+    8.36082
+   ],
+   [
+    49.57239,
+    8.36308
+   ],
+   [
+    49.571758,
+    8.36513
+   ],
+   [
+    49.571668,
+    8.366392
+   ],
+   [
+    49.571559,
+    8.367384
+   ]
+  ],
+  "line_parts": 1,
+  "n": 23
+ },
+ {
+  "id": "2026-I-345/t4/r160/s1",
+  "land": "Bayern",
+  "status": "approx",
+  "reason": "1 of 6 places not found in OSM and left out",
+  "km": 6.3,
+  "road_cell": "B 471 St 2063 St 2339",
+  "text": "von Kreuzung B 471 mit St 2063 über St 2063 in Richtung Norden, dann auf St 2339 bis Einmündung Krautgartenstraße, weiter bis Krautgartenstraße 36, 85241 Hebertshausen",
+  "points_lat_lon": [
+   [
+    48.245348,
+    11.474887
+   ],
+   [
+    48.255902,
+    11.470599
+   ],
+   [
+    48.264982,
+    11.470756
+   ],
+   [
+    48.278471,
+    11.466882
+   ],
+   [
+    48.285052,
+    11.463569
+   ],
+   [
+    48.286909,
+    11.472973
+   ]
+  ],
+  "line_parts": 1,
+  "n": 24
+ },
+ {
+  "id": "2026-I-345/t13/r310/s1",
+  "land": "Niedersachsen",
+  "status": "approx",
+  "reason": "1 of 8 places not found in OSM and left out",
+  "km": 8.7,
+  "road_cell": "K 114 K 115",
+  "text": "von Wolfsburg, VW-Werk bis K 114 (Nordstraße), K 115 (Tappenbecker Landstraße), Hafenstraße, Westrampe bis Bremerslust 1, 38442 Wolfsburg",
+  "points_lat_lon": [
+   [
+    52.435023,
+    10.735287
+   ],
+   [
+    52.424532,
+    10.731163
+   ],
+   [
+    52.424226,
+    10.717007
+   ],
+   [
+    52.425412,
+    10.716169
+   ],
+   [
+    52.425788,
+    10.687719
+   ],
+   [
+    52.424073,
+    10.695211
+   ]
+  ],
+  "line_parts": 1,
+  "n": 25
+ },
+ {
+  "id": "2026-I-345/t3/r178/s1",
+  "land": "Baden-Württemberg",
+  "status": "approx",
+  "reason": "2 of 6 places not found in OSM and left out",
+  "km": 0.9,
+  "road_cell": "",
+  "text": "A 6 AS Bad Rappenau, auf L 1107, bis Kreuzung Buchäckerring, links in Buchäckerring, rechts auf Buchäckerring halten, bis Buchäckerring 6 in 74806 Bad Rappenau",
+  "points_lat_lon": [
+   [
+    49.212576,
+    9.069787
+   ],
+   [
+    49.211274,
+    9.070963
+   ],
+   [
+    49.209975,
+    9.071576
+   ],
+   [
+    49.21047,
+    9.07414
+   ],
+   [
+    49.21093,
+    9.076127
+   ],
+   [
+    49.211849,
+    9.079176
+   ]
+  ],
+  "line_parts": 1,
+  "n": 26
+ },
+ {
+  "id": "2026-I-345/t4/r112/s1",
+  "land": "Bayern",
+  "status": "approx",
+  "reason": "1 of 7 places not found in OSM and left out",
+  "km": 9.3,
+  "road_cell": "B 26 B 469 AB 16",
+  "text": "von A 3 (AS Stockstadt) über B 469, B 26, AB 16, Obernburger Straße, St 3115 und Wailandtstraße bis rückwärtige Zufahrt zum Depotgelände Obernburger Straße 45, 63741 Aschaffenburg",
+  "points_lat_lon": [
+   [
+    49.989432,
+    9.05537
+   ],
+   [
+    49.981339,
+    9.050382
+   ],
+   [
+    49.966044,
+    9.05024
+   ],
+   [
+    49.956897,
+    9.055156
+   ],
+   [
+    49.957668,
+    9.081297
+   ],
+   [
+    49.944642,
+    9.099041
+   ]
+  ],
+  "line_parts": 1,
+  "n": 27
+ },
+ {
+  "id": "2026-I-345/t13/r80/s1",
+  "land": "Niedersachsen",
+  "status": "approx",
+  "reason": "1 of 5 places not found in OSM and left out",
+  "km": 4.9,
+  "road_cell": "B 65",
+  "text": "von A 2 (AS Peine) über Ostrandstraße, Am Stahldorf, B 65 bis Gewerbegebiet Peine West",
+  "points_lat_lon": [
+   [
+    52.33741,
+    10.235959
+   ],
+   [
+    52.338222,
+    10.242917
+   ],
+   [
+    52.333031,
+    10.252259
+   ],
+   [
+    52.323534,
+    10.257087
+   ],
+   [
+    52.313445,
+    10.256854
+   ],
+   [
+    52.306791,
+    10.251475
+   ]
+  ],
+  "line_parts": 1,
+  "n": 28
+ },
+ {
+  "id": "2026-I-345/t3/r167/s1",
+  "land": "Baden-Württemberg",
+  "status": "approx",
+  "reason": "1 of 7 places not found in OSM and left out; a street name is spelled differently in OSM",
+  "km": 5.3,
+  "road_cell": "",
+  "text": "Siemensstraße 5 in 76275 Ettlingen, links auf Hertzstraße, bis Kreisverkehr, erste Ausfahrt auf Rudolf-Planck-Straße, bis Anschlussstelle B 3, rechts auf B 3, weiter bis A 5 AS Karlsruhe Süd",
+  "points_lat_lon": [
+   [
+    48.939348,
+    8.381162
+   ],
+   [
+    48.938848,
+    8.370575
+   ],
+   [
+    48.946764,
+    8.371259
+   ],
+   [
+    48.948819,
+    8.370568
+   ],
+   [
+    48.9581,
+    8.381797
+   ],
+   [
+    48.955295,
+    8.380269
+   ]
+  ],
+  "line_parts": 1,
+  "n": 29
+ },
+ {
+  "id": "2026-I-345/t7/r6/s1",
+  "land": "Bremen",
+  "status": "approx",
+  "reason": "1 of 12 places not found in OSM and left out",
+  "km": 14,
+  "road_cell": "",
+  "text": "von A 1 (AS Arsten), Abfahrt in Richtung Arsten GVZ, Autobahnzubringer Arsten (28279), Neuenlander Straße/B 6 (28277), Georg-Wulf-Straße (28199), A 281 bis AS Woltmershausen Reedeich, Abfahrt in Richtung Reedeich Nord, Senator-Apelt-Straße, Stromer Landstraße bis Einmündung Merkurstraße, Merkurstraße, Ludwig-Erhard-Straße, Senator-Harmssen-Straße (28197)",
+  "points_lat_lon": [
+   [
+    53.03208,
+    8.865667
+   ],
+   [
+    53.050745,
+    8.810971
+   ],
+   [
+    53.056992,
+    8.790921
+   ],
+   [
+    53.06861,
+    8.779489
+   ],
+   [
+    53.081546,
+    8.746989
+   ],
+   [
+    53.086316,
+    8.715482
+   ]
+  ],
+  "line_parts": 1,
+  "n": 30
+ },
+ {
+  "id": "2026-I-345/t12/r113/s1",
+  "land": "Mecklenburg-Vorpommern",
+  "status": "matched",
+  "reason": "",
+  "km": 16.2,
+  "road_cell": "Gemeindestraße",
+  "text": "Siemensallee, 17489 Greifswald: von Siemensallee 1, 17489 Greifswald, über L 35 bis A 20 (AS Gützkow)",
+  "points_lat_lon": [
+   [
+    54.08033,
+    13.377839
+   ],
+   [
+    54.072784,
+    13.380671
+   ],
+   [
+    54.059638,
+    13.378595
+   ],
+   [
+    54.02384,
+    13.359746
+   ],
+   [
+    53.979169,
+    13.373053
+   ],
+   [
+    53.946768,
+    13.366974
+   ]
+  ],
+  "line_parts": 1,
+  "n": 31
+ },
+ {
+  "id": "2026-I-345/t14/r423/s1",
+  "land": "Nordrhein-Westfalen",
+  "status": "approx",
+  "reason": "the text gives only one end; start taken where the street meets the next placed Positivnetz section",
+  "km": 0.5,
+  "road_cell": "Gemeindestraße",
+  "text": "Veilingstraße, von Niederdorfer Straße bis Veilingstraße 1a, 47683 Straelen-Herongen (Kreis Kleve)",
+  "points_lat_lon": [
+   [
+    51.387324,
+    6.237699
+   ],
+   [
+    51.387444,
+    6.237309
+   ],
+   [
+    51.387463,
+    6.237156
+   ],
+   [
+    51.386805,
+    6.233404
+   ],
+   [
+    51.386738,
+    6.233072
+   ],
+   [
+    51.386279,
+    6.231527
+   ]
+  ],
+  "line_parts": 1,
+  "n": 32
+ },
+ {
+  "id": "2026-I-345/t15/r99/s1",
+  "land": "Rheinland-Pfalz",
+  "status": "approx",
+  "reason": "",
+  "km": 0.4,
+  "road_cell": "Gemeindestraße",
+  "text": "von B 256 über Weyerbuscher Weg bis Erlenstraße 9, 56587 Oberhonnefeld",
+  "points_lat_lon": [
+   [
+    50.555832,
+    7.525475
+   ],
+   [
+    50.555812,
+    7.525035
+   ],
+   [
+    50.55547,
+    7.524595
+   ],
+   [
+    50.554713,
+    7.523654
+   ],
+   [
+    50.553992,
+    7.522045
+   ],
+   [
+    50.552961,
+    7.522309
+   ]
+  ],
+  "line_parts": 1,
+  "n": 33
+ },
+ {
+  "id": "2026-I-345/t12/r2/s1",
+  "land": "Mecklenburg-Vorpommern",
+  "status": "matched",
+  "reason": "",
+  "km": 0.7,
+  "road_cell": "L 01",
+  "text": "von B 104, 23923 Schönberg, bis Sabower Höhe, 23923 Schönberg",
+  "points_lat_lon": [
+   [
+    53.833396,
+    10.954745
+   ],
+   [
+    53.833388,
+    10.954506
+   ],
+   [
+    53.83349,
+    10.953994
+   ],
+   [
+    53.833681,
+    10.953571
+   ],
+   [
+    53.836164,
+    10.950546
+   ],
+   [
+    53.838002,
+    10.948245
+   ]
+  ],
+  "line_parts": 1,
+  "n": 34
+ },
+ {
+  "id": "2026-I-345/t3/r217/s1",
+  "land": "Baden-Württemberg",
+  "status": "approx",
+  "reason": "2 of 6 places not found in OSM and left out",
+  "km": 0.9,
+  "road_cell": "",
+  "text": "Otto-Lilienthal-Straße 11, 89160 Dornstadt links in Himmelweiler bis KVP Nord in Eiselauer Weg bis KVP Süd auf A 8 AS Ulm Nord",
+  "points_lat_lon": [
+   [
+    48.45871,
+    9.967787
+   ],
+   [
+    48.458688,
+    9.970809
+   ],
+   [
+    48.458342,
+    9.971391
+   ],
+   [
+    48.458172,
+    9.971211
+   ],
+   [
+    48.457096,
+    9.971235
+   ],
+   [
+    48.457027,
+    9.975402
+   ]
+  ],
+  "line_parts": 1,
+  "n": 35
+ },
+ {
+  "id": "2026-I-345/t12/r1/s1",
+  "land": "Mecklenburg-Vorpommern",
+  "status": "matched",
+  "reason": "",
+  "km": 7.5,
+  "road_cell": "L 01",
+  "text": "von B 105, 23942 Dassow, bis B 104, 23923 Schönberg",
+  "points_lat_lon": [
+   [
+    53.913769,
+    10.978728
+   ],
+   [
+    53.910014,
+    10.97099
+   ],
+   [
+    53.905626,
+    10.963161
+   ],
+   [
+    53.897983,
+    10.957315
+   ],
+   [
+    53.870034,
+    10.946199
+   ],
+   [
+    53.861747,
+    10.934077
+   ]
+  ],
+  "line_parts": 1,
+  "n": 36
+ },
+ {
+  "id": "2026-I-345/t4/r305/s1",
+  "land": "Bayern",
+  "status": "approx",
+  "reason": "",
+  "km": 0.9,
+  "road_cell": "",
+  "text": "von Weiherstraße 2a, 95448 Bayreuth über Weiherstraße, Sophian-Kolb-Straße, Kreuzung unter der Hochbrücke zu A 9 (AS Bayreuth-Nord) Fahrtrichtung Süd (nur in beschriebener Fahrtrichtung)",
+  "points_lat_lon": [
+   [
+    49.958652,
+    11.598906
+   ],
+   [
+    49.957882,
+    11.602212
+   ],
+   [
+    49.95742,
+    11.603882
+   ],
+   [
+    49.957118,
+    11.605468
+   ],
+   [
+    49.957456,
+    11.606171
+   ],
+   [
+    49.960424,
+    11.605638
+   ]
+  ],
+  "line_parts": 1,
+  "n": 37
+ },
+ {
+  "id": "2026-I-345/t4/r125/s1",
+  "land": "Bayern",
+  "status": "approx",
+  "reason": "1 of 10 places not found in OSM and left out",
+  "km": 6.3,
+  "road_cell": "B 279",
+  "text": "von LG Bayern/Hessen über B 279, St 2445 und Industriestraße bis Industriestraße 1 in Bad Neustadt an der Saale und weiter über Industriestraße, St 2445 und B 279 bis A 7 (AS Bad Neustadt an der Saale)",
+  "points_lat_lon": [
+   [
+    50.336223,
+    10.231434
+   ],
+   [
+    50.333042,
+    10.227127
+   ],
+   [
+    50.340214,
+    10.238908
+   ],
+   [
+    50.333135,
+    10.256431
+   ],
+   [
+    50.329021,
+    10.275339
+   ],
+   [
+    50.329827,
+    10.291454
+   ]
+  ],
+  "line_parts": 1,
+  "n": 38
+ },
+ {
+  "id": "2026-I-345/t14/r203/s1",
+  "land": "Nordrhein-Westfalen",
+  "status": "matched",
+  "reason": "",
+  "km": 2.7,
+  "road_cell": "K 16",
+  "text": "K 16 (Weseler Straße) von Dechant-Sprünken-Straße bis Abzweig B 220 (‘s Heerenberger Straße), 46446 Emmerich (Kreis Kleve)",
+  "points_lat_lon": [
+   [
+    51.842223,
+    6.273979
+   ],
+   [
+    51.847605,
+    6.268779
+   ],
+   [
+    51.848076,
+    6.267794
+   ],
+   [
+    51.84974,
+    6.263631
+   ],
+   [
+    51.850791,
+    6.253575
+   ],
+   [
+    51.850752,
+    6.241337
+   ]
+  ],
+  "line_parts": 1,
+  "n": 39
+ },
+ {
+  "id": "2026-I-345/t3/r209/s1",
+  "land": "Baden-Württemberg",
+  "status": "approx",
+  "reason": "1 of 6 places not found in OSM and left out; only 40% of the route is on the named roads",
+  "km": 5,
+  "road_cell": "",
+  "text": "Sulmstraße (Werksgelände Edeka), 74189 Weinsberg, rechts in Im Holderbusch, rechts auf Bahnhofstraße (K 2113), B 39, B 39A bis A 81 AS 10 (Weinsberg)",
+  "points_lat_lon": [
+   [
+    49.151282,
+    9.306268
+   ],
+   [
+    49.149471,
+    9.299945
+   ],
+   [
+    49.145706,
+    9.308957
+   ],
+   [
+    49.137449,
+    9.30841
+   ],
+   [
+    49.137791,
+    9.305836
+   ],
+   [
+    49.150796,
+    9.301914
+   ]
+  ],
+  "line_parts": 1,
+  "n": 40
+ },
+ {
+  "id": "2026-I-345/t12/r93/s1",
+  "land": "Mecklenburg-Vorpommern",
+  "status": "matched",
+  "reason": "",
+  "km": 0.5,
+  "road_cell": "Gemeindestraße",
+  "text": "Sabower Höhe, 23923 Schönberg: von Sabower Höhe 14, 23923 Schönberg, bis L 01",
+  "points_lat_lon": [
+   [
+    53.840667,
+    10.954463
+   ],
+   [
+    53.840013,
+    10.953112
+   ],
+   [
+    53.839111,
+    10.951029
+   ],
+   [
+    53.838505,
+    10.949617
+   ],
+   [
+    53.838058,
+    10.948404
+   ],
+   [
+    53.838002,
+    10.948245
+   ]
+  ],
+  "line_parts": 1,
+  "n": 41
+ },
+ {
+  "id": "2026-I-345/t16/r7/s1",
+  "land": "Saarland",
+  "status": "matched",
+  "reason": "",
+  "km": 3.4,
+  "road_cell": "B 269",
+  "text": "von A 620 (AS Ensdorf) bis Abzweig Industriestraße, 66802 Überherrn",
+  "points_lat_lon": [
+   [
+    49.283096,
+    6.766581
+   ],
+   [
+    49.284359,
+    6.765228
+   ],
+   [
+    49.281879,
+    6.753295
+   ],
+   [
+    49.274808,
+    6.750549
+   ],
+   [
+    49.267756,
+    6.741661
+   ],
+   [
+    49.267064,
+    6.738795
+   ]
+  ],
+  "line_parts": 1,
+  "n": 42
+ },
+ {
+  "id": "2026-I-345/t14/r428/s1",
+  "land": "Nordrhein-Westfalen",
+  "status": "approx",
+  "reason": "1 of 4 places not found in OSM and left out",
+  "km": 0.1,
+  "road_cell": "Gemeindestraße",
+  "text": "Edsel-Ford-Straße, von Anlieferung Ford Tor 51 bis Robert-Bosch-Straße – Merianstraße, 50769 Köln-Merkenich",
+  "points_lat_lon": [
+   [
+    51.032107,
+    6.919426
+   ],
+   [
+    51.031934,
+    6.919142
+   ],
+   [
+    51.031715,
+    6.918807
+   ],
+   [
+    51.031359,
+    6.918266
+   ],
+   [
+    51.031243,
+    6.918094
+   ],
+   [
+    51.031174,
+    6.917988
+   ]
+  ],
+  "line_parts": 1,
+  "n": 43
+ },
+ {
+  "id": "2026-I-345/t16/r28/s1",
+  "land": "Saarland",
+  "status": "approx",
+  "reason": "",
+  "km": 0.5,
+  "road_cell": "Gemeindestraße",
+  "text": "Am Zunderbaum, 66424 Homburg, von Abzweig B 423 bis Am Zunderbaum 20",
+  "points_lat_lon": [
+   [
+    49.334585,
+    7.313104
+   ],
+   [
+    49.334359,
+    7.31278
+   ],
+   [
+    49.334001,
+    7.311124
+   ],
+   [
+    49.333819,
+    7.310389
+   ],
+   [
+    49.333197,
+    7.308695
+   ],
+   [
+    49.332649,
+    7.307205
+   ]
+  ],
+  "line_parts": 1,
+  "n": 44
+ },
+ {
+  "id": "2026-I-345/t14/r46/s1",
+  "land": "Nordrhein-Westfalen",
+  "status": "approx",
+  "reason": "",
+  "km": 0.5,
+  "road_cell": "Gemeindestraße",
+  "text": "Auf dem Tigge, von Abzweig L 586 (Stromberger Straße) bis Auf dem Tigge 88, 59269 Beckum (Kreis Warendorf)",
+  "points_lat_lon": [
+   [
+    51.761338,
+    8.078424
+   ],
+   [
+    51.761208,
+    8.078574
+   ],
+   [
+    51.760805,
+    8.079247
+   ],
+   [
+    51.760407,
+    8.080059
+   ],
+   [
+    51.758673,
+    8.083638
+   ],
+   [
+    51.758306,
+    8.084504
+   ]
+  ],
+  "line_parts": 1,
+  "n": 45
+ },
+ {
+  "id": "2026-I-345/t4/r69/s1",
+  "land": "Bayern",
+  "status": "approx",
+  "reason": "1 of 8 places not found in OSM and left out",
+  "km": 7.5,
+  "road_cell": "B 15 St 2145",
+  "text": "von A 3 (AS Regensburg-Ost) über B 15, Leibnizstraße, Max-Planck-Straße, B 15, St 2145, Walhallastraße bis einschließlich Herbert-Quandt-Allee, 93055 Regensburg",
+  "points_lat_lon": [
+   [
+    48.998217,
+    12.152165
+   ],
+   [
+    48.996121,
+    12.154994
+   ],
+   [
+    49.000094,
+    12.165253
+   ],
+   [
+    48.997731,
+    12.192748
+   ],
+   [
+    48.987366,
+    12.188315
+   ],
+   [
+    48.97118,
+    12.175045
+   ]
+  ],
+  "line_parts": 1,
+  "n": 46
+ },
+ {
+  "id": "2026-I-345/t17/r56/s1",
+  "land": "Sachsen",
+  "status": "approx",
+  "reason": "only 30% of the route is on the named roads",
+  "km": 9.5,
+  "road_cell": "B 93",
+  "text": "von A 4 (AS Meerane) über B 93 Ausfahrt Crossen, Berthelsdorfer Straße bis Zwickau, Rudolf-Ehrlich-Straße 2",
+  "points_lat_lon": [
+   [
+    50.820083,
+    12.449647
+   ],
+   [
+    50.797244,
+    12.455178
+   ],
+   [
+    50.790238,
+    12.477584
+   ],
+   [
+    50.78426,
+    12.488231
+   ],
+   [
+    50.771444,
+    12.495932
+   ],
+   [
+    50.760747,
+    12.500892
+   ]
+  ],
+  "line_parts": 1,
+  "n": 47
+ },
+ {
+  "id": "2026-I-345/t14/r456/s1",
+  "land": "Nordrhein-Westfalen",
+  "status": "approx",
+  "reason": "1 of 3 places not found in OSM and left out",
+  "km": 0.2,
+  "road_cell": "L 874",
+  "text": "L 874 von Zufahrt Schmitz Cargobull Tor 2 (Kreisverkehr) bis Abzweig B 54, 48341 Altenberge (Kreis Steinfurt)",
+  "points_lat_lon": [
+   [
+    52.034971,
+    7.46984
+   ],
+   [
+    52.035517,
+    7.469332
+   ],
+   [
+    52.035881,
+    7.469241
+   ],
+   [
+    52.036044,
+    7.469168
+   ],
+   [
+    52.036236,
+    7.468969
+   ],
+   [
+    52.03651,
+    7.468379
+   ]
+  ],
+  "line_parts": 1,
+  "n": 48
+ },
+ {
+  "id": "2026-I-345/t7/r15/s1",
+  "land": "Bremen",
+  "status": "approx",
+  "reason": "1 of 4 places not found in OSM and left out",
+  "km": 1.3,
+  "road_cell": "",
+  "text": "Von E 22/A 1 Ausfahrt 55 Bremen-Hemelingen (28309) in Richtung Bremen-Hemelingen/Mercedes-Benz/Hansalinie, Autobahnzubringer Hemelingen; Europaallee, Anton-Tucher-Straße bis Ludwig-von-Kapff-Straße 1 (Deutsche Post Paketzentrum Bremen Hemelingen)",
+  "points_lat_lon": [
+   [
+    53.037345,
+    8.880852
+   ],
+   [
+    53.037445,
+    8.885323
+   ],
+   [
+    53.036999,
+    8.887038
+   ],
+   [
+    53.035349,
+    8.887811
+   ],
+   [
+    53.03224,
+    8.886095
+   ],
+   [
+    53.031913,
+    8.883297
+   ]
+  ],
+  "line_parts": 1,
+  "n": 49
+ },
+ {
+  "id": "2026-I-345/t3/r222/s1",
+  "land": "Baden-Württemberg",
+  "status": "approx",
+  "reason": "1 of 5 places not found in OSM and left out",
+  "km": 6.5,
+  "road_cell": "",
+  "text": "von A 5 AS 48 (Karlsruhe-Süd) auf L 605, weiter auf Südtangente K 9657, weiter auf B 10 bis LG Baden-Württemberg/Rheinland-Pfalz (Rheinbrücke)",
+  "points_lat_lon": [
+   [
+    48.95762,
+    8.386495
+   ],
+   [
+    48.96503,
+    8.37758
+   ],
+   [
+    48.9836,
+    8.372707
+   ],
+   [
+    48.991513,
+    8.378898
+   ],
+   [
+    48.993077,
+    8.37739
+   ],
+   [
+    49.004079,
+    8.366209
+   ]
+  ],
+  "line_parts": 1,
+  "n": 50
+ },
+ {
+  "id": "2026-I-345/t4/r45/s1",
+  "land": "Bayern",
+  "status": "approx",
+  "reason": "1 of 6 places not found in OSM and left out",
+  "km": 2.1,
+  "road_cell": "B 15",
+  "text": "von A 3 (AS Regensburg-Ost) über B 15, Leibnizstraße, Max-Planck-Straße und Herbert-Quandt-Allee bis BMW AG, 93055 Regensburg",
+  "points_lat_lon": [
+   [
+    48.998217,
+    12.152165
+   ],
+   [
+    48.997505,
+    12.15412
+   ],
+   [
+    48.995521,
+    12.15356
+   ],
+   [
+    48.990948,
+    12.153131
+   ],
+   [
+    48.985936,
+    12.155014
+   ],
+   [
+    48.981899,
+    12.156548
+   ]
+  ],
+  "line_parts": 1,
+  "n": 51
+ },
+ {
+  "id": "2026-I-345/t14/r173/s1",
+  "land": "Nordrhein-Westfalen",
+  "status": "matched",
+  "reason": "",
+  "km": 0.2,
+  "road_cell": "Gemeindestraße",
+  "text": "Waldheimstraße 8 bis Abzweig B 237 (Kölner Straße), 58566 Kierspe (Märkischer Kreis)",
+  "points_lat_lon": [
+   [
+    51.122203,
+    7.59159
+   ],
+   [
+    51.121525,
+    7.591964
+   ],
+   [
+    51.121045,
+    7.592294
+   ],
+   [
+    51.120943,
+    7.592384
+   ],
+   [
+    51.120758,
+    7.592611
+   ],
+   [
+    51.120447,
+    7.593045
+   ]
+  ],
+  "line_parts": 1,
+  "n": 52
+ },
+ {
+  "id": "2026-I-345/t15/r117/s1",
+  "land": "Rheinland-Pfalz",
+  "status": "approx",
+  "reason": "1 of 3 places not found in OSM and left out",
+  "km": 0.9,
+  "road_cell": "Gemeindestraße",
+  "text": "von L 540 über Mercedesstraße bis Mercedes-Benz Werk Tor 2, 76744 Wörth am Rhein",
+  "points_lat_lon": [
+   [
+    49.041546,
+    8.275528
+   ],
+   [
+    49.043394,
+    8.277065
+   ],
+   [
+    49.045133,
+    8.277287
+   ],
+   [
+    49.046023,
+    8.275222
+   ],
+   [
+    49.045893,
+    8.273792
+   ],
+   [
+    49.046391,
+    8.275161
+   ]
+  ],
+  "line_parts": 1,
+  "n": 53
+ },
+ {
+  "id": "2026-I-345/t11/r2/s1",
+  "land": "Hessen",
+  "status": "matched",
+  "reason": "",
+  "km": 1.1,
+  "road_cell": "Am Galgenfeld",
+  "text": "63571 Gelnhausen",
+  "points_lat_lon": [
+   [
+    50.202357,
+    9.173565
+   ],
+   [
+    50.202244,
+    9.174578
+   ],
+   [
+    50.204777,
+    9.166715
+   ],
+   [
+    50.202122,
+    9.175693
+   ],
+   [
+    50.203523,
+    9.16877
+   ],
+   [
+    50.20434,
+    9.166899
+   ]
+  ],
+  "line_parts": 11,
+  "n": 54
+ },
+ {
+  "id": "2026-I-345/t13/r211/s1",
+  "land": "Niedersachsen",
+  "status": "matched",
+  "reason": "",
+  "km": 0.3,
+  "road_cell": "",
+  "text": "von Emslandstraße 28, Schüttorf über Emslandstraße bis Emslandstraße 8, 48465 Schüttorf",
+  "points_lat_lon": [
+   [
+    52.335086,
+    7.255245
+   ],
+   [
+    52.334932,
+    7.255293
+   ],
+   [
+    52.333941,
+    7.254116
+   ],
+   [
+    52.333895,
+    7.254085
+   ],
+   [
+    52.333377,
+    7.254052
+   ],
+   [
+    52.332462,
+    7.25296
+   ]
+  ],
+  "line_parts": 1,
+  "n": 55
+ },
+ {
+  "id": "2026-I-345/t14/r681/s1",
+  "land": "Nordrhein-Westfalen",
+  "status": "matched",
+  "reason": "",
+  "km": 11.6,
+  "road_cell": "L 776",
+  "text": "L 776 von B 1 (Paderborner Straße) bis A 44 AS Büren [60], 33142 Büren",
+  "points_lat_lon": [
+   [
+    51.671821,
+    8.604647
+   ],
+   [
+    51.665209,
+    8.615375
+   ],
+   [
+    51.629283,
+    8.632867
+   ],
+   [
+    51.60838,
+    8.591357
+   ],
+   [
+    51.597772,
+    8.585532
+   ],
+   [
+    51.597019,
+    8.584668
+   ]
+  ],
+  "line_parts": 1,
+  "n": 56
+ },
+ {
+  "id": "2026-I-345/t3/r160/s1",
+  "land": "Baden-Württemberg",
+  "status": "approx",
+  "reason": "1 of 7 places not found in OSM and left out",
+  "km": 1.4,
+  "road_cell": "",
+  "text": "A 8 AS Ulm Nord, rechts in Eiselauer Weg, bis Kreisverkehr, erste Ausfahrt in Mergelgrube, bis Mergelgrube 1 in 89081 Ulm und weiter über Kreuzung L 1165 in Himmelreich 1",
+  "points_lat_lon": [
+   [
+    48.457027,
+    9.975402
+   ],
+   [
+    48.458069,
+    9.971128
+   ],
+   [
+    48.458372,
+    9.972406
+   ],
+   [
+    48.457251,
+    9.973236
+   ],
+   [
+    48.457831,
+    9.977284
+   ],
+   [
+    48.459198,
+    9.98118
+   ]
+  ],
+  "line_parts": 1,
+  "n": 57
+ },
+ {
+  "id": "2026-I-345/t4/r253/s1",
+  "land": "Bayern",
+  "status": "approx",
+  "reason": "a street name is spelled differently in OSM",
+  "km": 1.3,
+  "road_cell": "A 30",
+  "text": "von B 17 (AS Kleinaitingen/Graben) über Kreisstraße A 30, Zeppelinstraße, Junkerstraße, Hermesstraße bis Hermesstraße 5, 86836 Graben",
+  "points_lat_lon": [
+   [
+    48.203554,
+    10.855453
+   ],
+   [
+    48.201169,
+    10.853212
+   ],
+   [
+    48.20148,
+    10.851007
+   ],
+   [
+    48.202096,
+    10.849772
+   ],
+   [
+    48.202492,
+    10.848185
+   ],
+   [
+    48.201696,
+    10.843484
+   ]
+  ],
+  "line_parts": 1,
+  "n": 58
+ },
+ {
+  "id": "2026-I-345/t14/r119/s1",
+  "land": "Nordrhein-Westfalen",
+  "status": "approx",
+  "reason": "the text gives only one end; start taken where the street meets the next placed Positivnetz section; 1 of 3 places not found in OSM and left out",
+  "km": 0.1,
+  "road_cell": "Gemeindestraße",
+  "text": "Barler Straße von L 572 (Borkener Straße) bis Abzweig Ruddeweg, 48683 Ahaus (Kreis Borken)",
+  "points_lat_lon": [
+   [
+    52.063862,
+    6.9669
+   ],
+   [
+    52.063862,
+    6.9669
+   ],
+   [
+    52.063663,
+    6.966492
+   ],
+   [
+    52.063663,
+    6.966492
+   ],
+   [
+    52.063587,
+    6.966278
+   ],
+   [
+    52.063587,
+    6.966278
+   ]
+  ],
+  "line_parts": 1,
+  "n": 59
+ },
+ {
+  "id": "2026-I-345/t14/r519/s1",
+  "land": "Nordrhein-Westfalen",
+  "status": "approx",
+  "reason": "",
+  "km": 0.1,
+  "road_cell": "Gemeindestraße",
+  "text": "Blitzkuhlenstraße von Abzweig K 23 (Alte Grenzstraße) bis Blitzkuhlenstraße 90, 45665 Recklinghausen",
+  "points_lat_lon": [
+   [
+    51.594742,
+    7.234381
+   ],
+   [
+    51.594742,
+    7.234381
+   ],
+   [
+    51.594752,
+    7.235028
+   ],
+   [
+    51.594752,
+    7.235028
+   ],
+   [
+    51.594788,
+    7.235581
+   ],
+   [
+    51.594788,
+    7.235581
+   ]
+  ],
+  "line_parts": 1,
+  "n": 60
+ },
+ {
+  "id": "2026-I-345/t17/r35/s1",
+  "land": "Sachsen",
+  "status": "matched",
+  "reason": "",
+  "km": 7.4,
+  "road_cell": "S 282 S 293",
+  "text": "von A 72 (AS Zwickau-West) über S 293, S 282/Lengenfelder Straße bis Christoph-Graupner-Straße 2, Kirchberg",
+  "points_lat_lon": [
+   [
+    50.638557,
+    12.43979
+   ],
+   [
+    50.635577,
+    12.44803
+   ],
+   [
+    50.631568,
+    12.46495
+   ],
+   [
+    50.619013,
+    12.468576
+   ],
+   [
+    50.616418,
+    12.490996
+   ],
+   [
+    50.619342,
+    12.510497
+   ]
+  ],
+  "line_parts": 1,
+  "n": 61
+ },
+ {
+  "id": "2026-I-345/t11/r86/s1",
+  "land": "Hessen",
+  "status": "approx",
+  "reason": "whole street drawn; the house number limit is not applied",
+  "km": 2.5,
+  "road_cell": "Industriestraße",
+  "text": "bis Hausnummer 5, 36272 Niederaula",
+  "points_lat_lon": [
+   [
+    50.791387,
+    9.595789
+   ],
+   [
+    50.785766,
+    9.596303
+   ],
+   [
+    50.832693,
+    9.57089
+   ],
+   [
+    50.831053,
+    9.571157
+   ],
+   [
+    50.786584,
+    9.593828
+   ],
+   [
+    50.791057,
+    9.596078
+   ]
+  ],
+  "line_parts": 10,
+  "n": 62
+ },
+ {
+  "id": "2026-I-345/t20/r23/s1",
+  "land": "Thüringen",
+  "status": "approx",
+  "reason": "3 of 6 places not found in OSM and left out",
+  "km": 2.8,
+  "road_cell": "GVZ Erfurt und ILZ über B 7, L 1056 zu A 4",
+  "text": "von A 4 (AS Erfurt-Vieselbach) über L 1056, B 7, GVZ und ILZ in 99098 Erfurt GVZ Erfurt: –August-Borsig-Straße–Bei den Foschäckern–Im Mittelfelde–In der Hochstedter Ecke–In der Langen Else–Heinrich-Queva-Straße–An der Büßlebener Grenze–An der Flurscheide ILZ Erfurt: –Joseph-Meyer-Straße",
+  "points_lat_lon": [
+   [
+    50.943583,
+    11.169936
+   ],
+   [
+    50.943246,
+    11.172476
+   ],
+   [
+    50.945656,
+    11.17327
+   ],
+   [
+    50.956777,
+    11.163421
+   ],
+   [
+    50.960579,
+    11.159041
+   ],
+   [
+    50.961488,
+    11.157929
+   ]
+  ],
+  "line_parts": 1,
+  "n": 63
+ },
+ {
+  "id": "2026-I-345/t14/r315/s1",
+  "land": "Nordrhein-Westfalen",
+  "status": "matched",
+  "reason": "",
+  "km": 0.2,
+  "road_cell": "Gemeindestraße",
+  "text": "Robert-Bosch-Straße von Robert-Bosch-Straße 1 bis Abzweig Alexander-Bell-Straße, 53332 Bornheim (Rhein-Sieg-Kreis)",
+  "points_lat_lon": [
+   [
+    50.757527,
+    7.028618
+   ],
+   [
+    50.757405,
+    7.028346
+   ],
+   [
+    50.757527,
+    7.028618
+   ],
+   [
+    50.758073,
+    7.029848
+   ],
+   [
+    50.758121,
+    7.029953
+   ],
+   [
+    50.75832,
+    7.030386
+   ]
+  ],
+  "line_parts": 1,
+  "n": 64
+ },
+ {
+  "id": "2026-I-345/t13/r250/s1",
+  "land": "Niedersachsen",
+  "status": "approx",
+  "reason": "",
+  "km": 2.6,
+  "road_cell": "",
+  "text": "von A 33 (AS Dissen-Süd) über Versmolder Straße, Südring, Industriestraße, Am Hasenkamp bis Kampweg 7, 49201 Dissen am Teutoburger Wald",
+  "points_lat_lon": [
+   [
+    52.099615,
+    8.199767
+   ],
+   [
+    52.101853,
+    8.196265
+   ],
+   [
+    52.104586,
+    8.197308
+   ],
+   [
+    52.10367,
+    8.20213
+   ],
+   [
+    52.102924,
+    8.203563
+   ],
+   [
+    52.102888,
+    8.208815
+   ]
+  ],
+  "line_parts": 1,
+  "n": 65
+ },
+ {
+  "id": "2026-I-345/t16/r46/s1",
+  "land": "Saarland",
+  "status": "matched",
+  "reason": "",
+  "km": 0.8,
+  "road_cell": "Gemeindestraße",
+  "text": "Industriestraße, 66802 Überherrn, von B269 bis Abzweig Im Häsfeld",
+  "points_lat_lon": [
+   [
+    49.267064,
+    6.738795
+   ],
+   [
+    49.26775,
+    6.737677
+   ],
+   [
+    49.269513,
+    6.734496
+   ],
+   [
+    49.270898,
+    6.73281
+   ],
+   [
+    49.271469,
+    6.731363
+   ],
+   [
+    49.271327,
+    6.730345
+   ]
+  ],
+  "line_parts": 1,
+  "n": 66
+ },
+ {
+  "id": "2026-I-345/t14/r426/s1",
+  "land": "Nordrhein-Westfalen",
+  "status": "approx",
+  "reason": "1 of 3 places not found in OSM and left out",
+  "km": 0.8,
+  "road_cell": "Gemeindestraße",
+  "text": "Industriestraße, von A1 AS Köln-Niehl [100] bis 1. Abfahrt Edsel-Ford-Straße, 50769 Köln-Merkenich",
+  "points_lat_lon": [
+   [
+    51.027968,
+    6.948934
+   ],
+   [
+    51.025872,
+    6.94538
+   ],
+   [
+    51.025479,
+    6.943528
+   ],
+   [
+    51.025128,
+    6.941824
+   ],
+   [
+    51.02506,
+    6.940514
+   ],
+   [
+    51.02521,
+    6.939588
+   ]
+  ],
+  "line_parts": 1,
+  "n": 67
+ },
+ {
+  "id": "2026-I-345/t14/r209/s1",
+  "land": "Nordrhein-Westfalen",
+  "status": "matched",
+  "reason": "",
+  "km": 1.6,
+  "road_cell": "Gemeindestraße",
+  "text": "Scharnhölzstraße, von Scharnhölzstraße 340, Bottrop, über Beisenstraße bis A 2 AS Gladbeck-Ellinghorst [4]",
+  "points_lat_lon": [
+   [
+    51.544266,
+    6.95692
+   ],
+   [
+    51.546118,
+    6.961682
+   ],
+   [
+    51.547689,
+    6.963446
+   ],
+   [
+    51.550369,
+    6.964922
+   ],
+   [
+    51.551946,
+    6.966775
+   ],
+   [
+    51.552931,
+    6.964915
+   ]
+  ],
+  "line_parts": 1,
+  "n": 68
+ },
+ {
+  "id": "2026-I-345/t3/r87/s1",
+  "land": "Baden-Württemberg",
+  "status": "approx",
+  "reason": "",
+  "km": 4.1,
+  "road_cell": "",
+  "text": "Sigelstraße 53, in 70806 Kornwestheim, L 1143, Kornwestheimer Str./L 1143, B 27a, B 27, B 10, Adestraße 48 – 54, Stuttgart",
+  "points_lat_lon": [
+   [
+    48.852018,
+    9.166535
+   ],
+   [
+    48.851056,
+    9.164162
+   ],
+   [
+    48.845189,
+    9.178848
+   ],
+   [
+    48.841258,
+    9.172611
+   ],
+   [
+    48.840741,
+    9.158954
+   ],
+   [
+    48.837911,
+    9.155567
+   ]
+  ],
+  "line_parts": 1,
+  "n": 69
+ },
+ {
+  "id": "2026-I-345/t4/r95/s1",
+  "land": "Bayern",
+  "status": "approx",
+  "reason": "3 of 6 places not found in OSM and left out",
+  "km": 9.3,
+  "road_cell": "B 19",
+  "text": "von A 70 (AS Werneck) über B 19, Innerer Schafbrückenweg, Kesselhöhe und Nähe Theilheimer Weg bis Theilheimer Weg 22, 97440 Werneck-Eßleben",
+  "points_lat_lon": [
+   [
+    50.001837,
+    10.117569
+   ],
+   [
+    49.990546,
+    10.107676
+   ],
+   [
+    49.980789,
+    10.087621
+   ],
+   [
+    49.968869,
+    10.092921
+   ],
+   [
+    49.944514,
+    10.07893
+   ],
+   [
+    49.944344,
+    10.091881
+   ]
+  ],
+  "line_parts": 1,
+  "n": 70
+ },
+ {
+  "id": "2026-I-345/t4/r73/s1",
+  "land": "Bayern",
+  "status": "approx",
+  "reason": "1 of 6 places not found in OSM and left out",
+  "km": 12.1,
+  "road_cell": "B 16",
+  "text": "von A 9 (AS Manching) über B 16, AS Gewerbepark Geisenfeld/Ilmendorf, Germanenstraße und Römerstraße bis Römerstraße, 85290 Geisenfeld",
+  "points_lat_lon": [
+   [
+    48.707197,
+    11.486519
+   ],
+   [
+    48.71171,
+    11.503788
+   ],
+   [
+    48.722554,
+    11.522645
+   ],
+   [
+    48.72752,
+    11.551105
+   ],
+   [
+    48.73003,
+    11.591028
+   ],
+   [
+    48.740039,
+    11.62969
+   ]
+  ],
+  "line_parts": 1,
+  "n": 71
+ },
+ {
+  "id": "2026-I-345/t3/r134/s1",
+  "land": "Baden-Württemberg",
+  "status": "approx",
+  "reason": "1 of 10 places not found in OSM and left out",
+  "km": 9.5,
+  "road_cell": "",
+  "text": "A 8 (aus Richtung Augsburg kommend) – bei Ausfahrt 62 Ulm-West auf B 10 in Richtung Ulm – Ausfahrt Jungingen/Lehr – weiter auf L 1165 – im Kreisverkehr auf Gemeindeverbindungsstraße von AS Ulm-Lehr nach Dornstadt (B 10 alt/Stuttgarter Straße) in Richtung Nord – Ausfahrt Stelzenäcker – links in Eiselauer Weg – Albrecht-Berblinger-Straße 2, 89160 Dornstadt (KV Terminal Ulm)",
+  "points_lat_lon": [
+   [
+    48.435313,
+    9.977575
+   ],
+   [
+    48.456208,
+    9.97406
+   ],
+   [
+    48.458679,
+    9.971159
+   ],
+   [
+    48.457345,
+    9.962656
+   ],
+   [
+    48.456043,
+    9.958928
+   ],
+   [
+    48.438127,
+    9.973967
+   ]
+  ],
+  "line_parts": 1,
+  "n": 72
+ },
+ {
+  "id": "2026-I-345/t4/r8/s1",
+  "land": "Bayern",
+  "status": "matched",
+  "reason": "",
+  "km": 6.7,
+  "road_cell": "B 2 St 2069",
+  "text": "von A 99 (AS Germering-Nord) über B 2, St 2069 und Holzkirchner Straße bis Holzkirchner Straße 10, 82223 Eichenau",
+  "points_lat_lon": [
+   [
+    48.146222,
+    11.393928
+   ],
+   [
+    48.142847,
+    11.379557
+   ],
+   [
+    48.144116,
+    11.351296
+   ],
+   [
+    48.14769,
+    11.339557
+   ],
+   [
+    48.157505,
+    11.334183
+   ],
+   [
+    48.159017,
+    11.326562
+   ]
+  ],
+  "line_parts": 1,
+  "n": 73
+ },
+ {
+  "id": "2026-I-345/t14/r595/s1",
+  "land": "Nordrhein-Westfalen",
+  "status": "approx",
+  "reason": "the text gives only one end; start taken where the street meets the next placed Positivnetz section",
+  "km": 1.9,
+  "road_cell": "L 324",
+  "text": "L 324 (Odenspieler Straße) bis Nordstraße, 51597 Morsbach",
+  "points_lat_lon": [
+   [
+    50.912888,
+    7.707805
+   ],
+   [
+    50.910231,
+    7.707288
+   ],
+   [
+    50.905713,
+    7.706866
+   ],
+   [
+    50.901941,
+    7.703948
+   ],
+   [
+    50.898865,
+    7.701954
+   ],
+   [
+    50.897244,
+    7.699117
+   ]
+  ],
+  "line_parts": 1,
+  "n": 74
+ },
+ {
+  "id": "2026-I-345/t19/r9/s1",
+  "land": "Schleswig-Holstein",
+  "status": "approx",
+  "reason": "1 of 5 places not found in OSM and left out",
+  "km": 4,
+  "road_cell": "B 205 L 319 K 2",
+  "text": "von A 7 (AS Neumünster-Süd) über B 205, L 319 (Altonaer Straße), K 2 (Gadelander Straße) bis Industriegebiet Süd, 24539 Neumünster",
+  "points_lat_lon": [
+   [
+    54.042008,
+    9.930365
+   ],
+   [
+    54.043988,
+    9.935619
+   ],
+   [
+    54.041891,
+    9.961323
+   ],
+   [
+    54.040848,
+    9.965066
+   ],
+   [
+    54.045649,
+    9.97
+   ],
+   [
+    54.0528,
+    9.975967
+   ]
+  ],
+  "line_parts": 1,
+  "n": 75
+ },
+ {
+  "id": "2026-I-345/t3/r213/s1",
+  "land": "Baden-Württemberg",
+  "status": "approx",
+  "reason": "1 of 4 places not found in OSM and left out",
+  "km": 3.9,
+  "road_cell": "",
+  "text": "von LG Baden-Württemberg/Rheinland-Pfalz auf B 39, weiter auf L 722 bis A 61 AS 64 (Hockenheim)",
+  "points_lat_lon": [
+   [
+    49.34606,
+    8.547842
+   ],
+   [
+    49.341924,
+    8.531942
+   ],
+   [
+    49.337376,
+    8.518972
+   ],
+   [
+    49.332147,
+    8.505438
+   ],
+   [
+    49.332582,
+    8.502366
+   ],
+   [
+    49.331359,
+    8.503551
+   ]
+  ],
+  "line_parts": 1,
+  "n": 76
+ },
+ {
+  "id": "2026-I-345/t9/r14/s1",
+  "land": "Hamburg",
+  "status": "matched",
+  "reason": "",
+  "km": 0.6,
+  "road_cell": "Neuhöfer Damm",
+  "text": "von Roßdamm bis Neuhöfer Brückenstraße",
+  "points_lat_lon": [
+   [
+    53.517813,
+    9.970431
+   ],
+   [
+    53.516779,
+    9.969787
+   ],
+   [
+    53.515633,
+    9.96964
+   ],
+   [
+    53.513596,
+    9.968989
+   ],
+   [
+    53.513089,
+    9.969078
+   ],
+   [
+    53.512341,
+    9.96838
+   ]
+  ],
+  "line_parts": 1,
+  "n": 77
+ },
+ {
+  "id": "2026-I-345/t3/r191/s1",
+  "land": "Baden-Württemberg",
+  "status": "approx",
+  "reason": "1 of 5 places not found in OSM and left out",
+  "km": 2,
+  "road_cell": "",
+  "text": "Rotackerstraße in 76437 Rastatt, rechts auf Lochfeldstraße links auf Untere Wiesen, rechts auf B 462 bis Auffahrt A 5 AS Rastatt Nord",
+  "points_lat_lon": [
+   [
+    48.853304,
+    8.234225
+   ],
+   [
+    48.85824,
+    8.237733
+   ],
+   [
+    48.861064,
+    8.240007
+   ],
+   [
+    48.861628,
+    8.240553
+   ],
+   [
+    48.863403,
+    8.244671
+   ],
+   [
+    48.865822,
+    8.248573
+   ]
+  ],
+  "line_parts": 1,
+  "n": 78
+ },
+ {
+  "id": "2026-I-345/t12/r71/s1",
+  "land": "Mecklenburg-Vorpommern",
+  "status": "approx",
+  "reason": "1 of 3 places not found in OSM and left out",
+  "km": 0.9,
+  "road_cell": "Gemeindestraße",
+  "text": "Sponholzer Straße, 17034 Neubrandenburg: von NB 37 bis Am Neuen Friedhof, 17034 Neubrandenburg",
+  "points_lat_lon": [
+   [
+    53.560579,
+    13.283044
+   ],
+   [
+    53.560524,
+    13.284851
+   ],
+   [
+    53.560156,
+    13.285358
+   ],
+   [
+    53.558737,
+    13.283809
+   ],
+   [
+    53.557541,
+    13.283277
+   ],
+   [
+    53.557078,
+    13.288547
+   ]
+  ],
+  "line_parts": 1,
+  "n": 79
+ },
+ {
+  "id": "2026-I-345/t3/r149/s1",
+  "land": "Baden-Württemberg",
+  "status": "approx",
+  "reason": "4 of 17 places not found in OSM and left out; only 35% of the route is on the named roads",
+  "km": 24,
+  "road_cell": "",
+  "text": "Benzstraße, in 71063 Sindelfingen auf B 464, Herrenberger Straße, B 14, Gewerbegebiet Herrenberg Zeppelin- und Daimlerstraße, Kreisverkehr K 1081 und K 1047, Kreisverkehr Emminger Straße, K 1030, L 362, Kreisverkehr Eisberg 2. Ausfahrt Richtung Nagold, links auf L 361, geradeaus L 1361, rechts Richtung Iselshausen zum Kreisverkehr K 4346, Kreisverkehr 3. Ausfahrt auf K 4346 Iselshausen, nächster Kreisverkehr 1. Ausfahrt in Graf-Zeppelin-Straße, Lise-Meitner-Straße 10, in 72202 Nagold",
+  "points_lat_lon": [
+   [
+    48.557884,
+    8.853928
+   ],
+   [
+    48.587449,
+    8.864797
+   ],
+   [
+    48.600869,
+    8.868543
+   ],
+   [
+    48.590269,
+    8.802915
+   ],
+   [
+    48.555768,
+    8.746764
+   ],
+   [
+    48.536378,
+    8.748486
+   ]
+  ],
+  "line_parts": 1,
+  "n": 80
+ }
+]

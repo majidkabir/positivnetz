@@ -1,0 +1,402 @@
+[
+ {
+  "n": 1,
+  "verdict": "partly",
+  "why": "Points run B 173 -> St 2197 -> Bamberger Straße and the end is 26 m from OSM Rudolf-Diesel-Straße, so it stops at that junction. The Reundorfer Straße (135+ m away) and the explicitly included Rudolf-Diesel-Straße are not drawn."
+ },
+ {
+  "n": 2,
+  "verdict": "correct",
+  "why": "Point 1 on A 9 at Manching, points 2-5 on B 16 (Manching/Ernsgaden), end on Bajuwarenstraße 85290 Geisenfeld; 12.2 km fits Manching-Geisenfeld."
+ },
+ {
+  "n": 3,
+  "verdict": "correct",
+  "why": "Starts on A 81 (Merchingen), then B 292 to Osterburken, ends on Industriepark 74706 Osterburken; L 515 not hit by a sample point but the line is short."
+ },
+ {
+  "n": 4,
+  "verdict": "correct",
+  "why": "Starts on A 94 (Feldkirchen), points 3-5 on M 1, ends on Weißenfelder Straße 85551 Heimstetten."
+ },
+ {
+  "n": 5,
+  "verdict": "correct",
+  "why": "A 5 -> B 33a -> B 33 (Offenburg), two points on unnamed secondary roads (consistent with Südring/L 99, refs not returned), ends on Drei Linden 77746 Schutterwald."
+ },
+ {
+  "n": 6,
+  "verdict": "correct",
+  "why": "Starts at A 8 (Gersthofen/Neusäß), runs on St 2036/unnamed secondary (Hirblinger Straße corridor), ends on Nürnberger Straße 86156 Augsburg."
+ },
+ {
+  "n": 7,
+  "verdict": "partly",
+  "why": "Starts on Hartwigswalder Straße, then Boostedter Straße and B 205 (last 3 points). Every point is 205-406 m from OSM Leinestraße, so the Leinestraße part is missing. Issarstraße is not in OSM."
+ },
+ {
+  "n": 8,
+  "verdict": "correct",
+  "why": "All six points on Flutstraße 47533 Kleve; 0.6 km plausible for B 9 to Kanalstraße."
+ },
+ {
+  "n": 9,
+  "verdict": "correct",
+  "why": "Starts on K 31, then Im alten Zoll, ends on In den Lachenäckern 67360 Lingenfeld."
+ },
+ {
+  "n": 10,
+  "verdict": "correct",
+  "why": "Points on Am Stürzenberg (OSM spelling of Am Sturzenberg) and unnamed tertiary continuation, end on Finnentroper Straße 57439 Attendorn."
+ },
+ {
+  "n": 11,
+  "verdict": "correct",
+  "why": "Start is ~100 m from the Habichtshöfe dwellings (Möckmühl-Züttlingen), points 1-5 on L 1047, end ~110 m from OSM Baierklinge road (49.2993,9.3787). (Text postcode 74129 is a typo for 74219.)"
+ },
+ {
+  "n": 12,
+  "verdict": "correct",
+  "why": "All points on Henry-Everling-Straße 59174 Kamen, first on the B 233 junction link."
+ },
+ {
+  "n": 13,
+  "verdict": "correct",
+  "why": "Starts on Nevigeser Straße at the roundabout (L 74), then five points on Dieselstraße 42489 Wülfrath."
+ },
+ {
+  "n": 14,
+  "verdict": "correct",
+  "why": "A 623 -> B 41 -> Dudweiler Landstraße 66123 Saarbrücken, length 2.9 km plausible to the container station."
+ },
+ {
+  "n": 15,
+  "verdict": "correct",
+  "why": "Starts ~60 m from OSM Ratswegkreisel (50.1187,8.7308), runs on Hanauer Landstraße, ends on Osthafenplatz."
+ },
+ {
+  "n": 16,
+  "verdict": "correct",
+  "why": "Points on Rather Straße, last at Heinrich-Ehrhardt-Straße (B 1) 40476/40468 Düsseldorf."
+ },
+ {
+  "n": 17,
+  "verdict": "correct",
+  "why": "The A 81 becomes the B 27 at Zuffenhausen; OSM motorway_junction Stuttgart-Zuffenhausen is at 48.8457,9.1801, ~370 m from the start on B 27. Points 3-4 on B 10, end ~50 m from OSM Porschestraße (48.8372-48.8378, 9.1535-9.1616)."
+ },
+ {
+  "n": 18,
+  "verdict": "correct",
+  "why": "All points on Daniel-Eckhardt-Straße 45356 Essen; 0.2 km fits house no. 19 to 7."
+ },
+ {
+  "n": 19,
+  "verdict": "correct",
+  "why": "Starts on A 31, points 2-5 on Ölwerkstraße which carries ref K 233, ends at the west end of OSM Schachtbaustraße (52.5834,7.2126). Ewerathstraße is not in OSM so the exact end can not be checked."
+ },
+ {
+  "n": 20,
+  "verdict": "correct",
+  "why": "A 9 (Lauf) -> Altdorfer Straße (B 14) -> St 2240 -> ends on Industriestraße 91227 Leinburg."
+ },
+ {
+  "n": 21,
+  "verdict": "correct",
+  "why": "Two points on A 93 (AS Wunsiedel/Rathaushütte ramps), then four points on WUN 14, 95615 Marktredwitz; 0.2 km. The EDEKA entrance itself was not located, so the end is accepted on the text only."
+ },
+ {
+  "n": 22,
+  "verdict": "correct",
+  "why": "All six points on Geestemünder Straße 50735 Köln; 0.6 km plausible."
+ },
+ {
+  "n": 23,
+  "verdict": "partly",
+  "why": "0.5 km on Industriestraße and K 1 in 67240 Bobenheim-Roxheim. The end (49.5716,8.3674) is ~3.4 km west of OSM Petersau (49.5718,8.4149), so it stops far short of Hofgut Petersau."
+ },
+ {
+  "n": 24,
+  "verdict": "correct",
+  "why": "B 471 -> Bajuwarenstraße/Alte Römerstraße (both ref St 2063) -> Freisinger Straße (ref St 2339) -> end inside OSM Krautgartenstraße bbox (48.2869-48.2888, 11.4702-11.4730), Hebertshausen."
+ },
+ {
+  "n": 25,
+  "verdict": "partly",
+  "why": "Starts on K 114, then Tappenbecker Landstraße and Hafenstraße, end ~70 m from OSM Bremerslust. Points 4-5 are on Weyhäuser Weg and Forstweg (not named; Forstweg is ~500 m west of the end), so about a third runs on unnamed roads and overshoots west before coming back."
+ },
+ {
+  "n": 26,
+  "verdict": "correct",
+  "why": "A 6 (Bad Rappenau) -> L 1107 -> ends on Buchäckerring 74906 Bad Rappenau."
+ },
+ {
+  "n": 27,
+  "verdict": "correct",
+  "why": "A 3 -> B 469 -> B 26 -> Obernburger Straße; ends at the south end of OSM Wailandtstraße (bbox 49.9449-49.9488, 9.0965-9.0998), ~30 m away."
+ },
+ {
+  "n": 28,
+  "verdict": "unclear",
+  "why": "A 2 -> Dieselstraße -> Ostrandstraße -> Stahlwerkbrücke -> B 65, ending at the south end of OSM Am Stahldorf (steelworks, Südstadt). The text ends at Gewerbegebiet Peine West via B 65, which could not be found in OSM, so the end can not be checked. The order also differs from the text (Am Stahldorf before B 65)."
+ },
+ {
+  "n": 29,
+  "verdict": "correct",
+  "why": "Hertzstraße -> Rudolf-Plank-Straße -> B 3 -> A 5 at Ettlingen/Karlsruhe-Süd, as described."
+ },
+ {
+  "n": 30,
+  "verdict": "correct",
+  "why": "A 1 -> Arsten feeder area -> A 281 (construction) -> Oldenburger Straße trunk at the Woltmershausen junction -> Stromer Landstraße -> ends on Senator-Harmssen-Straße 28197. Point 4 on Oldenburger Straße is the one not-named road (1 of 6), likely the A 281/B 75 junction."
+ },
+ {
+  "n": 31,
+  "verdict": "correct",
+  "why": "Starts on Siemensallee 17489 Greifswald, then L 35, ends on A 20 (17506, Gützkow area); 16.2 km plausible."
+ },
+ {
+  "n": 32,
+  "verdict": "partly",
+  "why": "Points 1-3 reverse-geocode to L 2 / Niederdorfer Straße and are 258-287 m from OSM Veilingstraße. Only points 4-6 are within 25-37 m of Veilingstraße, so about half the line is on Niederdorfer Straße."
+ },
+ {
+  "n": 33,
+  "verdict": "correct",
+  "why": "Starts at the K 149/B 256 side, then Weyerbuscher Weg, ends on Erlenstraße 56587."
+ },
+ {
+  "n": 34,
+  "verdict": "correct",
+  "why": "Starts on B 104, then L 01 (OSM Marienstraße carries ref L 01), ends at 53.8380,10.9482 where Sabower Höhe starts (same point where item 41 ends)."
+ },
+ {
+  "n": 35,
+  "verdict": "correct",
+  "why": "Otto-Lilienthal-Straße -> Himmelweiler -> A 8 (Ulm-Nord ramps) as described; Eiselauer Weg stretch is short and not sampled."
+ },
+ {
+  "n": 36,
+  "verdict": "partly",
+  "why": "Starts on Klützer Straße (L 01) north of the B 105. Points 2-3 lie on B 105 (0 m from the OSM ways), then Schönberger/Dassower Straße (L 01) to the B 104. About 1.5 km of 7.5 km is on Klützer Straße/B 105 before the L 01 south branch starts."
+ },
+ {
+  "n": 37,
+  "verdict": "correct",
+  "why": "Weiherstraße -> Sophian-Kolb-Straße -> unnamed roads under the bridge -> A 9 at Bayreuth-Nord."
+ },
+ {
+  "n": 38,
+  "verdict": "partly",
+  "why": "Drawn only around Bad Neustadt: B 279 -> St 2445 near OSM Industriestraße -> B 279 -> A 71 (the text says A 7, but the AS Bad Neustadt is on the A 71). The start should be the Bayern/Hessen border on B 279 in the Rhön, ~20+ km away, so that part is missing."
+ },
+ {
+  "n": 39,
+  "verdict": "correct",
+  "why": "Starts at Dechant-Sprünken-Straße, then Weseler Straße / K 16, 46446 Emmerich; 2.7 km plausible."
+ },
+ {
+  "n": 40,
+  "verdict": "partly",
+  "why": "Im Holderbusch -> B 39 -> B 39a reaches the A 81 near OSM junction Weinsberg/Ellhofen (49.1344,9.3038). The last two points are on the A 81 itself, the end 1.8 km north of the AS, so about 1-1.5 km runs along the motorway past the AS."
+ },
+ {
+  "n": 41,
+  "verdict": "correct",
+  "why": "Five points on Sabower Höhe 23923 Schönberg, last on Marienstraße (ref L 01)."
+ },
+ {
+  "n": 42,
+  "verdict": "correct",
+  "why": "A 620 (Ensdorf) -> four points on B 269 -> ends on Industriestraße 66802 Überherrn."
+ },
+ {
+  "n": 43,
+  "verdict": "wrong",
+  "why": "All six points are on Robert-Bosch-Straße and ~290-340 m from the nearest OSM Edsel-Ford-Straße. The end is at the Merianstraße junction (~75 m), but the street drawn is not Edsel-Ford-Straße."
+ },
+ {
+  "n": 44,
+  "verdict": "correct",
+  "why": "Starts on Berliner Straße (B 423 corridor), then five points on Am Zunderbaum, Homburg."
+ },
+ {
+  "n": 45,
+  "verdict": "correct",
+  "why": "All six points on Auf dem Tigge 59269 Beckum."
+ },
+ {
+  "n": 46,
+  "verdict": "partly",
+  "why": "A 3 -> Leibnizstraße. Point 3 lies on the A 3 carriageway (0 m), then Am Wall and Walhallastraße in Neutraubling. The end is on Am Schwindgraben, Obertraubling (48.9712,12.1750), ~1.1 km south of OSM Herbert-Quandt-Allee (48.9816-48.9819)."
+ },
+ {
+  "n": 47,
+  "verdict": "correct",
+  "why": "Starts on B 93 south of Meerane, runs on B 93 / B 93+B 175, ends on Rudolf-Ehrlich-Straße 08058 next to OSM Berthelsdorfer Straße in Crossen (50.7604-50.7647, 12.4914-12.5045). One point snaps to Schlunziger Straße."
+ },
+ {
+  "n": 48,
+  "verdict": "correct",
+  "why": "Starts on L 874; points 2-5 lie 7-63 m beside the B 54 carriageway (checked against OSM way geometry), i.e. on the connecting road, and the end is on B 54. Consistent with L 874 to the B 54 junction."
+ },
+ {
+  "n": 49,
+  "verdict": "partly",
+  "why": "A 1 -> Walther-Jacobs-Straße -> Autobahnzubringer Hemelingen -> Ludwig-von-Kapff-Straße. The points stay 82-555 m from OSM Europaallee and Anton-Tucher-Straße, so the named route is bypassed, and the last third runs along Ludwig-von-Kapff-Straße."
+ },
+ {
+  "n": 50,
+  "verdict": "partly",
+  "why": "A 5 -> L 605 -> Bannwaldallee -> Südtangente, but it ends on a Kriegsstraße trunk link at 49.0041,8.3662 in Karlsruhe. That is roughly 5-6 km short of the Rhine bridge at Maxau (the BW/RP border)."
+ },
+ {
+  "n": 51,
+  "verdict": "correct",
+  "why": "A 3 -> Leibnizstraße -> Max-Planck-Straße -> ends on Herbert-Quandt-Allee 93055 Regensburg."
+ },
+ {
+  "n": 52,
+  "verdict": "correct",
+  "why": "Five points on Waldheimstraße, last on B 237, 58566 Kierspe."
+ },
+ {
+  "n": 53,
+  "verdict": "partly",
+  "why": "Point 1 is on an unnamed trunk ramp, point 2 exactly on the B 9 (0 m), point 3 76 m off it. OSM L 540 is 70-330 m away from the first points. Only the second half is on Mercedesstraße, so the first ~0.4 km is on the B 9 and its ramps."
+ },
+ {
+  "n": 54,
+  "verdict": "correct",
+  "why": "All six points on Am Galgenfeld (mostly postcode 63589, one 63571) at Gelnhausen/Linsengericht. The text gives only the street and town. The line is in 11 pieces."
+ },
+ {
+  "n": 55,
+  "verdict": "correct",
+  "why": "All six points on Emslandstraße 48465 Schüttorf."
+ },
+ {
+  "n": 56,
+  "verdict": "correct",
+  "why": "Starts 13 m from Lange Straße (primary, Salzkotten centre, the old B 1 line continuing Paderborner Straße), then Wewelsburger Straße and L 776 south to 51.597,8.585 near the A 44. 11.6 km plausible. The start is 1.2 km from the road named Paderborner Straße itself, a small caveat."
+ },
+ {
+  "n": 57,
+  "verdict": "correct",
+  "why": "A 8 (Ulm-Nord) -> Himmelweiler/Eiselauer Weg area -> Querspange Mergelgrube -> ends on Himmelreich, 89081 Ulm."
+ },
+ {
+  "n": 58,
+  "verdict": "correct",
+  "why": "B 17 -> three points on Kreisstraße A 30 -> unnamed secondary -> ends on Hermesstraße 86836 Graben."
+ },
+ {
+  "n": 59,
+  "verdict": "wrong",
+  "why": "All points lie on Stadtlohner Straße (0 m from the OSM way) and only touch Barler Straße at the end (52-0 m). The drawn 0.1 km is not on Barler Straße between L 572 and Ruddeweg (Ruddeweg not in OSM)."
+ },
+ {
+  "n": 60,
+  "verdict": "correct",
+  "why": "All points on Blitzkuhlenstraße 45665 Recklinghausen."
+ },
+ {
+  "n": 61,
+  "verdict": "correct",
+  "why": "A 72 -> S 282 -> Lengenfelder Straße -> ends on Christoph-Graupner-Straße 08107 Kirchberg."
+ },
+ {
+  "n": 62,
+  "verdict": "partly",
+  "why": "Points 1-2 and 5-6 are on Industriestraße / Schlitzer Straße in 36272 Niederaula. Points 3-4 are on an Industriestraße in 36275 Kirchheim (50.83,9.57), ~5 km away, so a third of the drawn length is in the wrong town."
+ },
+ {
+  "n": 63,
+  "verdict": "partly",
+  "why": "A 4 -> Erfurter Ring link -> L 1056 -> B 7, ending at the L 1056/B 7 junction (50.9615,11.1579). The GVZ streets (OSM August-Borsig-Straße at 50.977-50.993, 11.126-11.134) are ~2.5 km further, so the B 7 stretch to the GVZ and the GVZ/ILZ part are not reached."
+ },
+ {
+  "n": 64,
+  "verdict": "correct",
+  "why": "Five points on Robert-Bosch-Straße, last on Alexander-Bell-Straße, 53332 Bornheim."
+ },
+ {
+  "n": 65,
+  "verdict": "correct",
+  "why": "A 33 -> Versmolder Straße -> Industriestraße. The end lies on OSM Am Hasenkamp (0 m) and ~210 m from Kampweg, matching the end at Kampweg 7."
+ },
+ {
+  "n": 66,
+  "verdict": "correct",
+  "why": "Starts where item 42 ends (B 269/Industriestraße), points on Industriestraße 66802 Überherrn (one snaps to an adjacent track); end ~40 m from OSM Im Häsfeld."
+ },
+ {
+  "n": 67,
+  "verdict": "correct",
+  "why": "Points 1-3 snap to A 1 but lie 12-73 m off the A 1 carriageway (checked against OSM geometry), i.e. on the AS Köln-Niehl ramps; then Edsel-Ford-Straße junction and Industriestraße."
+ },
+ {
+  "n": 68,
+  "verdict": "correct",
+  "why": "Scharnhölzstraße -> Beisenstraße -> A 2 (AS Gladbeck-Ellinghorst ramps)."
+ },
+ {
+  "n": 69,
+  "verdict": "correct",
+  "why": "Starts on Sigelstraße Kornwestheim, Höpfigheimer Straße carries ref B 27a, then B 10 and ends on Adestraße 70435 Stuttgart; two points snap to tracks beside the B 27/B 27a."
+ },
+ {
+  "n": 70,
+  "verdict": "correct",
+  "why": "A 70 -> three points on B 19 -> ends at the east end of OSM Theilheimer Weg, Eßleben (49.9439-49.9443, 10.0858-10.0919). One point on Kirchstraße (not named in text)."
+ },
+ {
+  "n": 71,
+  "verdict": "correct",
+  "why": "A 9 (Manching) -> B 16 -> ends at 48.7400,11.6297, the east end of OSM Römerstraße where Germanenstraße meets it in Geisenfeld-Ilmendorf; 12.1 km plausible."
+ },
+ {
+  "n": 72,
+  "verdict": "partly",
+  "why": "Points go B 10 (48.435) -> A 8 -> Himmelweiler near the KV terminal -> two points on A 8 at Ulm-West -> end on L 1165 at 48.438. The end is ~2.5 km south of OSM Albrecht-Berblinger-Straße (48.4589-48.4632, 9.972), and half the points are on the A 8 itself. The order does not follow the text route."
+ },
+ {
+  "n": 73,
+  "verdict": "correct",
+  "why": "A 99 (Germering-Nord) -> B 2 -> unnamed secondary (St 2069) -> ends on Holzkirchner Straße 82223 Eichenau."
+ },
+ {
+  "n": 74,
+  "verdict": "correct",
+  "why": "Starts at the L 344/L 324 junction, runs on Odenspieler Straße / L 324, end ~70 m from OSM Nordstraße (50.8978,7.6986), Morsbach."
+ },
+ {
+  "n": 75,
+  "verdict": "partly",
+  "why": "A 7 -> B 205 -> Altonaer Straße (L 319), ending on Mühlenstraße at the west end of Gadelander Straße (54.0528,9.976). The K 2 Gadelander Straße east into Industriegebiet Süd (OSM 9.98-10.00) is not drawn."
+ },
+ {
+  "n": 76,
+  "verdict": "partly",
+  "why": "Four points on L 722 from 49.346,8.548 (north of Hockenheim) west to the A 61 at the AS Hockenheim. No point is on the B 39, and the start is several km from the Rhine (BW/RP border), so the border-to-L 722 part is missing."
+ },
+ {
+  "n": 77,
+  "verdict": "correct",
+  "why": "Starts at the south end of OSM Roßdamm (next to Köhlbrandbrücke ramp), then five points on Neuhöfer Damm (25-147 m, end 0 m). Caveat: the end is ~390 m from the only Neuhöfer Brückenstraße way Nominatim returned, so the end junction could not be confirmed exactly."
+ },
+ {
+  "n": 78,
+  "verdict": "correct",
+  "why": "Starts at the NE corner of OSM Rotackerstraße, then Lochfeldstraße, Untere Wiesen (one point on adjacent Baulandstraße), B 462, ends on A 5 (AS Rastatt-Nord)."
+ },
+ {
+  "n": 79,
+  "verdict": "wrong",
+  "why": "Only point 1 is on Sponholzer Straße (a service way). Points 2-5 reverse-geocode to B 104 n / Woldegker Straße and are 69-226 m from any OSM Sponholzer Straße way. The end on Am Neuen Friedhof matches, but most of the line is on other roads."
+ },
+ {
+  "n": 80,
+  "verdict": "partly",
+  "why": "Starts in Gäufelden (In den Böden, 48.558,8.854), not at Benzstraße Sindelfingen (OSM 48.7005,8.9842, ~18 km away). From there Horber/Zeppelinstraße Herrenberg -> L 1362 -> Herrenberger Straße Nagold -> Lise-Meitner-Straße 72202 Nagold. The Sindelfingen-Herrenberg part (B 464, B 14) is missing."
+ }
+]
