@@ -374,13 +374,34 @@ func (ix *Index) Place(rt Route, land box) Result {
 		if targets == nil {
 			targets = nodesOf(fs[i], excl)
 		}
-		p, l, ln := ix.route(cur, targets, named, searchArea)
+		// prefer the road this stretch runs along and the one it heads for,
+		// not every road the row names (the start road would pull it away)
+		pref := map[int]bool{}
+		for wi := range fs[i-1].ways {
+			pref[wi] = true
+		}
+		for wi := range fs[i].ways {
+			pref[wi] = true
+		}
+		p, l, ln := ix.route(cur, targets, pref, searchArea, false)
+		if p == nil {
+			p, l, ln = ix.route(cur, targets, pref, searchArea, true)
+		}
 		if p == nil {
 			res.Status = "unmatched"
 			res.Reason = fmt.Sprintf("no connected OSM route from %q to %q", fs[i-1].el.Text, fs[i].el.Text)
 			return res
 		}
-		if len(path) > 0 {
+		if l == 0 && i < len(fs)-1 {
+			// only touched the next road: every place where the two roads
+			// meet is a possible start of the next stretch
+			meet := intersect(nodesOf(fs[i-1], nil), nodesOf(fs[i], nil))
+			if len(meet) > 0 {
+				cur = meet
+				continue
+			}
+		}
+		if len(path) > 0 && len(p) > 0 && path[len(path)-1] == p[0] {
 			p = p[1:]
 		}
 		path = append(path, p...)
@@ -608,10 +629,14 @@ func (p *pq) Pop() any          { o := *p; x := o[len(o)-1]; *p = o[:len(o)-1]; 
 
 // route is Dijkstra inside the area, preferring the named ways. It returns
 // the node path, its real length and the length on named ways.
-func (ix *Index) route(src, dst []int64, named map[int]bool, area box) ([]int64, float64, float64) {
+func (ix *Index) route(src, dst []int64, named map[int]bool, area box, allowZero bool) ([]int64, float64, float64) {
 	target := map[int64]bool{}
 	for _, t := range dst {
 		target[t] = true
+	}
+	start := map[int64]bool{}
+	for _, s := range src {
+		start[s] = true
 	}
 	type back struct {
 		n    int64
@@ -630,7 +655,7 @@ func (ix *Index) route(src, dst []int64, named map[int]bool, area box) ([]int64,
 		if it.d > dist[it.n] {
 			continue
 		}
-		if target[it.n] {
+		if target[it.n] && (allowZero || !start[it.n] || it.d > 0) {
 			path := []int64{it.n}
 			var l, ln float64
 			for {
@@ -783,4 +808,18 @@ func (ix *Index) markNote(res *Result, text, note string) {
 			return
 		}
 	}
+}
+
+func intersect(a, b []int64) []int64 {
+	in := map[int64]bool{}
+	for _, x := range a {
+		in[x] = true
+	}
+	var out []int64
+	for _, x := range b {
+		if in[x] {
+			out = append(out, x)
+		}
+	}
+	return out
 }

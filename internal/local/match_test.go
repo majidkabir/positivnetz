@@ -78,3 +78,25 @@ n22 Taddr:street=Am%20%Hof,addr:housenumber=3,addr:postcode=12345 x8.005 y53.003
 		t.Errorf("unknown stop placed: %+v", s)
 	}
 }
+
+func TestPreferAlongRoad(t *testing.T) {
+	// B 64 runs east; K 9 leaves it at n2 and meets K 3 at n4; B 64 also
+	// reaches K 3 (n5-n4) on a shorter way. "K 9 von B 64 bis K 3" must
+	// follow K 9.
+	opl := `n1 x8.00 y51.00
+n2 x8.01 y51.00
+n3 x8.02 y51.01
+n4 x8.03 y51.00
+n5 x8.025 y51.00
+n9 x8.03 y51.02
+w1 Thighway=primary,ref=B%20%64 Nn1,n2,n5,n4
+w2 Thighway=tertiary,ref=K%20%9,name=Am%20%Postdamm Nn2,n3,n4
+w3 Thighway=tertiary,ref=K%20%3 Nn4,n9
+`
+	d, _ := osm.Read(strings.NewReader(opl))
+	ix := NewIndex(d)
+	res := ix.Place(ParseRow("K 9", "", "K 9 (Am Postdamm) von B 64 bis Abzweig K 3")[0], ix.Bounds())
+	if res.Status != "matched" || len(res.Lines) != 1 || len(res.Lines[0]) != 3 || res.Lines[0][1] != [2]float64{8.02, 51.01} {
+		t.Errorf("route = %+v %v", res.Lines, res.Reason)
+	}
+}
