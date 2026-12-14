@@ -336,7 +336,19 @@ func (ix *Index) Place(rt Route, land box) Result {
 		}
 		return out
 	}
-	searchArea := area.grow(3000)
+	// routes may run anywhere near the area and the places found (an exit
+	// can lie well outside the postcode)
+	searchArea := area
+	for _, f := range fs {
+		for _, n := range f.nodes {
+			if la, lo, ok := ix.D.Coord(n); ok {
+				p := emptyBox()
+				p.add(la, lo)
+				searchArea = searchArea.union(p)
+			}
+		}
+	}
+	searchArea = searchArea.grow(3000)
 	cur := nodesOf(fs[0], nil)
 	if fs[0].el.HouseNo != "" && len(fs[0].nodes) == 0 {
 		// "von Große Rampe 10 bis L 22": start at the address
@@ -444,7 +456,7 @@ func (ix *Index) Place(rt Route, land box) Result {
 	return res
 }
 
-// areaOf is the box of the route's postcodes, or of its towns.
+// areaOf is the box of the route's postcodes and the towns it names.
 func (ix *Index) areaOf(rt Route) box {
 	b := emptyBox()
 	for _, p := range rt.PLZ {
@@ -452,20 +464,26 @@ func (ix *Index) areaOf(rt Route) box {
 			b = b.union(pb)
 		}
 	}
-	if b.empty() {
-		for _, t := range rt.Towns {
-			name := strings.TrimSpace(strings.Split(strings.Split(t, "/")[0], " (")[0])
-			for _, pl := range ix.places[StreetKey(name)] {
-				if pl.Kind == "city" || pl.Kind == "town" || pl.Kind == "village" || pl.Kind == "suburb" {
-					p := emptyBox()
-					p.add(pl.Lat, pl.Lon)
-					b = b.union(p.grow(4000))
+	names := append([]string{}, rt.Towns...)
+	for _, e := range rt.Elements {
+		names = append(names, e.Names...) // "Frechen" in a list of places
+	}
+	for _, t := range names {
+		name := strings.TrimSpace(strings.Split(strings.Split(t, "/")[0], " (")[0])
+		for _, pl := range ix.places[StreetKey(name)] {
+			if pl.Kind == "city" || pl.Kind == "town" || pl.Kind == "village" || pl.Kind == "suburb" {
+				p := emptyBox()
+				p.add(pl.Lat, pl.Lon)
+				p = p.grow(4000)
+				// only towns near the postcodes, if there are postcodes
+				if b.empty() || b.grow(15000).meets(p) {
+					b = b.union(p)
 				}
 			}
 		}
 	}
 	if !b.empty() {
-		return b.grow(1500)
+		return b.grow(2000)
 	}
 	return b
 }

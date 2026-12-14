@@ -56,6 +56,8 @@ type Way struct {
 	Access    string
 	MaxWeight float64
 	Nodes     []int64
+	// Destination is the signed destination of a slip road, split on ";".
+	Destination []string
 }
 
 // Junction is a highway=motorway_junction node.
@@ -274,6 +276,13 @@ func parseWay(line string) (Way, bool) {
 	for _, r := range strings.Split(t["ref"], ";") {
 		if r = strings.TrimSpace(r); r != "" {
 			w.Ref = append(w.Ref, r)
+		}
+	}
+	if strings.HasSuffix(w.Highway, "_link") {
+		for _, r := range strings.Split(t["destination"], ";") {
+			if r = strings.TrimSpace(r); r != "" {
+				w.Destination = append(w.Destination, r)
+			}
 		}
 	}
 	if nl := f['N']; nl != "" {
