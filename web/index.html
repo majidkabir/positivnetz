@@ -35,7 +35,8 @@
     <section>
       <h2>Legende</h2>
       <p><i class="sw ok"></i> Abschnitt verortet</p>
-      <p><i class="sw check"></i> verortet, bitte prüfen (Hinweis im Abschnitt)</p>
+      <p><i class="sw check"></i> verortet, ein Ende nach Regel gesetzt – bitte prüfen</p>
+      <p><i class="dot"></i> Sperrung oder Gewichtsgrenze laut OpenStreetMap <span id="restrcount"></span></p>
       <p id="unplaced" class="muted"></p>
     </section>
     <section>
@@ -45,7 +46,8 @@
     <section id="detail" hidden></section>
     <footer>
       Daten: ODbL · Code: MIT ·
-      <a href="https://github.com/majidkabir/positivnetz" rel="noopener">Quelltext und Daten</a><br>
+      <a href="https://github.com/majidkabir/positivnetz" rel="noopener">Quelltext und Daten</a> ·
+  <a href="abschnitte.html">Alle Abschnitte</a><br>
       Karte © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap-Mitwirkende</a>,
       <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a>, MapLibre.
       Kartenkacheln werden von OpenFreeMap geladen.
@@ -54,6 +56,7 @@
   <div id="map" aria-label="Karte des Positivnetzes"></div>
 </main>
 <script src="vendor/maplibre-gl.js"></script>
+<script src="de.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -15,24 +15,6 @@ const METHOD = {
   "whole-road": "gesamte Straße",
 };
 
-// The data notes are English; show them in German.
-const DE = [
-  [/^open road end at the German border, on the (.+) side$/, "offenes Straßenende an der Bundesgrenze, Seite $1"],
-  [/^open road end nearest to junction (.+)$/, "offenes Straßenende nahe Knoten $1"],
-  [/^open road end nearest to (.+)$/, "offenes Straßenende, das $1 am nächsten liegt"],
-  [/^road end farthest from the other endpoint$/, "Straßenende, das am weitesten vom anderen Ende entfernt ist"],
-  [/^where (.+) meets (.+) at (.+)$/, "wo $1 bei $3 auf $2 trifft"],
-  [/^where (.+) meets (\S+ \S+) \(several places; nearest used\)$/, "wo $1 auf $2 trifft (mehrere Stellen; die nächstgelegene genutzt)"],
-  [/^where (.+) meets (.+)$/, "wo $1 auf $2 trifft"],
-  [/^placed at (.+), the point the text says it is near$/, "bei $1 gesetzt (laut Text „nahe“)"],
-  [/^junction of that name is on another road; nearest point used$/, "gleichnamiger Knoten liegt an einer anderen Straße; nächster Punkt genutzt"],
-  [/^where the road crosses the (.+) border \((\d+) places; the one that gives the shortest section is used\)$/, "wo die Straße die Landesgrenze $1 quert ($2 Stellen; die mit dem kürzesten Abschnitt genutzt)"],
-  [/^where the road crosses the (.+) border$/, "wo die Straße die Landesgrenze $1 quert"],
-  [/^check: route is (.+) km but the ends are only (.+) km apart$/, "Prüfen: Strecke $1 km, die Enden liegen aber nur $2 km auseinander"],
-  [/^check: (.+) km of the route are on OSM ways not tagged (.+)$/, "Prüfen: $1 km der Strecke liegen auf OSM-Wegen ohne die Nummer $2"],
-];
-const de = (s) => { for (const [re, t] of DE) if (re.test(s)) return s.replace(re, t); return s; };
-
 const el = (tag, text, attrs) => {
   const e = document.createElement(tag);
   if (text != null) e.textContent = text;
@@ -50,10 +32,21 @@ async function baseStyle() {
     const t = setTimeout(() => ctl.abort(), 6000);
     const r = await fetch(BASEMAP, { signal: ctl.signal });
     clearTimeout(t);
-    if (r.ok) return await r.json();
+    if (r.ok) return germanLabels(await r.json());
   } catch (e) { /* fall through */ }
   document.getElementById("stand").append(" · Hintergrundkarte nicht erreichbar");
   return FALLBACK;
+}
+
+// Place names in German where OSM has them.
+function germanLabels(style) {
+  for (const l of style.layers) {
+    const tf = l.layout && l.layout["text-field"];
+    if (tf && JSON.stringify(tf).includes("name")) {
+      l.layout["text-field"] = ["coalesce", ["get", "name:de"], ["get", "name"]];
+    }
+  }
+  return style;
 }
 
 let map;
@@ -74,13 +67,12 @@ async function load() {
   document.getElementById("stand").textContent =
     `Verordnung: ${meta.source || "?"} · OpenStreetMap-Stand: ${meta.osm_date || "?"}`;
   if (meta.legal_url && /^https?:\/\//.test(meta.legal_url)) {
-    document.querySelector("footer").append(" · ", el("a", "Impressum & Datenschutz", { href: meta.legal_url }));
+    document.querySelector("footer").append(" · ", el("a", "Datenschutz", { href: meta.legal_url }));
   }
   const unplaced = (meta.autobahn?.unmatched || 0) + (meta.bundesstrasse?.unmatched || 0);
   const up = document.getElementById("unplaced");
-  up.append(`${unplaced} Abschnitte sind noch nicht verortet (meist Enden an Straßenadressen): `);
-  up.append(el("a", "Autobahnen", { href: "data/autobahn-report.md" }), ", ",
-    el("a", "Bundesstraßen", { href: "data/bundesstrasse-report.md" }));
+  up.append(`${unplaced} Abschnitte sind noch nicht verortet, meist weil ein Ende eine Straßenadresse ist. `);
+  up.append(el("a", "Liste aller Abschnitte", { href: "abschnitte.html" }));
   const roads = new Set();
   for (const kind of Object.keys(KINDS)) {
     data[kind] = await (await fetch(`data/${kind}.geojson`)).json();
@@ -123,6 +115,25 @@ ready.then(() => {
       map.setLayoutProperty(kind + "-casing", "visibility", v);
     });
   }
+  // closures and weight limits from OSM, as points
+  const pts = [];
+  for (const kind of Object.keys(KINDS)) for (const f of data[kind].features) {
+    for (const r of f.properties.restrictions || []) {
+      pts.push({ type: "Feature", geometry: { type: "Point", coordinates: [r.lon, r.lat] },
+        properties: { kind, id: f.properties.id, label: `${f.properties.road}: ${restrText(r)}` } });
+    }
+  }
+  map.addSource("restr", { type: "geojson", data: { type: "FeatureCollection", features: pts } });
+  map.addLayer({ id: "restr", type: "circle", source: "restr",
+    paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 6, 12, 10], "circle-color": "#c62828",
+      "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
+  map.on("click", "restr", (e) => {
+    const p = e.features[0].properties;
+    show(p.kind, { properties: { id: p.id } });
+  });
+  map.on("mouseenter", "restr", () => (map.getCanvas().style.cursor = "pointer"));
+  map.on("mouseleave", "restr", () => (map.getCanvas().style.cursor = ""));
+  document.getElementById("restrcount").textContent = pts.length ? `(${pts.length})` : "(keine)";
   map.addSource("sel", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
   map.addLayer({ id: "sel", type: "line", source: "sel", paint: { "line-color": "#0b5cad", "line-width": 7, "line-opacity": 0.45 } }, "autobahn-casing");
   document.getElementById("road").addEventListener("change", (ev) => zoomRoad(ev.target.value.trim()));
@@ -147,6 +158,7 @@ function show(kind, hit) {
   const f = data[kind].features.find((x) => x.properties.id === hit.properties.id) || hit;
   const p = f.properties;
   const points = typeof p.points === "string" ? JSON.parse(p.points) : p.points;
+  if (typeof p.restrictions === "string") p.restrictions = JSON.parse(p.restrictions);
   const d = document.getElementById("detail");
   d.replaceChildren();
   d.hidden = false;
@@ -159,7 +171,7 @@ function show(kind, hit) {
   const src = el("span");
   src.append(`Anlage zu § 2 Abs. 1, ${TABLE[kind]}, Zeile ${p.row} (${p.source}) – `, el("a", "Verordnungstext", { href: LAW, rel: "noopener" }));
   row("Quelle", src);
-  row("Länge", p.km ? `${String(p.km).replace(".", ",")} km (OSM)` : "–");
+  row("Länge", p.km ? `${dec(p.km)} km (OSM)` : "–");
   (points || []).forEach((pt, i) => {
     const label = i === 0 ? "Von" : i === points.length - 1 ? "Bis" : "Über";
     const s = el("span");
@@ -169,6 +181,13 @@ function show(kind, hit) {
     row(label, s);
   });
   d.append(dl);
+  for (const r of p.restrictions || []) {
+    const w = el("p", null, { class: "restr" });
+    w.append(el("strong", "Einschränkung: "), restrText(r), " – ");
+    r.osm_ways.slice(0, 3).forEach((id, i) => w.append(i ? ", " : "", el("a", "OSM-Weg", { href: `https://www.openstreetmap.org/way/${id}`, rel: "noopener" })));
+    w.append(". Das Positivnetz gilt rechtlich trotzdem; tatsächlich befahrbar ist die Strecke für schwere Lkw dort aber nicht.");
+    d.append(w);
+  }
   if (p.note) d.append(el("p", "Hinweis: " + de(p.note), { class: "note" }));
   if (p.status !== "matched") d.append(el("p", "Mindestens ein Ende wurde nach einer Regel gesetzt. Bitte mit dem Verordnungstext abgleichen.", { class: "note" }));
   map.getSource("sel").setData({ type: "FeatureCollection", features: [f] });
