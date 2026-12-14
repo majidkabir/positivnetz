@@ -22,6 +22,26 @@ type Data struct {
 	Boundaries map[string][]int64
 	// BoundaryWays holds the node lists of ways without a highway tag.
 	BoundaryWays map[int64][]int64
+	// Postcodes maps a postcode to the member ways of its boundary relation.
+	Postcodes map[string][]int64
+	// Addresses are nodes and buildings with addr:housenumber.
+	Addresses []Address
+	// Places are place=* nodes (cities, towns, villages, suburbs ...).
+	Places []Place
+
+	addrWays map[int64]Address // building addresses until their centroid is known
+}
+
+// Address is an address point.
+type Address struct {
+	Street, HouseNo, Postcode string
+	Lat, Lon                  float64
+}
+
+// Place is a named place node.
+type Place struct {
+	Name, Kind string
+	Lat, Lon   float64
 }
 
 // Way is an OSM way with the tags the project uses.
@@ -56,7 +76,8 @@ func (d *Data) Coord(id int64) (lat, lon float64, ok bool) {
 // Read parses one or more OPL files. Ways with a highway tag are kept as
 // roads; other ways are kept as possible boundary members.
 func Read(rs ...io.Reader) (*Data, error) {
-	d := &Data{Junctions: map[int64]Junction{}, Boundaries: map[string][]int64{}, BoundaryWays: map[int64][]int64{}}
+	d := &Data{Junctions: map[int64]Junction{}, Boundaries: map[string][]int64{}, BoundaryWays: map[int64][]int64{},
+		Postcodes: map[string][]int64{}, addrWays: map[int64]Address{}}
 	seenWay := map[int64]bool{}
 	sorted := true
 	for _, r := range rs {
@@ -67,9 +88,32 @@ func Read(rs ...io.Reader) (*Data, error) {
 	if !sorted {
 		d.sortNodes()
 	}
+	// building addresses: centroid of their nodes
+	for id, a := range d.addrWays {
+		nodes := d.BoundaryWays[id]
+		var n int
+		for _, nd := range nodes {
+			if la, lo, ok := d.Coord(nd); ok {
+				a.Lat += la
+				a.Lon += lo
+				n++
+			}
+		}
+		if n > 0 {
+			a.Lat /= float64(n)
+			a.Lon /= float64(n)
+			d.Addresses = append(d.Addresses, a)
+		}
+	}
+	d.addrWays = nil
 	// drop boundary ways no relation uses
 	used := map[int64]bool{}
 	for _, ws := range d.Boundaries {
+		for _, w := range ws {
+			used[w] = true
+		}
+	}
+	for _, ws := range d.Postcodes {
 		for _, w := range ws {
 			used[w] = true
 		}
@@ -100,9 +144,20 @@ func (d *Data) read(r io.Reader, seenWay map[int64]bool, sortedp *bool) error {
 			d.nodeID = append(d.nodeID, id)
 			d.lat = append(d.lat, y)
 			d.lon = append(d.lon, x)
-			if tags != "" && strings.Contains(tags, "highway=motorway_junction") {
-				t := parseTags(tags)
-				d.Junctions[id] = Junction{Name: t["name"], Ref: t["ref"]}
+			if tags != "" {
+				if strings.Contains(tags, "highway=motorway_junction") {
+					t := parseTags(tags)
+					d.Junctions[id] = Junction{Name: t["name"], Ref: t["ref"]}
+				}
+				if strings.Contains(tags, "addr:housenumber=") || strings.Contains(tags, "place=") {
+					t := parseTags(tags)
+					if t["addr:housenumber"] != "" && t["addr:street"] != "" {
+						d.Addresses = append(d.Addresses, Address{t["addr:street"], t["addr:housenumber"], t["addr:postcode"], y, x})
+					}
+					if t["place"] != "" && t["name"] != "" {
+						d.Places = append(d.Places, Place{t["name"], t["place"], y, x})
+					}
+				}
 			}
 		case 'w':
 			w, ok := parseWay(line)
@@ -114,11 +169,28 @@ func (d *Data) read(r io.Reader, seenWay map[int64]bool, sortedp *bool) error {
 				d.Ways = append(d.Ways, w)
 			} else if len(w.Nodes) > 1 {
 				d.BoundaryWays[w.ID] = w.Nodes
+				if _, f := fields(line); strings.Contains(f['T'], "addr:housenumber=") {
+					t := parseTags(f['T'])
+					if t["addr:street"] != "" {
+						d.addrWays[w.ID] = Address{Street: t["addr:street"], HouseNo: t["addr:housenumber"], Postcode: t["addr:postcode"]}
+					}
+				}
 			}
 		case 'r':
 			id, f := fields(line)
 			_ = id
 			t := parseTags(f['T'])
+			if t["boundary"] == "postal_code" && t["postal_code"] != "" {
+				for _, m := range strings.Split(f['M'], ",") {
+					if strings.HasPrefix(m, "w") {
+						ref, _, _ := strings.Cut(m[1:], "@")
+						if v, err := strconv.ParseInt(ref, 10, 64); err == nil {
+							d.Postcodes[t["postal_code"]] = append(d.Postcodes[t["postal_code"]], v)
+						}
+					}
+				}
+				continue
+			}
 			if t["boundary"] != "administrative" || (t["admin_level"] != "2" && t["admin_level"] != "4") || t["name"] == "" {
 				continue
 			}

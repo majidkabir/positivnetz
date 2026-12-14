@@ -47,6 +47,72 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -qm "network: OSM data of $(cat osm-date.txt)"
           git push
-  image:
+  laender:
     needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }} # includes the federal data the build job just committed
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Cache OSM Germany
+        uses: actions/cache@v4
+        with:
+          path: germany-latest.osm.pbf
+          key: osm-de-${{ github.run_id }}
+          restore-keys: osm-de-
+      - name: Street-level extract per Land
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool >/dev/null
+          if [ ! -f germany-latest.osm.pbf ] || [ -n "$(find germany-latest.osm.pbf -mtime +6)" ]; then
+            curl -fsSL --retry 5 --retry-all-errors --retry-delay 20 -o germany-latest.osm.pbf https://download.geofabrik.de/europe/germany-latest.osm.pbf
+          fi
+          osmium tags-filter germany-latest.osm.pbf \
+            w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary,secondary_link,tertiary,tertiary_link,unclassified,residential,living_street,service,road,construction \
+            nwr/addr:housenumber n/place r/boundary=postal_code r/admin_level=2,4 \
+            n/highway=motorway_junction -o detail.osm.pbf --overwrite
+          rm germany-latest.osm.pbf.tmp 2>/dev/null || true
+          mkdir -p lands
+          echo '{"directory":"lands","extracts":[' > extracts.json
+          first=1
+          for land in baden-wuerttemberg bayern berlin brandenburg bremen hamburg hessen mecklenburg-vorpommern niedersachsen nordrhein-westfalen rheinland-pfalz saarland sachsen sachsen-anhalt schleswig-holstein thueringen; do
+            curl -fsSL --retry 5 --retry-all-errors --retry-delay 20 -o "$land.poly" "https://download.geofabrik.de/europe/germany/$land.poly"
+            # bounding box of the Land plus about 10 km: exits and streets just over the border
+            bbox=$(awk 'NF==2 && $1 ~ /^-?[0-9.]+(E[-+]?[0-9]+)?$/ {x=$1+0; y=$2+0; if(!n||x<a)a=x; if(!n||x>b)b=x; if(!n||y<c)c=y; if(!n||y>d)d=y; n=1} END {printf "%.4f,%.4f,%.4f,%.4f", a-0.14, c-0.09, b+0.14, d+0.09}' "$land.poly")
+            [ $first = 1 ] || echo ',' >> extracts.json
+            first=0
+            echo "{\"output\":\"$land.osm.pbf\",\"bbox\":[${bbox}]}" >> extracts.json
+          done
+          echo ']}' >> extracts.json
+          osmium extract -c extracts.json -s smart detail.osm.pbf --overwrite
+          rm detail.osm.pbf
+          ls -la lands
+      - name: Place the Länder lists
+        run: |
+          set -euo pipefail
+          go build -o laender ./cmd/laender
+          declare -A NAME=([baden-wuerttemberg]="Baden-Württemberg" [bayern]="Bayern" [berlin]="Berlin" [brandenburg]="Brandenburg" [bremen]="Bremen" [hamburg]="Hamburg" [hessen]="Hessen" [mecklenburg-vorpommern]="Mecklenburg-Vorpommern" [niedersachsen]="Niedersachsen" [nordrhein-westfalen]="Nordrhein-Westfalen" [rheinland-pfalz]="Rheinland-Pfalz" [saarland]="Saarland" [sachsen]="Sachsen" [sachsen-anhalt]="Sachsen-Anhalt" [schleswig-holstein]="Schleswig-Holstein" [thueringen]="Thüringen")
+          rm -rf data/network/laender
+          for land in "${!NAME[@]}"; do
+            osmium cat "lands/$land.osm.pbf" -f opl,add_metadata=false -o - | \
+              ./laender -land "${NAME[$land]}" -opl - -federal data/network -out data/network/laender
+            rm "lands/$land.osm.pbf"
+          done
+          ls -la data/network/laender
+      - name: Commit if changed
+        run: |
+          set -euo pipefail
+          git add data/network/laender
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "network: Länder lists"
+          git pull --rebase -q origin main
+          git push
+  image:
+    needs: [build, laender]
     uses: ./.github/workflows/image.yml

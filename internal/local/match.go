@@ -1,0 +1,606 @@
+package local
+
+import (
+	"container/heap"
+	"fmt"
+	"math"
+	"sort"
+	"strings"
+	"unicode"
+
+	"github.com/majidkabir/positivnetz/internal/match"
+	"github.com/majidkabir/positivnetz/internal/osm"
+)
+
+// Index is the street network of one Land (or any area) with lookups.
+type Index struct {
+	D       *osm.Data
+	byName  map[string][]int // normalised street name -> way indices
+	byRef   map[string][]int
+	adj     map[int64][]edge
+	wayBox  []box
+	plzBox  map[string]box
+	addrBy  map[string][]osm.Address // normalised street -> addresses
+	places  map[string][]osm.Place   // normalised name -> places
+	jByName map[string][]int64       // normalised junction core -> nodes
+}
+
+type edge struct {
+	to  int64
+	len float64
+	way int32
+}
+
+type box struct{ minLat, minLon, maxLat, maxLon float64 }
+
+func (b box) empty() bool { return b.minLat > b.maxLat }
+func emptyBox() box       { return box{90, 180, -90, -180} }
+func (b *box) add(la, lo float64) {
+	b.minLat, b.maxLat = math.Min(b.minLat, la), math.Max(b.maxLat, la)
+	b.minLon, b.maxLon = math.Min(b.minLon, lo), math.Max(b.maxLon, lo)
+}
+func (b box) union(o box) box {
+	if b.empty() {
+		return o
+	}
+	if o.empty() {
+		return b
+	}
+	return box{math.Min(b.minLat, o.minLat), math.Min(b.minLon, o.minLon), math.Max(b.maxLat, o.maxLat), math.Max(b.maxLon, o.maxLon)}
+}
+
+// grow by m metres
+func (b box) grow(m float64) box {
+	if b.empty() {
+		return b
+	}
+	dla := m / 111000
+	dlo := m / (111000 * math.Cos((b.minLat+b.maxLat)/2*math.Pi/180))
+	return box{b.minLat - dla, b.minLon - dlo, b.maxLat + dla, b.maxLon + dlo}
+}
+func (b box) has(la, lo float64) bool {
+	return la >= b.minLat && la <= b.maxLat && lo >= b.minLon && lo <= b.maxLon
+}
+func (b box) meets(o box) bool {
+	return !(o.minLat > b.maxLat || o.maxLat < b.minLat || o.minLon > b.maxLon || o.maxLon < b.minLon)
+}
+
+// StreetKey normalises a street name: case, "str."/"strasse", spaces and
+// hyphens do not matter.
+func StreetKey(s string) string {
+	s = strings.ToLower(strings.TrimSpace(s))
+	s = strings.ReplaceAll(s, "strasse", "straße")
+	if strings.HasSuffix(s, "str.") {
+		s = strings.TrimSuffix(s, "str.") + "straße"
+	}
+	s = strings.ReplaceAll(s, "str. ", "straße ")
+	return strings.Map(func(r rune) rune {
+		if unicode.IsSpace(r) || r == '-' || r == '.' || r == '–' {
+			return -1
+		}
+		return r
+	}, s)
+}
+
+func refKey(s string) string { return strings.ReplaceAll(strings.ToUpper(s), " ", "") }
+
+// NewIndex builds the lookups for one area.
+func NewIndex(d *osm.Data) *Index {
+	ix := &Index{D: d, byName: map[string][]int{}, byRef: map[string][]int{}, adj: map[int64][]edge{},
+		plzBox: map[string]box{}, addrBy: map[string][]osm.Address{}, places: map[string][]osm.Place{},
+		jByName: map[string][]int64{}}
+	ix.wayBox = make([]box, len(d.Ways))
+	for i, w := range d.Ways {
+		b := emptyBox()
+		for k, n := range w.Nodes {
+			la, lo, ok := d.Coord(n)
+			if !ok {
+				continue
+			}
+			b.add(la, lo)
+			if k > 0 {
+				pl, po, ok := d.Coord(w.Nodes[k-1])
+				if ok {
+					l := hav(pl, po, la, lo)
+					ix.adj[w.Nodes[k-1]] = append(ix.adj[w.Nodes[k-1]], edge{n, l, int32(i)})
+					ix.adj[n] = append(ix.adj[n], edge{w.Nodes[k-1], l, int32(i)})
+				}
+			}
+		}
+		ix.wayBox[i] = b
+		if w.Name != "" {
+			for _, nm := range strings.Split(w.Name, ";") {
+				k := StreetKey(nm)
+				ix.byName[k] = append(ix.byName[k], i)
+			}
+		}
+		for _, r := range w.Ref {
+			ix.byRef[refKey(r)] = append(ix.byRef[refKey(r)], i)
+		}
+	}
+	for plz, ws := range d.Postcodes {
+		b := emptyBox()
+		for _, w := range ws {
+			for _, n := range d.BoundaryWays[w] {
+				if la, lo, ok := d.Coord(n); ok {
+					b.add(la, lo)
+				}
+			}
+		}
+		ix.plzBox[plz] = b
+	}
+	for _, a := range d.Addresses {
+		k := StreetKey(a.Street)
+		ix.addrBy[k] = append(ix.addrBy[k], a)
+	}
+	for _, p := range d.Places {
+		k := StreetKey(p.Name)
+		ix.places[k] = append(ix.places[k], p)
+	}
+	for n, j := range d.Junctions {
+		for _, part := range strings.Split(j.Name, ";") {
+			k := match.NormName(part)
+			ix.jByName[k] = append(ix.jByName[k], n)
+		}
+	}
+	return ix
+}
+
+func hav(lat1, lon1, lat2, lon2 float64) float64 {
+	const r = 6371000.0
+	p1, p2 := lat1*math.Pi/180, lat2*math.Pi/180
+	dp, dl := p2-p1, (lon2-lon1)*math.Pi/180
+	h := math.Sin(dp/2)*math.Sin(dp/2) + math.Cos(p1)*math.Cos(p2)*math.Sin(dl/2)*math.Sin(dl/2)
+	return 2 * r * math.Asin(math.Sqrt(h))
+}
+
+// ElementResult says how one element was found.
+type ElementResult struct {
+	Text  string `json:"text"`
+	Found string `json:"found"` // street, ref, junction, address, skipped
+	Note  string `json:"note,omitempty"`
+}
+
+// Result is one placed (or not placed) Länder section.
+type Result struct {
+	Status   string          `json:"status"` // matched, approx, unmatched
+	Reason   string          `json:"reason,omitempty"`
+	KM       float64         `json:"km,omitempty"`
+	Elements []ElementResult `json:"elements"`
+	Lines    [][][2]float64  `json:"-"` // lon, lat
+}
+
+// Box is an area; the zero Box means "no limit".
+type Box = box
+
+// Covers reports whether any of the postcodes has an area in this index.
+func (ix *Index) Covers(plz []string) bool {
+	for _, p := range plz {
+		if _, ok := ix.plzBox[p]; ok {
+			return true
+		}
+	}
+	return false
+}
+
+// Place puts one route on the street network.
+func (ix *Index) Place(rt Route, land box) Result {
+	if land == (box{}) {
+		land = emptyBox()
+	}
+	res := Result{Elements: []ElementResult{}}
+	area := ix.areaOf(rt)
+	if area.empty() {
+		area = land
+	}
+	// resolve every element to a set of ways (or nodes for junctions)
+	type found struct {
+		ways  map[int]bool
+		nodes []int64
+		el    Element
+	}
+	var fs []found
+	named := map[int]bool{}
+	for _, e := range rt.Elements {
+		er := ElementResult{Text: e.Text}
+		f := found{ways: map[int]bool{}, el: e}
+		if e.Junction != "" {
+			f.nodes = ix.junction(e, area.grow(15000))
+			if len(f.nodes) > 0 {
+				er.Found = "junction"
+			}
+		} else {
+			for _, nm := range e.Names {
+				for _, wi := range ix.waysNamed(nm, area) {
+					f.ways[wi] = true
+					named[wi] = true
+				}
+			}
+			if len(f.ways) > 0 {
+				er.Found = "street"
+			}
+		}
+		if er.Found == "" {
+			er.Found = "skipped"
+			er.Note = "not found in OSM in this area"
+			res.Elements = append(res.Elements, er)
+			continue
+		}
+		res.Elements = append(res.Elements, er)
+		fs = append(fs, f)
+	}
+	skipped := 0
+	for _, e := range res.Elements {
+		if e.Found == "skipped" {
+			skipped++
+		}
+	}
+	if rt.Whole {
+		if len(fs) == 0 {
+			res.Status, res.Reason = "unmatched", "street not found in OSM in this area"
+			return res
+		}
+		var total float64
+		for wi := range fs[0].ways {
+			line, l := ix.wayLine(wi)
+			res.Lines = append(res.Lines, line)
+			total += l
+		}
+		res.KM = math.Round(total/100) / 10
+		res.Status = "matched"
+		if fs[0].el.HouseNo != "" {
+			res.Status = "approx"
+			res.Reason = "whole street drawn; the house number limit is not applied"
+		}
+		return res
+	}
+	if len(fs) < 2 {
+		res.Status = "unmatched"
+		res.Reason = fmt.Sprintf("only %d of %d places found in OSM", len(fs), len(rt.Elements))
+		return res
+	}
+	nodesOf := func(f found, exclude map[int]bool) []int64 {
+		if len(f.nodes) > 0 {
+			return f.nodes
+		}
+		var out []int64
+		seen := map[int64]bool{}
+		for wi := range f.ways {
+			if exclude[wi] {
+				continue
+			}
+			for _, n := range ix.D.Ways[wi].Nodes {
+				if !seen[n] {
+					seen[n] = true
+					out = append(out, n)
+				}
+			}
+		}
+		return out
+	}
+	searchArea := area.grow(3000)
+	cur := nodesOf(fs[0], nil)
+	var path []int64
+	var total, onNamed float64
+	for i := 1; i < len(fs); i++ {
+		// an element that repeats the previous road means where they meet:
+		// leave out the shared ways if something else remains
+		excl := map[int]bool{}
+		for wi := range fs[i].ways {
+			if fs[i-1].ways[wi] {
+				excl[wi] = true
+			}
+		}
+		if len(excl) == len(fs[i].ways) {
+			excl = nil
+		}
+		var targets []int64
+		last := i == len(fs)-1
+		if last && fs[i].el.HouseNo != "" {
+			if n, ok := ix.addressNode(fs[i], rt.PLZ); ok {
+				targets = []int64{n}
+				res.Elements[len(res.Elements)-1].Found = "address"
+			} else {
+				res.Elements[len(res.Elements)-1].Note = "house number not found; section ends where the street is reached"
+			}
+		}
+		if targets == nil {
+			targets = nodesOf(fs[i], excl)
+		}
+		p, l, ln := ix.route(cur, targets, named, searchArea)
+		if p == nil {
+			res.Status = "unmatched"
+			res.Reason = fmt.Sprintf("no connected OSM route from %q to %q", fs[i-1].el.Text, fs[i].el.Text)
+			return res
+		}
+		if len(path) > 0 {
+			p = p[1:]
+		}
+		path = append(path, p...)
+		total += l
+		onNamed += ln
+		cur = []int64{path[len(path)-1]}
+	}
+	var line [][2]float64
+	for _, n := range path {
+		la, lo, _ := ix.D.Coord(n)
+		line = append(line, [2]float64{lo, la})
+	}
+	res.Lines = [][][2]float64{line}
+	res.KM = math.Round(total/100) / 10
+	res.Status = "matched"
+	if total < 50 {
+		res.Status = "approx"
+		res.Reason = "start and end fall on the same point in OSM"
+	}
+	if skipped > 0 {
+		res.Status = "approx"
+		res.Reason = fmt.Sprintf("%d of %d places not found in OSM and left out", skipped, len(rt.Elements))
+	}
+	for _, e := range res.Elements {
+		if strings.HasPrefix(e.Note, "house number not found") {
+			res.Status = "approx"
+		}
+	}
+	if total > 1000 && onNamed/total < 0.5 {
+		res.Status = "approx"
+		res.Reason = strings.TrimPrefix(res.Reason+"; ", "; ") + fmt.Sprintf("only %.0f%% of the route is on the named roads", 100*onNamed/total)
+	}
+	if len(line) >= 2 {
+		a, b := line[0], line[len(line)-1]
+		if straight := hav(a[1], a[0], b[1], b[0]); straight > 500 && total > 3*straight+2000 {
+			res.Status, res.Lines = "unmatched", nil
+			res.Reason = fmt.Sprintf("OSM route is %.1f km for ends %.1f km apart; not drawn", total/1000, straight/1000)
+		}
+	}
+	return res
+}
+
+// areaOf is the box of the route's postcodes, or of its towns.
+func (ix *Index) areaOf(rt Route) box {
+	b := emptyBox()
+	for _, p := range rt.PLZ {
+		if pb, ok := ix.plzBox[p]; ok {
+			b = b.union(pb)
+		}
+	}
+	if b.empty() {
+		for _, t := range rt.Towns {
+			name := strings.TrimSpace(strings.Split(strings.Split(t, "/")[0], " (")[0])
+			for _, pl := range ix.places[StreetKey(name)] {
+				if pl.Kind == "city" || pl.Kind == "town" || pl.Kind == "village" || pl.Kind == "suburb" {
+					p := emptyBox()
+					p.add(pl.Lat, pl.Lon)
+					b = b.union(p.grow(4000))
+				}
+			}
+		}
+	}
+	if !b.empty() {
+		return b.grow(1500)
+	}
+	return b
+}
+
+// waysNamed finds ways by street name or road ref inside the area.
+func (ix *Index) waysNamed(name string, area box) []int {
+	var cand []int
+	if reRefL.MatchString(name) {
+		cand = ix.byRef[refKey(name)]
+	} else {
+		cand = ix.byName[StreetKey(name)]
+	}
+	var out []int
+	for _, wi := range cand {
+		if area.empty() || area.meets(ix.wayBox[wi]) {
+			out = append(out, wi)
+		}
+	}
+	return out
+}
+
+// junction finds motorway junction nodes by name near the area.
+func (ix *Index) junction(e Element, near box) []int64 {
+	var out []int64
+	for _, n := range ix.jByName[match.NormName(e.Junction)] {
+		la, lo, _ := ix.D.Coord(n)
+		if near.empty() || near.has(la, lo) {
+			out = append(out, n)
+		}
+	}
+	if len(out) == 0 {
+		// OSM often adds a suffix: "Saarwellingen" is "Saarwellingen-Mitte"
+		want := match.NormName(e.Junction)
+		for k, ns := range ix.jByName {
+			if strings.HasPrefix(k, want+" ") || strings.HasSuffix(k, " "+want) {
+				for _, n := range ns {
+					la, lo, _ := ix.D.Coord(n)
+					if near.empty() || near.has(la, lo) {
+						out = append(out, n)
+					}
+				}
+			}
+		}
+		if !oneCluster(ix, out, 3000) {
+			out = nil
+		}
+	}
+	if len(out) == 0 && strings.Contains(e.Junction, " ") {
+		// "Mannheim Sandhofen" vs OSM "Mannheim-Sandhofen"
+		k := match.NormName(strings.ReplaceAll(e.Junction, " ", "-"))
+		for _, n := range ix.jByName[k] {
+			la, lo, _ := ix.D.Coord(n)
+			if near.empty() || near.has(la, lo) {
+				out = append(out, n)
+			}
+		}
+	}
+	return out
+}
+
+// addressNode finds the graph node on the element's ways nearest to the
+// address "street number".
+func (ix *Index) addressNode(f struct {
+	ways  map[int]bool
+	nodes []int64
+	el    Element
+}, plz []string) (int64, bool) {
+	hn := strings.ToLower(strings.Fields(strings.NewReplacer("–", " ", "-", " ", "/", " ").Replace(f.el.HouseNo) + " ")[0])
+	var best osm.Address
+	found := false
+	for _, nm := range f.el.Names {
+		for _, a := range ix.addrBy[StreetKey(nm)] {
+			if strings.ToLower(strings.ReplaceAll(a.HouseNo, " ", "")) != hn {
+				continue
+			}
+			if len(plz) > 0 && a.Postcode != "" && !contains(plz, a.Postcode) {
+				continue
+			}
+			best, found = a, true
+		}
+	}
+	if !found {
+		return 0, false
+	}
+	bn, bd := int64(0), math.Inf(1)
+	for wi := range f.ways {
+		for _, n := range ix.D.Ways[wi].Nodes {
+			la, lo, _ := ix.D.Coord(n)
+			if d := hav(la, lo, best.Lat, best.Lon); d < bd {
+				bn, bd = n, d
+			}
+		}
+	}
+	return bn, bn != 0 && bd < 1000
+}
+
+func contains(s []string, v string) bool {
+	for _, x := range s {
+		if x == v {
+			return true
+		}
+	}
+	return false
+}
+
+func (ix *Index) wayLine(wi int) ([][2]float64, float64) {
+	var line [][2]float64
+	var l float64
+	for k, n := range ix.D.Ways[wi].Nodes {
+		la, lo, ok := ix.D.Coord(n)
+		if !ok {
+			continue
+		}
+		if k > 0 && len(line) > 0 {
+			p := line[len(line)-1]
+			l += hav(p[1], p[0], la, lo)
+		}
+		line = append(line, [2]float64{lo, la})
+	}
+	return line, l
+}
+
+// OffNamedPenalty multiplies the length of ways the row does not name.
+const OffNamedPenalty = 4.0
+
+type item struct {
+	n int64
+	d float64
+}
+type pq []item
+
+func (p pq) Len() int           { return len(p) }
+func (p pq) Less(i, j int) bool { return p[i].d < p[j].d }
+func (p pq) Swap(i, j int)      { p[i], p[j] = p[j], p[i] }
+func (p *pq) Push(x any)        { *p = append(*p, x.(item)) }
+func (p *pq) Pop() any          { o := *p; x := o[len(o)-1]; *p = o[:len(o)-1]; return x }
+
+// route is Dijkstra inside the area, preferring the named ways. It returns
+// the node path, its real length and the length on named ways.
+func (ix *Index) route(src, dst []int64, named map[int]bool, area box) ([]int64, float64, float64) {
+	target := map[int64]bool{}
+	for _, t := range dst {
+		target[t] = true
+	}
+	type back struct {
+		n    int64
+		len  float64
+		name bool
+	}
+	dist := map[int64]float64{}
+	prev := map[int64]back{}
+	h := &pq{}
+	for _, s := range src {
+		dist[s] = 0
+		heap.Push(h, item{s, 0})
+	}
+	for h.Len() > 0 {
+		it := heap.Pop(h).(item)
+		if it.d > dist[it.n] {
+			continue
+		}
+		if target[it.n] {
+			path := []int64{it.n}
+			var l, ln float64
+			for {
+				b, ok := prev[path[len(path)-1]]
+				if !ok {
+					break
+				}
+				l += b.len
+				if b.name {
+					ln += b.len
+				}
+				path = append(path, b.n)
+			}
+			for i, j := 0, len(path)-1; i < j; i, j = i+1, j-1 {
+				path[i], path[j] = path[j], path[i]
+			}
+			return path, l, ln
+		}
+		for _, e := range ix.adj[it.n] {
+			la, lo, _ := ix.D.Coord(e.to)
+			if !area.empty() && !area.has(la, lo) {
+				continue
+			}
+			c := e.len
+			isNamed := named[int(e.way)]
+			if !isNamed {
+				c *= OffNamedPenalty
+			}
+			nd := it.d + c
+			if d, ok := dist[e.to]; !ok || nd < d {
+				dist[e.to] = nd
+				prev[e.to] = back{it.n, e.len, isNamed}
+				heap.Push(h, item{e.to, nd})
+			}
+		}
+	}
+	return nil, 0, 0
+}
+
+// Bounds is the box of all ways, the fallback area.
+func (ix *Index) Bounds() box {
+	b := emptyBox()
+	for _, wb := range ix.wayBox {
+		b = b.union(wb)
+	}
+	return b
+}
+
+var _ = sort.Ints
+
+// oneCluster reports whether all nodes lie within m metres of the first.
+func oneCluster(ix *Index, ns []int64, m float64) bool {
+	if len(ns) == 0 {
+		return true
+	}
+	la, lo, _ := ix.D.Coord(ns[0])
+	for _, n := range ns[1:] {
+		xl, xo, _ := ix.D.Coord(n)
+		if hav(la, lo, xl, xo) > m {
+			return false
+		}
+	}
+	return true
+}
