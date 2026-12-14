@@ -300,6 +300,23 @@ func (ix *Index) place(rt Route, land box) Result {
 		area = land
 	}
 	wideArea := emptyBox()
+	// road numbers ("St 2194", "S 201") are looked up between the postcode and
+	// the exits the row names, not only inside the postcode: the route runs
+	// on them from the exit
+	refArea := area
+	for _, e := range rt.Elements {
+		if e.Junction == "" {
+			continue
+		}
+		for _, n := range ix.junction(e, area.grow(15000)) {
+			if la, lo, ok := ix.D.Coord(n); ok {
+				p := emptyBox()
+				p.add(la, lo)
+				refArea = refArea.union(p)
+			}
+		}
+	}
+	refArea = refArea.grow(3000)
 	// resolve every element to a set of ways (or nodes for junctions)
 	type found struct {
 		ways   map[int]bool
@@ -333,7 +350,11 @@ func (ix *Index) place(rt Route, land box) Result {
 			}
 		} else {
 			for _, nm := range e.Names {
-				for _, wi := range ix.waysNamed(nm, area) {
+				a := area
+				if reRefL.MatchString(nm) {
+					a = refArea
+				}
+				for _, wi := range ix.waysNamed(nm, a) {
 					f.ways[wi] = true
 					named[wi] = true
 				}

@@ -348,3 +348,34 @@ r1 Tboundary=postal_code,postal_code=12345 Mw9@outer
 		t.Errorf("bridge name: %v", ws)
 	}
 }
+
+// "von A 9 (AS Münchberg-Nord) über St 2194 bis August-Horch-Straße 2, 95213
+// Münchberg": the St 2194 runs from the exit, outside the postcode area.
+func TestRefOutsidePostcode(t *testing.T) {
+	const opl = `n1 Thighway=motorway_junction,name=Münchberg-Nord x8.000 y53.100
+n2 x8.000 y53.030
+n3 x8.000 y53.000
+n4 x8.004 y53.000
+n5 x8.020 y53.100
+n6 x8.020 y53.000
+n7 Taddr:street=August-Horch-Straße,addr:housenumber=2,addr:postcode=12345 x8.0041 y53.0001
+n10 x7.99 y52.99
+n11 x8.02 y52.99
+n12 x8.02 y53.01
+w1 Thighway=secondary,ref=St%20%2194 Nn1,n2
+w4 Thighway=secondary,ref=St%20%2194 Nn2,n3
+w2 Thighway=residential,name=August-Horch-Straße Nn3,n4
+w3 Thighway=unclassified Nn1,n5,n6,n4
+w9 Tboundary=postal_code Nn10,n11,n12,n10
+r1 Tboundary=postal_code,postal_code=12345 Mw9@outer
+`
+	d, err := osm.Read(strings.NewReader(opl))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ix := NewIndex(d)
+	res := ix.Place(ParseRow("", "", "von A 9 (AS Münchberg-Nord) über St 2194 bis August-Horch-Straße 2, 12345 Münchberg")[0], ix.Bounds())
+	if res.Status != "matched" || strings.Contains(res.Reason, "named roads") {
+		t.Errorf("got %s %v %q", res.Status, res.KM, res.Reason)
+	}
+}
