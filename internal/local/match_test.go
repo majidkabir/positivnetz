@@ -219,3 +219,27 @@ r1 Tboundary=postal_code,postal_code=12345 Mw9@outer
 		t.Errorf("ambiguous end drawn: %s %v %q", res.Status, res.KM, res.Reason)
 	}
 }
+
+// An exit named with its motorway is found even 30 km from the postcode.
+func TestFarExitWithMotorway(t *testing.T) {
+	const opl = `n1 Thighway=motorway_junction,name=Zierenberg x8.000 y53.300
+n2 x8.000 y53.010
+n3 x8.004 y53.000
+n10 x7.99 y52.99
+n11 x8.02 y52.99
+n12 x8.02 y53.01
+w1 Thighway=primary,ref=B%20%251 Nn1,n2
+w2 Thighway=residential,name=Raiffeisenstraße Nn2,n3
+w9 Tboundary=postal_code Nn10,n11,n12,n10
+r1 Tboundary=postal_code,postal_code=12345 Mw9@outer
+`
+	d, err := osm.Read(strings.NewReader(opl))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ix := NewIndex(d)
+	res := ix.Place(ParseRow("B 251", "", "von AS Zierenberg (A 44) über B 251 bis Abzweig Raiffeisenstraße, 12345 Korbach")[0], ix.Bounds())
+	if res.Status == "unmatched" || res.Elements[0].Found != "junction" || res.KM < 30 {
+		t.Errorf("got %s %v %q %+v", res.Status, res.KM, res.Reason, res.Elements)
+	}
+}

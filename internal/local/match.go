@@ -276,6 +276,13 @@ func (ix *Index) Place(rt Route, land box) Result {
 			er.Found = "border"
 		} else if e.Junction != "" {
 			f.nodes = ix.junction(e, area.grow(15000))
+			if len(f.nodes) == 0 && e.Motorway != "" {
+				// "AS Zierenberg (A 44)" 30 km from the postcode: an exit
+				// named with its motorway is safe to look up in the whole Land
+				if ns := ix.junction(e, land); oneCluster(ix, ns, 3000) {
+					f.nodes = ns
+				}
+			}
 			if len(f.nodes) > 0 {
 				er.Found = "junction"
 			}
@@ -346,6 +353,16 @@ func (ix *Index) Place(rt Route, land box) Result {
 		kept = append(kept, f)
 	}
 	fs = kept
+	// "B 207 … über B 207": the same road twice in a row is one element
+	dedup := fs[:0:0]
+	for _, f := range fs {
+		if n := len(dedup); n > 0 && len(f.nodes) == 0 && f.el.HouseNo == "" && len(dedup[n-1].nodes) == 0 &&
+			dedup[n-1].el.HouseNo == "" && sameWays(f.ways, dedup[n-1].ways) {
+			continue
+		}
+		dedup = append(dedup, f)
+	}
+	fs = dedup
 	skipped := 0
 	for _, e := range res.Elements {
 		if e.Found == "skipped" {
@@ -584,6 +601,18 @@ func (ix *Index) Place(rt Route, land box) Result {
 		}
 	}
 	return res
+}
+
+func sameWays(a, b map[int]bool) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for k := range a {
+		if !b[k] {
+			return false
+		}
+	}
+	return true
 }
 
 // farEnd walks from m along the given ways to their farthest point, if m
