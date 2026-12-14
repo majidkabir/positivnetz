@@ -29,6 +29,9 @@ type Index struct {
 	// Net holds the points of the Positivnetz already placed (federal roads
 	// and other Länder sections), to find the missing start of a section.
 	Net map[[2]int64]bool
+	// Hint holds the ends of the neighbouring rows in the table: rows often
+	// chain ("Krieger Straße bis Abzweig Waldstraße", "Waldstraße bis …").
+	Hint map[[2]int64]bool
 	// Land is the name of the Land this index covers (for "LG" borders).
 	Land string
 }
@@ -677,7 +680,20 @@ func (ix *Index) AddNet(lines [][][2]float64) {
 // is already on the Positivnetz. It answers only if exactly one direction
 // reaches the network within 10 km; the path runs from there to m.
 func (ix *Index) toNetwork(m int64, own map[int]bool) ([]int64, float64, bool) {
-	if len(ix.Net) == 0 || len(own) == 0 {
+	if len(own) == 0 {
+		return nil, 0, false
+	}
+	// first try the neighbouring rows' ends, then the whole network
+	for _, set := range []map[[2]int64]bool{ix.Hint, ix.Net} {
+		if p, l, ok := ix.walkTo(m, own, set); ok {
+			return p, l, true
+		}
+	}
+	return nil, 0, false
+}
+
+func (ix *Index) walkTo(m int64, own map[int]bool, set map[[2]int64]bool) ([]int64, float64, bool) {
+	if len(set) == 0 {
 		return nil, 0, false
 	}
 	var hits [][]int64
@@ -698,7 +714,7 @@ func (ix *Index) toNetwork(m int64, own map[int]bool) ([]int64, float64, bool) {
 			if it.d > dist[it.n] || it.d > 10000 {
 				continue
 			}
-			if la, lo, ok := ix.D.Coord(it.n); ok && it.d >= 30 && ix.Net[NetKey(lo, la)] {
+			if la, lo, ok := ix.D.Coord(it.n); ok && it.d >= 30 && set[NetKey(lo, la)] {
 				found = it.n
 				break
 			}

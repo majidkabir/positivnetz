@@ -278,4 +278,9 @@ r1 Tboundary=postal_code,postal_code=12345 Mw9@outer
 	if res := ix.Place(rt, ix.Bounds()); res.Status != "unmatched" {
 		t.Errorf("ambiguous: %s", res.Status)
 	}
+	// the row before in the table ended at n3: that decides it
+	ix.Hint = map[[2]int64]bool{NetKey(8.010, 53.000): true}
+	if res := ix.Place(rt, ix.Bounds()); res.Status != "approx" || res.KM < 0.3 || res.KM > 0.4 {
+		t.Errorf("with hint: %s %v", res.Status, res.KM)
+	}
 }
