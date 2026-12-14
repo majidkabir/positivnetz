@@ -472,6 +472,12 @@ func (ix *Index) place(rt Route, land box) Result {
 		}
 		res.KM = math.Round(total/100) / 10
 		res.Status = "matched"
+		if total < 50 {
+			// "B 64 an Auffahrt A 33 AS Paderborn-Zentrum": a point, no line
+			res.Status, res.Lines, res.KM = "unmatched", nil, 0
+			res.Reason = "the text names a single point, not a stretch of road; nothing to draw"
+			return res
+		}
 		if fs[0].el.HouseNo != "" {
 			res.Status = "approx"
 			res.Reason = "whole street drawn; the house number limit is not applied"
