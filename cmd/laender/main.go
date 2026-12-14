@@ -112,12 +112,41 @@ func main() {
 			ix.AddNet(federalLines(filepath.Join(*federal, kind+".geojson")))
 		}
 	}
-	for i, p := range placed {
-		if p.res.Status == "unmatched" && (strings.Contains(p.res.Reason, "only one end") || strings.Contains(p.res.Reason, "same point")) {
+	ends := func(p placedRow) map[[2]int64]bool {
+		m := map[[2]int64]bool{}
+		for _, l := range p.res.Lines {
+			if len(l) > 0 {
+				m[local.NetKey(l[0][0], l[0][1])] = true
+				m[local.NetKey(l[len(l)-1][0], l[len(l)-1][1])] = true
+			}
+		}
+		return m
+	}
+	// a few rounds: a chain of rows resolves one after another
+	for round := 0; round < 4; round++ {
+		changed := false
+		for i, p := range placed {
+			if p.res.Status != "unmatched" || !(strings.Contains(p.res.Reason, "only one end") || strings.Contains(p.res.Reason, "same point")) {
+				continue
+			}
+			ix.Hint = map[[2]int64]bool{}
+			for _, j := range []int{i - 1, i + 1} {
+				if j >= 0 && j < len(placed) && placed[j].it.Table == p.it.Table {
+					for k := range ends(placed[j]) {
+						ix.Hint[k] = true
+					}
+				}
+			}
 			if res := ix.Place(p.rt, bounds); res.Status != "unmatched" {
 				placed[i].res = res
 				placed[i].it.Status, placed[i].it.Reason, placed[i].it.KM, placed[i].it.Elements = res.Status, res.Reason, res.KM, res.Elements
+				ix.AddNet(res.Lines)
+				changed = true
 			}
+		}
+		ix.Hint = nil
+		if !changed {
+			break
 		}
 	}
 	for _, p := range placed {
