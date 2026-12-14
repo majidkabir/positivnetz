@@ -100,3 +100,29 @@ w3 Thighway=tertiary,ref=K%20%3 Nn4,n9
 		t.Errorf("route = %+v %v", res.Lines, res.Reason)
 	}
 }
+
+// A row whose named street is a short stub while the route needs a long
+// unnamed road is not drawn: the line would be mostly a guess.
+func TestMostlyUnnamedNotDrawn(t *testing.T) {
+	const opl = `n1 Thighway=motorway_junction,name=Weststadt x8.000 y53.000
+n2 x8.000 y53.030
+n3 x8.001 y53.030
+n4 Taddr:street=Ziegelweg,addr:housenumber=1,addr:postcode=12345 x8.0011 y53.0301
+n10 x7.99 y52.99
+n11 x8.02 y52.99
+n12 x8.02 y53.04
+w1 Thighway=unclassified Nn1,n2
+w2 Thighway=residential,name=Ziegelweg Nn2,n3
+w9 Tboundary=postal_code Nn10,n11,n12,n10
+r1 Tboundary=postal_code,postal_code=12345 Mw9@outer
+`
+	d, err := osm.Read(strings.NewReader(opl))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ix := NewIndex(d)
+	res := ix.Place(ParseRow("", "", "von A 1 (AS Weststadt) bis Ziegelweg 1, 12345 Ziegelhausen")[0], ix.Bounds())
+	if res.Status != "unmatched" || res.Lines != nil || !strings.Contains(res.Reason, "not drawn") {
+		t.Errorf("got %s %q", res.Status, res.Reason)
+	}
+}
