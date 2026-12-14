@@ -3,6 +3,20 @@ const STATUS = { matched: "verortet", approx: "verortet, bitte prüfen", unmatch
 const TAB = { autobahn: "BAB", bundesstrasse: "B", laender: "Land" };
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
 
+// why a section is not placed, in a few groups (from the matcher's reason)
+const GROUNDS = [
+  ["Verordnungstext nennt nur ein Ende", /only one end/],
+  ["Anfang und Ende fallen zusammen", /same point/],
+  ["Name in OSM nicht gefunden", /places found|street not found|not found in OSM|no OSM junction|endpoint not found|no OSM motorway/],
+  ["Strecke in OSM unsicher", /named roads|km for ends|leaves|no connected OSM route/],
+];
+const groundOf = (s) => {
+  if (s.status !== "unmatched") return "";
+  const r = s.reason || "";
+  for (const [g, re] of GROUNDS) if (re.test(r)) return g;
+  return "Sonstiges";
+};
+
 function why(s) {
   if (s.status === "matched") return "";
   if (s.reason) return de(s.reason);
@@ -23,6 +37,8 @@ Promise.all(["autobahn", "bundesstrasse", "laender"].map((k) =>
   const groups = ["Bundesautobahnen", "Bundesstraßen", ...[...new Set(all.filter((s) => s.land).map((s) => s.land))].sort()];
   groups.forEach((g) => sel.append(new Option(g, g)));
   const groupOf = (s) => (s.kind === "autobahn" ? "Bundesautobahnen" : s.kind === "bundesstrasse" ? "Bundesstraßen" : s.land);
+  const gsel = document.getElementById("grund");
+  [...GROUNDS.map((g) => g[0]), "Sonstiges"].forEach((g) => gsel.append(new Option(g, g)));
   let status = "unmatched";
   const render = (f) => {
     if (f !== undefined) status = f;
@@ -31,6 +47,7 @@ Promise.all(["autobahn", "bundesstrasse", "laender"].map((k) =>
     for (const s of all) {
       if (sel.value && groupOf(s) !== sel.value) continue;
       if (f && s.status !== f) continue;
+      if (gsel.value && groundOf(s) !== gsel.value) continue;
       const tr = el("tr");
       const where = s.kind === "laender" ? `${s.land}, Tab. ${s.table} Z. ${s.row}` : `${TAB[s.kind]} Z. ${s.row}`;
       const road = s.road && s.road !== "Gemeindestraße" ? s.road : "";
@@ -52,5 +69,9 @@ Promise.all(["autobahn", "bundesstrasse", "laender"].map((k) =>
   };
   document.querySelectorAll("input[name=f]").forEach((i) => i.addEventListener("change", () => render(i.value)));
   sel.addEventListener("change", () => render());
+  gsel.addEventListener("change", () => {
+    if (gsel.value) document.querySelector("input[name=f][value=unmatched]").checked = true;
+    render(gsel.value ? "unmatched" : undefined);
+  });
   render("unmatched");
 });

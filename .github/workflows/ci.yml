@@ -20,6 +20,6 @@ jobs:
       - run: go run honnef.co/go/tools/cmd/staticcheck@latest ./...
       - run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
       - name: Route check (browser code)
-        run: node web/test/route.test.js
+        run: node web/test/route.test.js && node web/test/de.test.js
       - name: Generated data is up to date
         run: go run ./cmd/annex && git diff --exit-code -- data changes
