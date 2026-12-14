@@ -3,6 +3,8 @@ name: polys
 # files), so the weekly run does not need 16 downloads.
 on:
   workflow_dispatch:
+  push:
+    paths: [".github/workflows/polys.yml"]
 permissions:
   contents: write
 jobs:
