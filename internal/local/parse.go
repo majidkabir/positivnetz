@@ -236,9 +236,7 @@ func splitVonUeberBis(s string) (before, from string, via []string, to string, h
 		body = body[:i]
 	}
 	if i := indexTop(body, " über "); i >= 0 {
-		for _, v := range splitList(strings.ReplaceAll(body[i+6:], " über ", ", ")) {
-			via = append(via, v)
-		}
+		via = append(via, splitList(strings.ReplaceAll(body[i+6:], " über ", ", "))...)
 		body = body[:i]
 	}
 	from = strings.TrimSpace(strings.Trim(body, " ,"))
