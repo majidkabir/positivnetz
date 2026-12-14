@@ -37,13 +37,15 @@ func main() {
 		files[name] = &file{body: b, gz: z.Bytes(), ctype: ctype}
 	}
 	meta := map[string]any{}
+	fixes, fixSections := federalFixes(filepath.Join(*dataDir, "network", "laender"))
 	for _, kind := range []string{"autobahn", "bundesstrasse"} {
 		b, err := os.ReadFile(filepath.Join(*dataDir, "network", kind+".geojson"))
+		must(err)
+		b, err = mergeFeatures(b, fixes[kind])
 		must(err)
 		web, counts, info, err := forWeb(b)
 		must(err)
 		add("/data/"+kind+".geojson", "application/geo+json", web)
-		meta[kind] = counts
 		for k, v := range info {
 			meta[k] = v
 		}
@@ -51,8 +53,18 @@ func main() {
 		must(err)
 		add("/data/"+kind+"-report.md", "text/plain; charset=utf-8", r)
 		if sj, err := os.ReadFile(filepath.Join(*dataDir, "network", kind+"-sections.json")); err == nil {
+			sj, counts = mergeSections(sj, fixSections, counts)
 			add("/data/"+kind+"-sections.json", "application/json", sj)
 		}
+		meta[kind] = counts
+	}
+	// Länder lists: one layer and one list for all
+	if lb, ls, lc, err := laender(filepath.Join(*dataDir, "network", "laender")); err == nil && lb != nil {
+		web, _, _, err := forWeb(lb)
+		must(err)
+		add("/data/laender.geojson", "application/geo+json", web)
+		add("/data/laender-sections.json", "application/json", ls)
+		meta["laender"] = lc
 	}
 	chs, err := filepath.Glob(filepath.Join(*dataDir, "changes", "*.json"))
 	must(err)

@@ -1,0 +1,56 @@
+package local
+
+import (
+	"strings"
+	"testing"
+
+	"github.com/majidkabir/positivnetz/internal/osm"
+)
+
+// A 1 exit "Nordstadt" (n1) - link - Hafenstraße (n2-n3) - Kaistraße (n3-n4),
+// a parallel unnamed service road n2-n5-n4, and Kaistraße 5 near n4.
+const town = `n1 Thighway=motorway_junction,name=Nordstadt x8.000 y53.000
+n2 x8.002 y53.000
+n3 x8.004 y53.000
+n4 x8.004 y53.002
+n5 x8.003 y53.001
+n6 Taddr:street=Kaistraße,addr:housenumber=5,addr:postcode=12345 x8.0041 y53.0021
+n10 x7.99 y52.99
+n11 x8.02 y52.99
+n12 x8.02 y53.01
+w1 Thighway=motorway_link Nn1,n2
+w2 Thighway=secondary,name=Hafenstraße Nn2,n3
+w3 Thighway=residential,name=Kaistraße Nn3,n4
+w4 Thighway=service Nn2,n5,n4
+w9 Tboundary=postal_code Nn10,n11,n12,n10
+r1 Tboundary=postal_code,postal_code=12345 Mw9@outer
+`
+
+func TestPlaceRoute(t *testing.T) {
+	d, err := osm.Read(strings.NewReader(town))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ix := NewIndex(d)
+	rt := ParseRow("Gemeindestraße", "", "von A 1 (AS Nordstadt) über Hafenstraße bis Kaistraße 5, 12345 Hafenstadt")[0]
+	res := ix.Place(rt, ix.Bounds())
+	if res.Status != "matched" {
+		t.Fatalf("status %s: %s %+v", res.Status, res.Reason, res.Elements)
+	}
+	// the route follows the named streets, not the shorter service road
+	l := res.Lines[0]
+	if len(l) != 4 || l[2] != [2]float64{8.004, 53.000} {
+		t.Errorf("path = %v", l)
+	}
+	if res.Elements[len(res.Elements)-1].Found != "address" {
+		t.Errorf("house number not used: %+v", res.Elements)
+	}
+	whole := ix.Place(ParseRow("Kaistraße", "", "12345 Hafenstadt")[0], ix.Bounds())
+	if whole.Status != "matched" || len(whole.Lines) != 1 {
+		t.Errorf("whole street: %+v", whole)
+	}
+	miss := ix.Place(ParseRow("", "", "von Gibtsnichtweg bis Auchnichtstraße, 12345 Hafenstadt")[0], ix.Bounds())
+	if miss.Status != "unmatched" {
+		t.Errorf("unknown streets placed: %+v", miss)
+	}
+}

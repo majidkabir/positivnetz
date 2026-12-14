@@ -29,10 +29,19 @@ const DE_NOTES = [
   [/^road does not reach the (.+) border in OSM$/, "die Straße erreicht in OSM die Landesgrenze $1 nicht"],
   [/^road has no open end at the border$/, "kein offenes Straßenende an der Grenze"],
   [/^decided later$/, "nicht bestimmbar"],
+  [/^OSM route is (.+) km for ends (.+) km apart; not drawn$/, "die OSM-Strecke ist $1 km lang für Enden $2 km auseinander; daher nicht gezeichnet"],
+  [/^(\d+) of (\d+) places not found in OSM and left out$/, "$1 von $2 Orten in OSM nicht gefunden und ausgelassen"],
+  [/^only (\d+) of (\d+) places found in OSM$/, "nur $1 von $2 Orten in OSM gefunden"],
+  [/^only (\d+)% of the route is on the named roads$/, "nur $1 % der Strecke liegen auf den genannten Straßen"],
+  [/^start and end fall on the same point in OSM$/, "Anfang und Ende fallen in OSM auf denselben Punkt"],
+  [/^street not found in OSM in this area$/, "Straße in OSM in diesem Gebiet nicht gefunden"],
+  [/^whole street drawn; the house number limit is not applied$/, "ganze Straße gezeichnet; die Begrenzung auf die Hausnummer ist nicht umgesetzt"],
+  [/^no connected OSM route from "(.+)" to "(.+)"$/, "keine durchgehende OSM-Strecke von „$1“ bis „$2“"],
 ];
 
 function de(s) {
   if (!s) return s;
+  if (s.includes("; ") && !DE_NOTES.some(([re]) => re.test(s))) return s.split("; ").map(de).join("; ");
   const m = s.match(/^endpoint not found: "(.+)" \((.*)\)$/);
   if (m) return `Ende nicht gefunden: „${m[1]}“ (${de(m[2])})`;
   for (const [re, t] of DE_NOTES) if (re.test(s)) return dec(s.replace(re, t));

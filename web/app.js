@@ -1,8 +1,9 @@
 "use strict";
 // Lang-Lkw-Positivnetz map. All text from data is inserted with textContent.
 
-const KINDS = { autobahn: "Bundesautobahnen", bundesstrasse: "Bundesstraßen" };
+const KINDS = { autobahn: "Bundesautobahnen", bundesstrasse: "Bundesstraßen", laender: "Nachgeordnetes Netz der Länder" };
 const TABLE = { autobahn: "Tabelle Bundesautobahnen", bundesstrasse: "Tabelle Bundesstraßen" };
+const FOUND = { street: "Straße gefunden", junction: "Anschlussstelle gefunden", address: "Hausnummer gefunden", skipped: "in OSM nicht gefunden, ausgelassen" };
 const LAW = "https://www.gesetze-im-internet.de/lkw_berlstvausnv/anlage.html";
 const METHOD = {
   junction: "Anschlussstelle/Knoten nach Name",
@@ -64,6 +65,7 @@ const data = {};
 
 async function load() {
   const meta = await (await fetch("data/meta.json")).json();
+  data.meta = meta;
   document.getElementById("stand").textContent =
     `Verordnung: ${meta.source || "?"} · OpenStreetMap-Stand: ${meta.osm_date || "?"}`;
   if (meta.imprint_url && /^https?:\/\//.test(meta.imprint_url)) {
@@ -72,14 +74,19 @@ async function load() {
   if (meta.legal_url && /^https?:\/\//.test(meta.legal_url)) {
     document.querySelector("footer").append(" · ", el("a", "Datenschutz", { href: meta.legal_url }));
   }
-  const unplaced = (meta.autobahn?.unmatched || 0) + (meta.bundesstrasse?.unmatched || 0);
+  let unplaced = (meta.autobahn?.unmatched || 0) + (meta.bundesstrasse?.unmatched || 0);
+  for (const c of Object.values(meta.laender || {})) unplaced += c.unmatched || 0;
   const up = document.getElementById("unplaced");
   up.append(`${unplaced} Abschnitte sind noch nicht verortet, meist weil ein Ende eine Straßenadresse ist. `);
   up.append(el("a", "Liste aller Abschnitte", { href: "abschnitte.html" }));
   const roads = new Set();
   for (const kind of Object.keys(KINDS)) {
-    data[kind] = await (await fetch(`data/${kind}.geojson`)).json();
-    data[kind].features.forEach((f) => roads.add(f.properties.road));
+    const r = await fetch(`data/${kind}.geojson`);
+    data[kind] = r.ok ? await r.json() : { type: "FeatureCollection", features: [] };
+    data[kind].features.forEach((f) => {
+      const road = f.properties.road;
+      if (/^(A|B|L|K|S|St) \d/.test(road || "")) roads.add(road);
+    });
   }
   const dl = document.getElementById("roads");
   [...roads].sort(roadOrder).forEach((r) => dl.append(el("option", null, { value: r })));
@@ -106,7 +113,7 @@ ready.then(() => {
       layout: { "line-cap": "round", "line-join": "round" },
       paint: {
         "line-color": ["match", ["get", "status"], "matched", "#1f7a4a", "#d98a00"],
-        "line-width": ["interpolate", ["linear"], ["zoom"], 5, kind === "autobahn" ? 2 : 2.4, 12, 6],
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, kind === "autobahn" ? 2 : kind === "laender" ? 1.6 : 2.4, 12, 6],
       },
     });
     map.on("click", kind, (e) => show(kind, e.features[0]));
@@ -143,8 +150,13 @@ ready.then(() => {
 });
 
 function zoomRoad(road) {
-  const feats = [];
+  let feats = [];
   for (const kind of Object.keys(KINDS)) feats.push(...data[kind].features.filter((f) => f.properties.road === road));
+  if (!feats.length && road.length >= 3) {
+    // a street or place name: search the section texts
+    const q = road.toLowerCase();
+    for (const kind of Object.keys(KINDS)) feats.push(...data[kind].features.filter((f) => (f.properties.text || "").toLowerCase().includes(q)));
+  }
   if (!feats.length) return;
   map.getSource("sel").setData({ type: "FeatureCollection", features: feats });
   const b = new maplibregl.LngLatBounds();
@@ -156,9 +168,41 @@ function coords(g) {
   return g.type === "LineString" ? g.coordinates : g.coordinates.flat();
 }
 
+function showLand(f) {
+  const p = f.properties;
+  const els = typeof p.elements === "string" ? JSON.parse(p.elements) : p.elements || [];
+  const d = document.getElementById("detail");
+  d.replaceChildren();
+  d.hidden = false;
+  d.append(el("h3", p.road && p.road !== "Gemeindestraße" ? p.road : (p.text || "").split(",")[0]));
+  d.append(el("div", `Nachgeordnetes Streckennetz ${p.land}${p.one_way ? " · nur in angegebener Fahrtrichtung" : ""}`, { class: "muted" }));
+  d.append(el("blockquote", p.text));
+  const dl = el("dl");
+  const row = (k, v) => { dl.append(el("dt", k)); const dd = el("dd"); dd.append(v); dl.append(dd); };
+  const src = el("span");
+  src.append(`Anlage zu § 2 Abs. 1, Tabelle ${p.table}, Zeile ${p.row} (${(data.meta || {}).source || ""}) – `, el("a", "Verordnungstext", { href: LAW, rel: "noopener" }));
+  row("Quelle", src);
+  row("Länge", p.km ? `${dec(p.km)} km (OSM)` : "–");
+  const ul = el("ul", null, { class: "els" });
+  for (const e of els) {
+    const li = el("li", e.text);
+    li.append(el("span", ` – ${FOUND[e.found] || e.found}`, { class: e.found === "skipped" ? "note" : "muted" }));
+    ul.append(li);
+  }
+  row("Orte", ul);
+  d.append(dl);
+  if (p.reason) d.append(el("p", "Hinweis: " + de(p.reason), { class: "note" }));
+  if (p.status !== "matched") d.append(el("p", "Nicht alle Orte des Textes wurden gefunden. Bitte mit dem Verordnungstext abgleichen.", { class: "note" }));
+  map.getSource("sel").setData({ type: "FeatureCollection", features: [f] });
+  d.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
 function show(kind, hit) {
   // use the source feature: rendered features cannot be passed back to setData
   const f = data[kind].features.find((x) => x.properties.id === hit.properties.id) || hit;
+  if (kind === "laender" || f.properties.placed_by) {
+    if (kind === "laender") return showLand(f);
+  }
   const p = f.properties;
   const points = typeof p.points === "string" ? JSON.parse(p.points) : p.points;
   if (typeof p.restrictions === "string") p.restrictions = JSON.parse(p.restrictions);
@@ -166,7 +210,7 @@ function show(kind, hit) {
   d.replaceChildren();
   d.hidden = false;
   d.append(el("h3", p.road));
-  d.append(el("div", `${KINDS[kind]} · Abschnitt ${p.segment}`, { class: "muted" }));
+  d.append(el("div", `${KINDS[kind]} · Abschnitt ${p.segment || 1}${p.placed_by ? " · über das Straßennetz gesetzt" : ""}`, { class: "muted" }));
   const q = el("blockquote", p.text);
   d.append(q);
   const dl = el("dl");

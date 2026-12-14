@@ -49,13 +49,25 @@ var reSections = regexp.MustCompile(`;\s*(?:[Vv]on\s)|\s+sowie\s+(?:von\s)?`)
 // the Hamburg house-number cell (may be empty), text the section column.
 func ParseRow(road, houseNo, text string) []Route {
 	parts := reSections.Split(text, -1)
+	// "S, PLZ Ort, von A bis B, von C bis D": two sections of the same street
+	if len(parts) == 1 && strings.Count(text, " bis ") >= 2 && strings.Contains(text, ", von ") {
+		i := strings.Index(text, "von ")
+		subject := text[:i]
+		parts = nil
+		for k, p := range strings.Split(text[i:], ", von ") {
+			if k > 0 {
+				p = "von " + p
+			}
+			parts = append(parts, subject+p)
+		}
+	}
 	var out []Route
 	for i, p := range parts {
 		p = strings.TrimSpace(p)
 		if p == "" {
 			continue
 		}
-		if i > 0 && !strings.HasPrefix(p, "von ") {
+		if i > 0 && !strings.Contains(p, "von ") {
 			p = "von " + p
 		}
 		r := parseOne(road, houseNo, p)
