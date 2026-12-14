@@ -185,3 +185,37 @@ w4 Thighway=primary Nn2,n5
 		t.Errorf("zero-length section counted as placed: %+v", same)
 	}
 }
+
+// "Krieger Straße bis Abzweig Waldstraße": only the end is given. A street
+// that stops at the junction is drawn from its far end.
+func TestOneEnded(t *testing.T) {
+	const opl = `n1 x8.000 y53.000
+n2 x8.005 y53.000
+n3 x8.010 y53.000
+n4 x8.010 y53.005
+n5 x8.010 y52.995
+n6 x8.015 y53.000
+n10 x7.99 y52.99
+n11 x8.02 y52.99
+n12 x8.02 y53.01
+w1 Thighway=residential,name=Krieger%20%Straße Nn1,n2,n3
+w2 Thighway=residential,name=Waldstraße Nn4,n3,n5
+w3 Thighway=residential,name=Ringstraße Nn2,n6
+w9 Tboundary=postal_code Nn10,n11,n12,n10
+r1 Tboundary=postal_code,postal_code=12345 Mw9@outer
+`
+	d, err := osm.Read(strings.NewReader(opl))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ix := NewIndex(d)
+	res := ix.Place(ParseRow("Gemeindestraße", "", "Krieger Straße bis Abzweig Waldstraße, 12345 Köln")[0], ix.Bounds())
+	if res.Status != "approx" || res.KM < 0.6 || res.KM > 0.7 || !strings.Contains(res.Reason, "far end") {
+		t.Errorf("one-ended: %s %v %q", res.Status, res.KM, res.Reason)
+	}
+	// Krieger Straße goes on past Ringstraße: the start is not known
+	res = ix.Place(ParseRow("Gemeindestraße", "", "Krieger Straße bis Abzweig Ringstraße, 12345 Köln")[0], ix.Bounds())
+	if res.Status != "unmatched" {
+		t.Errorf("ambiguous end drawn: %s %v %q", res.Status, res.KM, res.Reason)
+	}
+}
