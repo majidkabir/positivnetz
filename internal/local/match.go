@@ -24,6 +24,8 @@ type Index struct {
 	places  map[string][]osm.Place   // normalised name -> places
 	jByName map[string][]int64       // normalised junction core -> nodes
 	pois    []osm.Place              // rest areas, services, fuel stations
+	// Land is the name of the Land this index covers (for "LG" borders).
+	Land string
 }
 
 type edge struct {
@@ -214,16 +216,20 @@ func (ix *Index) Place(rt Route, land box) Result {
 	}
 	// resolve every element to a set of ways (or nodes for junctions)
 	type found struct {
-		ways  map[int]bool
-		nodes []int64
-		el    Element
+		ways   map[int]bool
+		nodes  []int64
+		el     Element
+		border string
 	}
 	var fs []found
 	named := map[int]bool{}
 	for _, e := range rt.Elements {
 		er := ElementResult{Text: e.Text}
 		f := found{ways: map[int]bool{}, el: e}
-		if e.Junction != "" {
+		if e.Border != "" {
+			f.border = e.Border
+			er.Found = "border"
+		} else if e.Junction != "" {
 			f.nodes = ix.junction(e, area.grow(15000))
 			if len(f.nodes) > 0 {
 				er.Found = "junction"
@@ -237,6 +243,11 @@ func (ix *Index) Place(rt Route, land box) Result {
 			}
 			if len(f.ways) > 0 {
 				er.Found = "street"
+			} else if ix.isPlace(e.Names, area) {
+				// a town or district named on the way: no stop of its own
+				er.Found = "place"
+				res.Elements = append(res.Elements, er)
+				continue
 			}
 		}
 		if er.Found == "" {
@@ -248,6 +259,34 @@ func (ix *Index) Place(rt Route, land box) Result {
 		res.Elements = append(res.Elements, er)
 		fs = append(fs, f)
 	}
+	// a Land border: where the neighbouring element's road crosses it
+	for i := range fs {
+		if fs[i].border == "" {
+			continue
+		}
+		var next map[int]bool
+		if i+1 < len(fs) && len(fs[i+1].ways) > 0 {
+			next = fs[i+1].ways
+		} else if i > 0 && len(fs[i-1].ways) > 0 {
+			next = fs[i-1].ways
+		}
+		fs[i].nodes = ix.borderNodes(fs[i].border, next)
+		if len(fs[i].nodes) == 0 {
+			for k := range res.Elements {
+				if res.Elements[k].Text == fs[i].el.Text && res.Elements[k].Found == "border" {
+					res.Elements[k].Found, res.Elements[k].Note = "skipped", "Land border not found on the named road"
+				}
+			}
+		}
+	}
+	var kept []found
+	for _, f := range fs {
+		if f.border != "" && len(f.nodes) == 0 {
+			continue
+		}
+		kept = append(kept, f)
+	}
+	fs = kept
 	skipped := 0
 	for _, e := range res.Elements {
 		if e.Found == "skipped" {
@@ -299,6 +338,15 @@ func (ix *Index) Place(rt Route, land box) Result {
 	}
 	searchArea := area.grow(3000)
 	cur := nodesOf(fs[0], nil)
+	if fs[0].el.HouseNo != "" && len(fs[0].nodes) == 0 {
+		// "von Große Rampe 10 bis L 22": start at the address
+		if n, exact, ok := ix.addressNode(fs[0], rt.PLZ); ok {
+			cur = []int64{n}
+			ix.markAddress(&res, fs[0].el.Text, exact)
+		} else {
+			ix.markNote(&res, fs[0].el.Text, "house number not found; section starts where the street is left")
+		}
+	}
 	var path []int64
 	var total, onNamed float64
 	for i := 1; i < len(fs); i++ {
@@ -316,11 +364,11 @@ func (ix *Index) Place(rt Route, land box) Result {
 		var targets []int64
 		last := i == len(fs)-1
 		if last && fs[i].el.HouseNo != "" {
-			if n, ok := ix.addressNode(fs[i], rt.PLZ); ok {
+			if n, exact, ok := ix.addressNode(fs[i], rt.PLZ); ok {
 				targets = []int64{n}
-				res.Elements[len(res.Elements)-1].Found = "address"
+				ix.markAddress(&res, fs[i].el.Text, exact)
 			} else {
-				res.Elements[len(res.Elements)-1].Note = "house number not found; section ends where the street is reached"
+				ix.markNote(&res, fs[i].el.Text, "house number not found; section ends where the street is reached")
 			}
 		}
 		if targets == nil {
@@ -357,7 +405,7 @@ func (ix *Index) Place(rt Route, land box) Result {
 		res.Reason = fmt.Sprintf("%d of %d places not found in OSM and left out", skipped, len(rt.Elements))
 	}
 	for _, e := range res.Elements {
-		if strings.HasPrefix(e.Note, "house number not found") {
+		if strings.HasPrefix(e.Note, "house number not found") || strings.HasPrefix(e.Note, "nearest house number") {
 			res.Status = "approx"
 		}
 	}
@@ -458,28 +506,37 @@ func (ix *Index) junction(e Element, near box) []int64 {
 }
 
 // addressNode finds the graph node on the element's ways nearest to the
-// address "street number".
+// address "street number". If that number is not in OSM, the nearest
+// number on the same street (within 20) is used and exact is false.
 func (ix *Index) addressNode(f struct {
-	ways  map[int]bool
-	nodes []int64
-	el    Element
-}, plz []string) (int64, bool) {
-	hn := strings.ToLower(strings.Fields(strings.NewReplacer("–", " ", "-", " ", "/", " ").Replace(f.el.HouseNo) + " ")[0])
+	ways   map[int]bool
+	nodes  []int64
+	el     Element
+	border string
+}, plz []string) (node int64, exact bool, ok bool) {
+	want := leadingNumber(f.el.HouseNo)
 	var best osm.Address
-	found := false
+	bestDiff := 21
 	for _, nm := range f.el.Names {
 		for _, a := range ix.addrBy[StreetKey(nm)] {
-			if strings.ToLower(strings.ReplaceAll(a.HouseNo, " ", "")) != hn {
-				continue
-			}
 			if len(plz) > 0 && a.Postcode != "" && !contains(plz, a.Postcode) {
 				continue
 			}
-			best, found = a, true
+			n := leadingNumber(a.HouseNo)
+			if n < 0 || want < 0 {
+				continue
+			}
+			d := n - want
+			if d < 0 {
+				d = -d
+			}
+			if d < bestDiff || d == bestDiff && strings.EqualFold(a.HouseNo, f.el.HouseNo) {
+				best, bestDiff = a, d
+			}
 		}
 	}
-	if !found {
-		return 0, false
+	if bestDiff > 20 {
+		return 0, false, false
 	}
 	bn, bd := int64(0), math.Inf(1)
 	for wi := range f.ways {
@@ -490,7 +547,22 @@ func (ix *Index) addressNode(f struct {
 			}
 		}
 	}
-	return bn, bn != 0 && bd < 1000
+	return bn, bestDiff == 0, bn != 0 && bd < 1000
+}
+
+// leadingNumber reads "12a", "5–7", "32/34" as 12, 5, 32 (-1 if none).
+func leadingNumber(s string) int {
+	n, seen := 0, false
+	for _, r := range strings.TrimSpace(s) {
+		if r < '0' || r > '9' {
+			break
+		}
+		n, seen = n*10+int(r-'0'), true
+	}
+	if !seen {
+		return -1
+	}
+	return n
 }
 
 func contains(s []string, v string) bool {
@@ -622,4 +694,93 @@ func oneCluster(ix *Index, ns []int64, m float64) bool {
 		}
 	}
 	return true
+}
+
+// isPlace reports whether a name is a town, village or district near the area.
+func (ix *Index) isPlace(names []string, area box) bool {
+	near := area.grow(10000)
+	for _, n := range names {
+		for _, p := range ix.places[StreetKey(n)] {
+			if near.empty() || near.has(p.Lat, p.Lon) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+var landNames = []string{"Baden-Württemberg", "Bayern", "Berlin", "Brandenburg", "Bremen", "Hamburg", "Hessen",
+	"Mecklenburg-Vorpommern", "Niedersachsen", "Nordrhein-Westfalen", "Rheinland-Pfalz", "Saarland", "Sachsen-Anhalt",
+	"Sachsen", "Schleswig-Holstein", "Thüringen"}
+
+// borderNodes are nodes of the given ways within 300 m of the border
+// between this Land and the one named in text ("Nordrhein-Westfalen",
+// "Bayern/Thüringen").
+func (ix *Index) borderNodes(text string, ways map[int]bool) []int64 {
+	var other []string
+	t := strings.ReplaceAll(text, "Baden Württemberg", "Baden-Württemberg")
+	for _, l := range landNames {
+		if strings.Contains(t, l) && l != ix.Land && !(l == "Sachsen" && strings.Contains(t, "Sachsen-Anhalt") && strings.Count(t, "Sachsen") == 1) {
+			other = append(other, l)
+			t = strings.Replace(t, l, "", 1)
+		}
+	}
+	if len(other) == 0 || len(ways) == 0 {
+		return nil
+	}
+	mine := map[int64]bool{}
+	for _, w := range ix.D.Boundaries[ix.Land] {
+		mine[w] = true
+	}
+	type pt struct{ la, lo float64 }
+	var border []pt
+	for _, o := range other {
+		for _, w := range ix.D.Boundaries[o] {
+			if !mine[w] {
+				continue
+			}
+			for _, n := range ix.D.BoundaryWays[w] {
+				if la, lo, ok := ix.D.Coord(n); ok {
+					border = append(border, pt{la, lo})
+				}
+			}
+		}
+	}
+	var out []int64
+	for wi := range ways {
+		for _, n := range ix.D.Ways[wi].Nodes {
+			la, lo, ok := ix.D.Coord(n)
+			if !ok {
+				continue
+			}
+			for _, b := range border {
+				if math.Abs(b.la-la) < 0.004 && math.Abs(b.lo-lo) < 0.006 && hav(la, lo, b.la, b.lo) < 300 {
+					out = append(out, n)
+					break
+				}
+			}
+		}
+	}
+	return out
+}
+
+func (ix *Index) markAddress(res *Result, text string, exact bool) {
+	for k := range res.Elements {
+		if res.Elements[k].Text == text {
+			res.Elements[k].Found = "address"
+			if !exact {
+				res.Elements[k].Note = "nearest house number in OSM used"
+			}
+			return
+		}
+	}
+}
+
+func (ix *Index) markNote(res *Result, text, note string) {
+	for k := range res.Elements {
+		if res.Elements[k].Text == text {
+			res.Elements[k].Note = note
+			return
+		}
+	}
 }

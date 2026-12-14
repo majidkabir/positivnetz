@@ -22,6 +22,7 @@ type Element struct {
 	Text     string   `json:"text"`
 	Names    []string `json:"names,omitempty"` // street names or road refs, any may match
 	Junction string   `json:"junction,omitempty"`
+	Border   string   `json:"border,omitempty"`   // "LG Nordrhein-Westfalen": the Land border
 	Motorway string   `json:"motorway,omitempty"` // road of the junction, e.g. "A 7"
 	HouseNo  string   `json:"house_no,omitempty"`
 	Role     string   `json:"role"` // from, via, to, along
@@ -33,11 +34,14 @@ var (
 	reRefL     = regexp.MustCompile(`^(?:A|B|L|K|S|St|[A-ZÄÖÜ]{2,3}s?)\s?\d+[a-z]?$`)
 	reRefFind  = regexp.MustCompile(`\b(?:BAB\s|A\s?|B\s?|L\s?|K\s?|St\s|S\s)\d+[a-z]?\b`)
 	reAS       = regexp.MustCompile(`(?:(A\s?\d+)[,\s]*(?:an\s+)?\(?\s*)?\b(?:AS|Ausfahrt|Anschlussstelle)\s+(?:\d+[a-z]?\s*,?\s*)?([^()\[\],;]+?)\s*(?:\[\d+[a-z]?\]|\(\d+[a-z]?\))?\s*(?:\((?:A|BAB)\s?\d+\))?\s*(?:\)|,|;|$|\s+(?:bis|über|in|von|nach|zur?|weiter|Richtung|auf|A\s?\d+)\b)`)
-	reDistrict = regexp.MustCompile(`\s*\([^()]*(?:Kreis|Bezirk|Landkreis|Stadtteil|Ortsteil)[^()]*\)`)
+	reDistrict = regexp.MustCompile(`\s*\([^()]*(?:Kreis|Bezirk|Landkreis|Stadtteil|Ortsteil|Städteregion|Regionalverband|Region)[^()]*\)`)
 	reRichtung = regexp.MustCompile(`\s*\bRichtung\b.*$`)
 	reHouse    = regexp.MustCompile(`^(.*?\S)\s+(\d+\s?[a-z]?(?:\s*[–-]\s*\d+\s?[a-z]?)?)$`)
 	reNoise    = regexp.MustCompile(`(?i)^(?:(?:links|rechts|geradeaus)\s+(?:abbiegen\s+)?(?:auf|in)(?:\s+die)?|weiter(?:\s+(?:auf|in|bis|über))?|abbiegen\s+(?:auf|in)|abzweig(?:ung)?(?:\s+auf)?|einmündung|übergang(?:\s+(?:auf|zur?|in))?|anschluss(?:\s+an)?|auffahrt|ausfahrt|abfahrt(?:\s+auf)?|kreisverkehr|kreisel|kreuzung(?:\s+mit)?|zufahrt(?:\s+grundstück)?|grundstück|richtung|in|auf|nach|zur?|die|der|den|dem|ab|hausnummer|nr\.)\s+`)
 	reAPlain   = regexp.MustCompile(`^(A\s?\d+)\s*\(([^()]+)\)$`)
+	reKVInstr  = regexp.MustCompile(`(?i)(?:\b(?:im|am|in den|über den)\s+)?(?:kreisverkehr|kreisel|kvp)\s*(?:\(?\s*(?:erste|zweite|dritte|vierte|1\.|2\.|3\.|4\.)\s+ausfahrt\)?)|(?:erste|zweite|dritte|vierte)\s+ausfahrt\b`)
+	reAKAD     = regexp.MustCompile(`^(?:(?:A|BAB)\s?\d+\s*,?\s*)?\(?(?:AK|AD)\s+([^()\[\],;]+?)\s*(?:\((?:Ausfahrt|Einfahrt|AS)[^()]*\))?\)?$`)
+	reASNoName = regexp.MustCompile(`^(?:A\s?\d+\s*)?AS\s+\d+[a-z]?\s*\(([^()]+)\)$`)
 	reKreisel  = regexp.MustCompile(`(?i)^(?:kreisverkehrsplatz|kreisverkehr|kreisel|kreuzung)\b`)
 	reDropAll  = regexp.MustCompile(`(?i)\b(?:nur\s+(?:in\s+)?(?:beschriebener|angegebener|der angegebenen)\s+fahrtrichtung|im falle einer sperrung.*|kreis\s+[\wäöüß-]+|nebenstrecke)\b`)
 )
@@ -322,6 +326,24 @@ func elem(s, role string) Element {
 	e := Element{Text: s, Role: role}
 	x := strings.TrimSpace(strings.ReplaceAll(s, "BAB ", "A "))
 	x = strings.TrimSpace(reRichtung.ReplaceAllString(x, ""))
+	x = strings.TrimSpace(reKVInstr.ReplaceAllString(x, ""))
+	// "AK Böblingen-Hulb (Ausfahrt 24)", "AD Hockenheim": junctions too
+	if m := reAKAD.FindStringSubmatch(x); m != nil {
+		e.Junction = strings.TrimSpace(m[1])
+		if r := reRefFind.FindString(x); r != "" && strings.HasPrefix(normRef(r), "A ") {
+			e.Motorway = normRef(r)
+		}
+		return e
+	}
+	// "AS 49 (Rastatt-Nord)"
+	if m := reASNoName.FindStringSubmatch(x); m != nil {
+		e.Junction = strings.TrimSpace(m[1])
+		return e
+	}
+	if strings.HasPrefix(x, "LG ") {
+		e.Border = strings.TrimSpace(strings.TrimPrefix(x, "LG "))
+		return e
+	}
 	if m := reAS.FindStringSubmatch(x + ","); m != nil && !reRefL.MatchString(strings.TrimSpace(m[2])) {
 		e.Junction = strings.TrimSpace(strings.TrimRight(m[2], " ,"))
 		if m[1] != "" {
@@ -412,7 +434,7 @@ func dropEmpty(es []Element) []Element {
 			}
 		}
 		e.Names = names
-		if e.Junction != "" || len(e.Names) > 0 {
+		if e.Junction != "" || e.Border != "" || len(e.Names) > 0 {
 			out = append(out, e)
 		}
 	}
@@ -425,6 +447,9 @@ func dropEmpty(es []Element) []Element {
 	return out
 }
 
-var noiseWord = map[string]bool{"abzweig": true, "anschluss": true, "einmündung": true, "übergang": true,
+var noiseWord = map[string]bool{"rechts": true, "links": true, "weiter": true, "gerade": true, "geradeaus": true,
+	"kvp": true, "wendehammer": true, "gemeindeverbindungsstraße": true, "gemeindestraße": true, "ortsdurchfahrt": true,
+	"erste ausfahrt": true, "zweite ausfahrt": true, "dritte ausfahrt": true, "vierte ausfahrt": true,
+	"abzweig": true, "anschluss": true, "einmündung": true, "übergang": true,
 	"kreisverkehr": true, "kreisverkehrsplatz": true, "kreisel": true, "auffahrt": true, "ausfahrt": true,
 	"abfahrt": true, "zufahrt": true, "kreuzung": true, "ausbauende": true, "zubringer": true, "nebenstrecke": true}

@@ -3,7 +3,8 @@
 
 const KINDS = { autobahn: "Bundesautobahnen", bundesstrasse: "Bundesstraßen", laender: "Nachgeordnetes Netz der Länder" };
 const TABLE = { autobahn: "Tabelle Bundesautobahnen", bundesstrasse: "Tabelle Bundesstraßen" };
-const FOUND = { street: "Straße gefunden", junction: "Anschlussstelle gefunden", address: "Hausnummer gefunden", skipped: "in OSM nicht gefunden, ausgelassen" };
+const FOUND = { street: "Straße gefunden", junction: "Anschlussstelle gefunden", address: "Hausnummer gefunden",
+  border: "Landesgrenze gefunden", place: "Ortsangabe", skipped: "in OSM nicht gefunden, ausgelassen" };
 const LAW = "https://www.gesetze-im-internet.de/lkw_berlstvausnv/anlage.html";
 const METHOD = {
   junction: "Anschlussstelle/Knoten nach Name",
@@ -234,7 +235,7 @@ function showLand(f) {
   const ul = el("ul", null, { class: "els" });
   for (const e of els) {
     const li = el("li", e.text);
-    li.append(el("span", ` – ${FOUND[e.found] || e.found}`, { class: e.found === "skipped" ? "note" : "muted" }));
+    li.append(el("span", ` – ${FOUND[e.found] || e.found}${e.note && e.found !== "skipped" ? ` (${de(e.note)})` : ""}`, { class: e.found === "skipped" ? "note" : "muted" }));
     ul.append(li);
   }
   row("Orte", ul);

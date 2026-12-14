@@ -49,6 +49,7 @@ func main() {
 	d, err := osm.Read(rs...)
 	must(err)
 	ix := local.NewIndex(d)
+	ix.Land = *land
 	bounds := ix.Bounds()
 	log.Printf("%s: %d ways, %d addresses, %d postcodes, %d places", *land, len(d.Ways), len(d.Addresses), len(d.Postcodes), len(d.Places))
 
