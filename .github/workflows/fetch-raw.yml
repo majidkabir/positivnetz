@@ -72,6 +72,20 @@ jobs:
           osmium extract -b 5.5,50.6,15.5,55.2 minor.osm.pbf -o out/osm/minor-north.osm.pbf --overwrite
           osmium extract -b 5.5,47.2,15.5,50.6 minor.osm.pbf -o out/osm/minor-south.osm.pbf --overwrite
           ls -la out/osm
+      - name: Detail sample (two small Länder, for developing the Länder matcher)
+        run: |
+          set -euo pipefail
+          mkdir -p out/detail
+          for land in saarland bremen; do
+            curl -fsSL -o "$land.osm.pbf" "https://download.geofabrik.de/europe/germany/$land-latest.osm.pbf"
+            curl -fsSL -o "out/detail/$land.poly" "https://download.geofabrik.de/europe/germany/$land.poly"
+            osmium tags-filter "$land.osm.pbf" \
+              w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary,secondary_link,tertiary,tertiary_link,unclassified,residential,living_street,service,road,construction \
+              nwr/addr:housenumber n/place r/boundary=postal_code r/admin_level=2,4,6,8 \
+              n/highway=motorway_junction nwr/highway=services,rest_area nwr/amenity=fuel \
+              -o "out/detail/$land.osm.pbf" --overwrite
+          done
+          ls -la out/detail
       - name: Store on raw branch
         run: |
           set -euo pipefail
