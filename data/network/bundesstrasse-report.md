@@ -1,6 +1,6 @@
 # Bundesstraße sections on OpenStreetMap
 
-Regulation: BGBl. 2026 I Nr. 345, S. 3 – 105. OSM data: 2026-12-12.
+Regulation: BGBl. 2026 I Nr. 345, S. 3 – 105. OSM data: 2026-12-13.
 
 | status | segments |
 |---|---:|

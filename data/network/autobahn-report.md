@@ -1,12 +1,12 @@
 # Autobahn sections on OpenStreetMap
 
-Regulation: BGBl. 2026 I Nr. 345, S. 3 – 105. OSM data: 2026-12-12.
+Regulation: BGBl. 2026 I Nr. 345, S. 3 – 105. OSM data: 2026-12-13.
 
 | status | segments |
 |---|---:|
 | matched (each end at a named junction, a road crossing, a state border or the national border) | 104 |
-| approx (an end was placed by a rule, see notes) | 11 |
-| unmatched (not placed) | 14 |
+| approx (an end was placed by a rule, see notes) | 13 |
+| unmatched (not placed) | 12 |
 
 Nothing here is guessed silently: every end says how it was placed. Check `approx` rows before relying on them.
 
@@ -18,16 +18,14 @@ Nothing here is guessed silently: every end says how it was placed. Check `appro
 | A 21 (Z. 19) | AD Bargteheide bis AS Preetz | 0.0 | junction | none: no OSM junction or crossing found | endpoint not found: "AS Preetz" (no OSM junction or crossing found) |
 | A 33 (Z. 29) | AS Osnabrück-Schinkel bis AK Wünneberg-Haaren | 0.0 | none: no OSM junction or crossing found | none: no OSM junction or crossing found | endpoint not found: "AS Osnabrück-Schinkel" (no OSM junction or crossing found) |
 | A 43 (Z. 36) | AK Wuppertal-Nord bis Anschluss B 51a | 0.0 | junction | none: no OSM junction or crossing found | endpoint not found: "Anschluss B 51a" (no OSM junction or crossing found) |
-| A 72 (Z. 54) | AD Bayerisches Vogtland bis AS Espenhain-Nord | 0.0 | junction | none: no OSM junction or crossing found | endpoint not found: "AS Espenhain-Nord" (no OSM junction or crossing found) |
 | A 95 (Z. 60) | AS München-Kreuzhof bis Anschluss B 2 bei Eschenlohe | 3.9 | [junction](https://www.openstreetmap.org/node/564881) | [crossing](https://www.openstreetmap.org/node/325286): where A 95 meets B 2 (several places; nearest used) | OSM route leaves A 95 for 2.5 of 3.9 km; not drawn |
 | A 99 (Z. 63) | Eschenrieder Spange (AD München/Eschenried bis AD München-Allach) | 11.7 | [junction](https://www.openstreetmap.org/node/375609) | [junction](https://www.openstreetmap.org/node/129001) | OSM route is 11.7 km for ends 4.5 km apart and uses 1.5 km of other roads; not drawn |
-| A 215 (Z. 66) | AD Bordesholm bis AS Kiel-Zentrum | 0.0 | junction | none: no OSM junction or crossing found | endpoint not found: "AS Kiel-Zentrum" (no OSM junction or crossing found) |
 | A 540 (Z. 83) | Anschluss B 59/A 46 (bei km 0,1) bis AS Grevenbroich-Süd | 0.0 |  |  | no OSM motorway carries ref A 540 |
 | A 544 (Z. 85) | Anschluss Aachen-Europaplatz bis AK Aachen | 7.4 | [junction](https://www.openstreetmap.org/node/131366227) | [junction](https://www.openstreetmap.org/node/2951070318) | OSM route leaves A 544 for 2.5 of 7.4 km; not drawn |
 | A 562 (Z. 90) | Anschluss Bonn-Bad Godesberg bis Anschluss Oberkasseler Straße (bei km 17,4 nahe AK Bonn-Ost) | 0.0 | junction | none: street-level place; needs the full street network (not done yet) | endpoint not found: "Anschluss Oberkasseler Straße (bei km 17,4 nahe AK Bonn-Ost)" (street-level place; needs the full street network (not done yet)) |
 | A 565 (Z. 91) | AD Bonn-Nordost bis AK Meckenheim | 66.0 | [junction](https://www.openstreetmap.org/node/26041866) | [junction](https://www.openstreetmap.org/node/26405838) | OSM route leaves A 565 for 46.7 of 66.0 km; not drawn |
 | A 648 (Z. 98) | Eschborner Dreieck (A 66) bis Frankfurt Katharinenkreisel | 0.0 | junction | none: street-level place; needs the full street network (not done yet) | endpoint not found: "Frankfurt Katharinenkreisel" (street-level place; needs the full street network (not done yet)) |
-| A 995 (Z. 106) | AS München-Giesing bis AK München-Süd | 0.0 | none: no OSM junction or crossing found | junction | endpoint not found: "AS München-Giesing" (no OSM junction or crossing found) |
+| A 995 (Z. 106) | AS München-Giesing bis AK München-Süd | 2.8 | [exit-sign](https://www.openstreetmap.org/node/1564111637): no junction of that name in OSM; placed where the slip road signed "München-Giesing" meets the road | [junction](https://www.openstreetmap.org/node/146886) | OSM route leaves A 995 for 2.8 of 2.8 km; not drawn |
 
 ## approx
 
@@ -41,6 +39,8 @@ Nothing here is guessed silently: every end says how it was placed. Check `appro
 | A 36 (Z. 30) | AK Braunschweig-Süd bis AD Bernburg | 119.4 | [nearby-junction](https://www.openstreetmap.org/node/96622225): junction of that name is on another road; nearest point used | [junction](https://www.openstreetmap.org/node/1899065138) |  |
 | A 59 (Z. 44) | AS Dinslaken-West bis Anschluss B 8n (bei km 25,1 nahe AK Duisburg-Süd) | 22.7 | [nearby-junction](https://www.openstreetmap.org/node/98009404): junction of that name is on another road; nearest point used | [hint](https://www.openstreetmap.org/node/2059801075): placed at AK Duisburg-Süd, the point the text says it is near |  |
 | A 66 (Z. 50) | AS Frankfurt am Main-Bergen-Enkheim bis Fuldaer Dreieck (A 7) | 88.9 | [nearby-junction](https://www.openstreetmap.org/node/30416066): junction of that name is on another road; nearest point used | [crossing](https://www.openstreetmap.org/node/1600340866): where A 66 meets A 7 |  |
+| A 72 (Z. 54) | AD Bayerisches Vogtland bis AS Espenhain-Nord | 160.4 | [junction](https://www.openstreetmap.org/node/20238525) | [exit-sign](https://www.openstreetmap.org/node/1364162214): no junction of that name in OSM; placed where the slip road signed "Espenhain-Nord" meets the road |  |
+| A 215 (Z. 66) | AD Bordesholm bis AS Kiel-Zentrum | 20.6 | [junction](https://www.openstreetmap.org/node/21310386) | [exit-sign](https://www.openstreetmap.org/node/205200293): no junction of that name in OSM; placed where the slip road signed "Kiel-Zentrum" meets the road |  |
 | A 226 (Z. 67) | AD Bad Schwartau bis AS Lübeck-Siems (B 75) | 3.3 | [nearby-junction](https://www.openstreetmap.org/node/5080727): junction of that name is on another road; nearest point used | [junction](https://www.openstreetmap.org/node/1690009655) |  |
 | A 255 (Z. 68) | AS Hamburg-Veddel bis AD Norderelbe (vormals AK Hamburg-Süd) | 2.8 | [nearby-junction](https://www.openstreetmap.org/node/16510686): junction of that name is on another road; nearest point used | [junction](https://www.openstreetmap.org/node/3131098259) |  |
 | A 352 (Z. 73) | AD Hannover-Nord (A 7) bis AD Hannover-West (A 2) | 21.9 | [junction](https://www.openstreetmap.org/node/1597597992) | [junction](https://www.openstreetmap.org/node/331415598) | check: 3.9 km of the route are on OSM ways not tagged A 352 |
