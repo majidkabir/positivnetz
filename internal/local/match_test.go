@@ -155,3 +155,33 @@ r1 Tboundary=postal_code,postal_code=12345 Mw9@outer
 		t.Error("within1")
 	}
 }
+
+// No postcode: the search stays near the exit the row starts at, so an
+// address of the same name 100 km away is not used.
+func TestNoPostcodeStaysNearExit(t *testing.T) {
+	const opl = `n1 Thighway=motorway_junction,name=Kiel-Mitte x10.000 y54.000
+n2 x10.010 y54.000
+n3 x10.020 y54.000
+n4 Taddr:street=Gutenbergstraße,addr:housenumber=43 x10.0201 y54.0001
+n5 x10.000 y53.000
+n6 x10.010 y53.000
+n7 Taddr:street=Gutenbergstraße,addr:housenumber=43 x10.0101 y53.0001
+w1 Thighway=primary Nn1,n2
+w2 Thighway=residential,name=Gutenbergstraße Nn2,n3
+w3 Thighway=residential,name=Gutenbergstraße Nn5,n6
+w4 Thighway=primary Nn2,n5
+`
+	d, err := osm.Read(strings.NewReader(opl))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ix := NewIndex(d)
+	res := ix.Place(ParseRow("", "", "von A 215 (AS Kiel-Mitte) bis Gutenbergstraße 43")[0], ix.Bounds())
+	if res.Status == "unmatched" || res.KM > 5 {
+		t.Errorf("got %s %v km %q", res.Status, res.KM, res.Reason)
+	}
+	same := ix.Place(ParseRow("", "", "von Gutenbergstraße bis Gutenbergstraße 43")[0], ix.Bounds())
+	if same.Status != "unmatched" && same.KM == 0 {
+		t.Errorf("zero-length section counted as placed: %+v", same)
+	}
+}
