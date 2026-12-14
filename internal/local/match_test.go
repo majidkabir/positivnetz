@@ -311,3 +311,40 @@ r1 Tboundary=postal_code,postal_code=12345 Mw9@outer
 		t.Errorf("got %s %v %q", res.Status, res.KM, res.Reason)
 	}
 }
+
+func TestFallbacks(t *testing.T) {
+	const opl = `n1 Thighway=motorway_junction,name=Heinsberg x8.000 y53.000
+n2 x8.000 y53.010
+n3 x8.000 y53.300
+n4 x8.004 y53.300
+n5 Tplace=town,name=Lehrte x8.002 y53.300
+n6 x8.100 y53.000
+n10 x7.99 y52.99
+n11 x8.02 y52.99
+n12 x8.02 y53.01
+w1 Thighway=primary,ref=B%20%56 Nn1,n2,n3
+w2 Thighway=residential,name=Gewerbestraße Nn3,n4
+w3 Thighway=secondary,name=Hauptstraße,bridge:name=Moorfleeter%20%Brücke Nn1,n6
+w9 Tboundary=postal_code Nn10,n11,n12,n10
+r1 Tboundary=postal_code,postal_code=12345 Mw9@outer
+`
+	d, err := osm.Read(strings.NewReader(opl))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ix := NewIndex(d)
+	// wrong postcode: placed by the town, approx
+	res := ix.Place(ParseRow("", "", "von B 56 bis Gewerbestraße, 12345 Lehrte")[0], ix.Bounds())
+	if res.Status != "approx" || !strings.Contains(res.Reason, "postcode") {
+		t.Errorf("postcode fallback: %s %q", res.Status, res.Reason)
+	}
+	// exit one letter off, approx with the OSM spelling
+	res = ix.Place(ParseRow("", "", "von A 46 AS Heinberg bis Gewerbestraße, 12345 Lehrte")[0], ix.Bounds())
+	if res.Elements[0].Found != "junction" || !strings.Contains(res.Elements[0].Note, "Heinsberg") {
+		t.Errorf("fuzzy exit: %+v", res.Elements[0])
+	}
+	// bridge name
+	if ws := ix.waysNamed("Moorfleeter Brücke", emptyBox()); len(ws) != 1 {
+		t.Errorf("bridge name: %v", ws)
+	}
+}

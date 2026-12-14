@@ -102,3 +102,16 @@ func TestHouseNumbers(t *testing.T) {
 		t.Errorf("names %v", e.Names)
 	}
 }
+
+func TestZwischenAndJunk(t *testing.T) {
+	r := ParseRow("", "", "Hamburger Straße zwischen Fringsstraße und Wesermünder Straße, 40221 Düsseldorf")[0]
+	if len(r.Elements) != 3 || r.Elements[0].Names[0] != "Fringsstraße" || r.Elements[1].Names[0] != "Hamburger Straße" || r.Elements[2].Names[0] != "Wesermünder Straße" {
+		t.Errorf("zwischen: %+v", r.Elements)
+	}
+	if e := ParseRow("", "", "Kompletter Heinrich-Nordhoff-Ring, 30826 Garbsen")[0].Elements[0]; e.Names[0] != "Heinrich-Nordhoff-Ring" {
+		t.Errorf("kompletter: %v", e.Names)
+	}
+	if e := ParseRow("", "", "von B 101 bis Märkische Allee der Gemeinde 14979 Großbeeren")[0].Elements[1]; e.Names[0] != "Märkische Allee" {
+		t.Errorf("der Gemeinde: %v", e.Names)
+	}
+}
