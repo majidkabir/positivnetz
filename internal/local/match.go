@@ -219,6 +219,17 @@ func (ix *Index) Covers(plz []string) bool {
 	return false
 }
 
+// placeCount is the number of towns, villages and districts of that name.
+func (ix *Index) placeCount(name string) int {
+	n := 0
+	for _, pl := range ix.places[StreetKey(name)] {
+		if pl.Kind == "city" || pl.Kind == "town" || pl.Kind == "village" || pl.Kind == "suburb" {
+			n++
+		}
+	}
+	return n
+}
+
 // TownOnRoad reports whether one of the towns is in this index and road
 // runs within 10 km of it.
 func (ix *Index) TownOnRoad(towns []string, road string) bool {
@@ -737,6 +748,16 @@ func (ix *Index) place(rt Route, land box) Result {
 		res.Status = "approx"
 		res.Reason = strings.TrimPrefix(res.Reason+"; ", "; ") + fmt.Sprintf("only %.0f%% of the route is on the named roads", 100*onNamed/total)
 	}
+	if len(line) >= 2 && !wideArea.empty() {
+		// a federal road found only by a Land-wide search: the route must
+		// follow the named roads closely, or it is not drawn
+		a, b := line[0], line[len(line)-1]
+		if straight := hav(a[1], a[0], b[1], b[0]); onNamed/total < 0.5 || total > 2*straight+5000 {
+			res.Status, res.Lines = "unmatched", nil
+			res.Reason = fmt.Sprintf("a road was found only far from the postcode, and the OSM route (%.1f km) does not follow the named roads closely; not drawn", total/1000)
+			return res
+		}
+	}
 	if len(line) >= 2 {
 		a, b := line[0], line[len(line)-1]
 		if straight := hav(a[1], a[0], b[1], b[0]); straight > 500 && total > 3*straight+2000 {
@@ -912,6 +933,9 @@ func (ix *Index) areaOf(rt Route) box {
 	}
 	for _, t := range names {
 		name := strings.TrimSpace(strings.Split(strings.Split(t, "/")[0], " (")[0])
+		if b.empty() && ix.placeCount(name) > 1 {
+			continue // "Hainichen": a town and a village; without a postcode, do not guess
+		}
 		for _, pl := range ix.places[StreetKey(name)] {
 			if pl.Kind == "city" || pl.Kind == "town" || pl.Kind == "village" || pl.Kind == "suburb" {
 				p := emptyBox()
