@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Änderungen am Lang-Lkw-Positivnetz</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="changes.css">
+</head>
+<body class="page">
+<header>
+  <h1>Änderungen am Lang-Lkw-Positivnetz</h1>
+  <p id="stand"><a href="./">← zur Karte</a></p>
+</header>
+<div class="wrap">
+  <p class="warn"><strong>Keine Rechtsauskunft.</strong> Automatischer Zeilenvergleich der
+  <a href="https://www.gesetze-im-internet.de/lkw_berlstvausnv/anlage.html" rel="noopener">Anlage zur LKWÜberlStVAusnV</a>.
+  „Geändert“ heißt: eine Zeile wurde an derselben Stelle durch eine ähnliche ersetzt. Rein redaktionelle Änderungen
+  (Leerzeichen, Satzzeichen) sind ausgeblendet.</p>
+  <p><label><input type="checkbox" id="ed"> redaktionelle Änderungen zeigen</label></p>
+  <table id="sum"><thead><tr><th>Teil der Anlage</th><th>neu</th><th>geändert</th><th>entfallen</th></tr></thead><tbody></tbody></table>
+  <div id="list"></div>
+</div>
+<script src="changes.js"></script>
+</body>
+</html>

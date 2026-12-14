@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lang-Lkw-Positivnetz – offene Karte</title>
+<meta name="description" content="Offene, quellenverlinkte Karte des Positivnetzes für Lang-Lkw nach der LKWÜberlStVAusnV.">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header>
+  <h1>Lang-Lkw-Positivnetz <span>offene Karte</span></h1>
+  <p id="stand">Lade Daten …</p>
+</header>
+<main>
+  <aside>
+    <section class="warn">
+      <strong>Keine Rechtsauskunft.</strong> Verbindlich ist allein die
+      <a href="https://www.gesetze-im-internet.de/lkw_berlstvausnv/anlage.html" rel="noopener">Anlage zur LKWÜberlStVAusnV</a>.
+      Die Karte wird automatisch aus dem Verordnungstext und OpenStreetMap erzeugt und kann Fehler enthalten.
+    </section>
+    <section>
+      <label for="road">Straße suchen</label>
+      <input id="road" list="roads" placeholder="z. B. A 7 oder B 96" autocomplete="off">
+      <datalist id="roads"></datalist>
+    </section>
+    <section>
+      <h2>Ebenen</h2>
+      <label><input type="checkbox" id="l-autobahn" checked> Bundesautobahnen</label>
+      <label><input type="checkbox" id="l-bundesstrasse" checked> Bundesstraßen</label>
+      <p class="muted">Nachgeordnetes Netz der Länder folgt.</p>
+    </section>
+    <section>
+      <h2>Legende</h2>
+      <p><i class="sw ok"></i> Abschnitt verortet</p>
+      <p><i class="sw check"></i> verortet, bitte prüfen (Hinweis im Abschnitt)</p>
+      <p id="unplaced" class="muted"></p>
+    </section>
+    <section>
+      <h2>Änderungen</h2>
+      <p><a href="aenderungen.html">Was hat die letzte Änderungsverordnung geändert?</a> Zeile für Zeile.</p>
+    </section>
+    <section id="detail" hidden></section>
+    <footer>
+      Daten: ODbL · Code: MIT ·
+      <a href="https://github.com/majidkabir/positivnetz" rel="noopener">Quelltext und Daten</a><br>
+      Karte © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap-Mitwirkende</a>,
+      <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a>, MapLibre.
+      Kartenkacheln werden von OpenFreeMap geladen.
+    </footer>
+  </aside>
+  <div id="map" aria-label="Karte des Positivnetzes"></div>
+</main>
+<script src="vendor/maplibre-gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

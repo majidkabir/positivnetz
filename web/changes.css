@@ -1,0 +1,10 @@
+body.page { display: block; }
+.wrap { max-width: 900px; padding: 0 16px 40px; }
+table { border-collapse: collapse; margin: 12px 0 20px; font-size: 14px; }
+th, td { padding: 4px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+td.n { text-align: right; }
+h2 { margin-top: 28px; text-transform: none; letter-spacing: 0; font-size: 18px; color: var(--ink); }
+.c { margin: 8px 0; padding: 6px 10px; border-left: 4px solid #9aa7ae; background: #f7f8f9; font-size: 14px; }
+.c.added { border-color: var(--ok); } .c.removed { border-color: #b3261e; } .c.changed { border-color: var(--check); }
+.c b { display: inline-block; min-width: 82px; }
+del { color: #b3261e; } ins { color: #1f7a4a; text-decoration: none; }

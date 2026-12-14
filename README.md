@@ -31,8 +31,16 @@ Status: early work in progress.
 Rebuild with `go run ./cmd/annex` and `go run ./cmd/network -opl roads.opl
 -poly germany.poly` (see `.github/workflows/network.yml` for the OSM steps).
 
-Coming next: street-level ends and the Länder lists, a map page and a
-route check.
+## Map page
+
+`web/` holds the map page (German), served by `cmd/server` together with the
+data. The `image` workflow publishes `ghcr.io/majidkabir/positivnetz`; see
+`DEPLOY.md` for running it under sootcase.org/positivnetz.
+
+Local run: put `maplibre-gl.js` and `maplibre-gl.css` (5.24.1) into
+`web/vendor/`, then `go run ./cmd/server` and open http://localhost:8080.
+
+Coming next: street-level ends, the Länder lists and a route check.
 
 ## Licences
 
