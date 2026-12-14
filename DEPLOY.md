@@ -18,6 +18,11 @@ deployment repository.
   serves `/`, `/data/...`, `/vendor/...` and uses relative links only.
 - It logs method, path and duration only. No IP addresses, no query strings.
 
+If `docker pull ghcr.io/majidkabir/positivnetz:latest` is refused, the package
+is still private: either the owner sets it to public (GitHub → Packages →
+positivnetz → Package settings → Change visibility), or the server logs in once
+with `docker login ghcr.io` using a token that has only `read:packages`.
+
 ## 1. Add the service (Docker Compose)
 
 ```yaml
