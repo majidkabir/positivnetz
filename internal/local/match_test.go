@@ -126,3 +126,32 @@ r1 Tboundary=postal_code,postal_code=12345 Mw9@outer
 		t.Errorf("got %s %q", res.Status, res.Reason)
 	}
 }
+
+// A new exit with no junction node: found from the slip road's sign. A
+// street spelled one letter off is found, and the section is approx.
+func TestSignedExitAndSpelling(t *testing.T) {
+	const opl = `n1 x8.000 y53.000
+n2 x8.002 y53.000
+n3 x8.004 y53.000
+n4 x8.004 y53.002
+n10 x7.99 y52.99
+n11 x8.02 y52.99
+n12 x8.02 y53.01
+w1 Thighway=trunk_link,destination=Neustadt-Nord Nn1,n2
+w2 Thighway=residential,name=Otto-Lilienthal-Straße Nn2,n3,n4
+w9 Tboundary=postal_code Nn10,n11,n12,n10
+r1 Tboundary=postal_code,postal_code=12345 Mw9@outer
+`
+	d, err := osm.Read(strings.NewReader(opl))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ix := NewIndex(d)
+	res := ix.Place(ParseRow("", "", "von A 1 (AS Neustadt-Nord) bis Otto-Lillienthal-Straße, 12345 Neustadt")[0], ix.Bounds())
+	if res.Status != "approx" || res.Elements[0].Found != "junction" || !strings.Contains(res.Elements[1].Note, "Otto-Lilienthal-Straße") {
+		t.Errorf("got %s %q %+v", res.Status, res.Reason, res.Elements)
+	}
+	if !within1([]rune("abcd"), []rune("abxd")) || within1([]rune("abcd"), []rune("axyd")) || !within1([]rune("abc"), []rune("abxc")) {
+		t.Error("within1")
+	}
+}

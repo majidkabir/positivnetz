@@ -95,7 +95,15 @@ func ParseRow(road, houseNo, text string) []Route {
 	return out
 }
 
+// parseOne reads one section and then ties "bis Hausnummer 7" to its street.
 func parseOne(road, houseNo, text string) Route {
+	r := parseOneRaw(road, houseNo, reHausnr.ReplaceAllString(reVom.ReplaceAllString(text, "${1}von "), "§HN$1"))
+	r.Text = text
+	attachHouseNumbers(&r, subjectOf(road))
+	return r
+}
+
+func parseOneRaw(road, houseNo, text string) Route {
 	r := Route{Text: text}
 	t := strings.TrimSpace(text)
 	if strings.HasPrefix(t, "Von ") {
@@ -130,6 +138,19 @@ func parseOne(road, houseNo, text string) Route {
 	clean = reDropAll.ReplaceAllString(clean, "")
 	clean = reDistrict.ReplaceAllString(clean, "")
 	clean = strings.TrimSpace(strings.Trim(clean, " ,;"))
+	// "Stadt Crivitz: Gewerbeallee von …", "Gemeinde Nossentiner Hütte, Dorfstraße: …"
+	if m := reAdminPrefix.FindStringSubmatch(clean); m != nil {
+		town := strings.TrimSpace(m[1])
+		if town == "" || strings.ContainsAny(town, "0123456789") || reRouteWord.MatchString(" "+town+" ") {
+			// the colon or comma belongs to the route, not to a town name
+			m = reAdminWord.FindStringSubmatch(clean)
+			town = ""
+		}
+		if town != "" {
+			r.Towns = appendUniq(r.Towns, town)
+		}
+		clean = strings.TrimSpace(clean[len(m[0]):])
+	}
 
 	subject := subjectOf(road)
 	if strings.EqualFold(clean, "gesamt") || clean == "" {
@@ -175,6 +196,9 @@ func parseOne(road, houseNo, text string) Route {
 	}
 	// the road the row is about runs along the section
 	along := strings.TrimSpace(strings.Trim(before, " ,:"))
+	if strings.TrimSpace(reNoise.ReplaceAllString(along+" ", "")) == "" {
+		along = "" // "Übergang von der Jossastraße …": no street of its own
+	}
 	if along == "" && subject != "" && len(via) == 0 {
 		along = subject
 	}
@@ -204,6 +228,94 @@ func parseOne(road, houseNo, text string) Route {
 		}
 	}
 	return r
+}
+
+var (
+	// "bis Hausnummer 13 – 15", "jeweils zur Hausnummer 50, 54 und 56": keep the first number
+	reHausnr     = regexp.MustCompile(`(?i)\b(?:jeweils\s+)?(?:zur?\s+)?Hausnummer(?:n)?\s+(\d{1,4}[a-z]?)(?:\s*[–-]\s*\d{1,4}[a-z]?|(?:\s*(?:,|und)\s*\d{1,3}[a-z]?\b)+)?`)
+	reStreetLike = regexp.MustCompile(`^(?:In|Auf|An|Am|Zur|Zum|Zu|Im)\s+(?:der|dem|den|die)?\s*[A-ZÄÖÜ][\pL-]+$`)
+	reTrailWord  = regexp.MustCompile(`(?i)(?:\s+(?:ab|bis|von|zur?|jeweils))+$`)
+	reVom        = regexp.MustCompile(`(?i)(^|\s)vom\s+`)
+	reHNName     = regexp.MustCompile(`^(?:(.*\S)\s+)?§HN(\w+)$`)
+	// administrative unit before the route ("Stadt Crivitz:", "Gemeinde (Mark):")
+	reAdminWord   = regexp.MustCompile(`^(?:Stadt|Gemeinde|Amt|Markt)\b\s*(?:\([^)]*\))?\s*:?\s*`)
+	reRouteWord   = regexp.MustCompile(`\s(?:von|bis|über|in|ab|Abzweig)\s`)
+	reAdminPrefix = regexp.MustCompile(`^(?:Stadt|Gemeinde|Amt|Markt)\b\s*(?:\([^)]*\))?\s*(?:([^:,()]*)[:,]\s*)?`)
+)
+
+// attachHouseNumbers turns the "§HN7" markers into house numbers on the
+// right street: the street before ("Hans-Grade-Straße bis Hausnummer 1"),
+// the street after for a start ("von Abzweig Hausnummer 19" of the street
+// the row is about), or the street in the first cell.
+func attachHouseNumbers(r *Route, subject string) {
+	isStreet := func(e Element) bool {
+		if e.Junction != "" || e.Border != "" || len(e.Names) == 0 {
+			return false
+		}
+		for _, n := range e.Names {
+			if strings.Contains(n, "§HN") {
+				return false
+			}
+		}
+		return true
+	}
+	var out []Element
+	for i, e := range r.Elements {
+		e.Text = strings.ReplaceAll(e.Text, "§HN", "Hausnummer ")
+		no, street := "", ""
+		for _, n := range e.Names {
+			if m := reHNName.FindStringSubmatch(n); m != nil {
+				no, street = m[2], m[1]
+				street = strings.TrimSpace(reTrailWord.ReplaceAllString(street, ""))
+				if strings.TrimSpace(reNoise.ReplaceAllString(street+" ", "")) == "" || strings.EqualFold(street, "bis") {
+					street = "" // "bis Hausnummer 1"
+				}
+			}
+		}
+		if no == "" {
+			out = append(out, e)
+			continue
+		}
+		// other names here come from brackets ("Hausnummer 1 (Fuhrbetrieb
+		// Fromm GmbH)"): a company, not the street
+		e.Names = nil
+		if street != "" {
+			e.Names = []string{street}
+		}
+		if len(e.Names) == 0 {
+			var src []string
+			if e.Role == "from" || e.Role == "along" {
+				for _, x := range r.Elements[i+1:] {
+					if isStreet(x) {
+						src = x.Names
+						break
+					}
+				}
+			} else {
+				for k := len(out) - 1; k >= 0; k-- {
+					if isStreet(out[k]) {
+						src = out[k].Names
+						break
+					}
+				}
+			}
+			if src == nil && subject != "" {
+				src = []string{subject}
+			}
+			if src == nil {
+				continue // nothing to tie it to
+			}
+			e.Names = src
+		}
+		e.HouseNo = no
+		out = append(out, e)
+	}
+	r.Elements = out
+	if len(out) == 1 && out[0].HouseNo != "" && !r.Whole {
+		// "Schleyerstraße | bis Hausnummer 1": the street up to that number
+		r.Whole = true
+		r.Elements[0].Role = "along"
+	}
 }
 
 // subjectOf turns the first cell into a street or ref ("" for generic words).
@@ -380,6 +492,13 @@ func elem(s, role string) Element {
 		for _, p := range strings.Split(part, "/") {
 			p = strings.TrimSpace(reRefFind.ReplaceAllString(p, ""))
 			p = strings.Trim(p, " ,/")
+			// "In der Mark", "Auf dem Tigge": the words noise strips can be the
+			// street name itself, so keep the capitalised original as well
+			if reStreetLike.MatchString(p) && !reRefL.MatchString(p) {
+				cands = appendUniq(cands, p)
+			} else if m := reHouse.FindStringSubmatch(p); m != nil && reStreetLike.MatchString(m[1]) {
+				cands = appendUniq(cands, m[1]) // "Auf Herdenen 33"
+			}
 			for {
 				q := reNoise.ReplaceAllString(p, "")
 				if q == p {

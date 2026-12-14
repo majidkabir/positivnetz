@@ -24,6 +24,8 @@ type Index struct {
 	places  map[string][]osm.Place   // normalised name -> places
 	jByName map[string][]int64       // normalised junction core -> nodes
 	pois    []osm.Place              // rest areas, services, fuel stations
+	// destBy: slip roads by the exit name on their sign (destination tag)
+	destBy map[string][]int
 	// Land is the name of the Land this index covers (for "LG" borders).
 	Land string
 }
@@ -91,7 +93,7 @@ func refKey(s string) string { return strings.ReplaceAll(strings.ToUpper(s), " "
 func NewIndex(d *osm.Data) *Index {
 	ix := &Index{D: d, byName: map[string][]int{}, byRef: map[string][]int{}, adj: map[int64][]edge{},
 		plzBox: map[string]box{}, addrBy: map[string][]osm.Address{}, places: map[string][]osm.Place{},
-		jByName: map[string][]int64{}}
+		jByName: map[string][]int64{}, destBy: map[string][]int{}}
 	ix.wayBox = make([]box, len(d.Ways))
 	for i, w := range d.Ways {
 		b := emptyBox()
@@ -132,6 +134,10 @@ func NewIndex(d *osm.Data) *Index {
 		}
 		for _, r := range w.Ref {
 			ix.byRef[refKey(r)] = append(ix.byRef[refKey(r)], i)
+		}
+		for _, d := range w.Destination {
+			k := match.NormName(d)
+			ix.destBy[k] = append(ix.destBy[k], i)
 		}
 	}
 	for plz, ws := range d.Postcodes {
@@ -204,6 +210,27 @@ func (ix *Index) Covers(plz []string) bool {
 	return false
 }
 
+// TownOnRoad reports whether one of the towns is in this index and road
+// runs within 10 km of it.
+func (ix *Index) TownOnRoad(towns []string, road string) bool {
+	for _, t := range towns {
+		for _, pl := range ix.places[StreetKey(t)] {
+			if pl.Kind != "city" && pl.Kind != "town" && pl.Kind != "village" {
+				continue
+			}
+			p := emptyBox()
+			p.add(pl.Lat, pl.Lon)
+			p = p.grow(10000)
+			for _, wi := range ix.byRef[refKey(road)] {
+				if p.meets(ix.wayBox[wi]) {
+					return true
+				}
+			}
+		}
+	}
+	return false
+}
+
 // Place puts one route on the street network.
 func (ix *Index) Place(rt Route, land box) Result {
 	if land == (box{}) {
@@ -239,6 +266,20 @@ func (ix *Index) Place(rt Route, land box) Result {
 				for _, wi := range ix.waysNamed(nm, area) {
 					f.ways[wi] = true
 					named[wi] = true
+				}
+			}
+			if len(f.ways) == 0 {
+				// one letter off ("Otto-Lillienthal-Straße"): only if one OSM
+				// street in the area is that close
+				for _, nm := range e.Names {
+					if ws, osmName := ix.fuzzyNamed(nm, area); len(ws) > 0 {
+						for _, wi := range ws {
+							f.ways[wi] = true
+							named[wi] = true
+						}
+						er.Note = "spelled \"" + osmName + "\" in OSM"
+						break
+					}
 				}
 			}
 			if len(f.ways) > 0 {
@@ -441,6 +482,10 @@ func (ix *Index) Place(rt Route, land box) Result {
 		if strings.HasPrefix(e.Note, "house number not found") || strings.HasPrefix(e.Note, "nearest house number") {
 			res.Status = "approx"
 		}
+		if strings.HasPrefix(e.Note, "spelled ") {
+			res.Status = "approx"
+			res.Reason = strings.TrimPrefix(res.Reason+"; ", "; ") + "a street name is spelled differently in OSM"
+		}
 	}
 	if total > 1000 && onNamed/total < 0.2 {
 		// most of the line would be a guess: say so instead of drawing it
@@ -508,7 +553,74 @@ func (ix *Index) waysNamed(name string, area box) []int {
 			out = append(out, wi)
 		}
 	}
+	if len(out) == 0 && strings.HasPrefix(name, "Straße ") && len(name) > 10 {
+		// "Straße Am Lilograben" is "Am Lilograben" in OSM
+		return ix.waysNamed(strings.TrimPrefix(name, "Straße "), area)
+	}
 	return out
+}
+
+// fuzzyNamed finds the one street in the area whose name is one letter
+// away from name. Short names and road numbers are never guessed.
+func (ix *Index) fuzzyNamed(name string, area box) ([]int, string) {
+	if reRefL.MatchString(name) || area.empty() {
+		return nil, ""
+	}
+	want := []rune(StreetKey(name))
+	if len(want) < 12 {
+		return nil, "" // "Burgstraße"/"Bergstraße": too easy to mix up
+	}
+	hit := ""
+	var ways []int
+	for k, ws := range ix.byName {
+		kr := []rune(k)
+		if d := len(kr) - len(want); d > 1 || d < -1 || kr[0] != want[0] || !within1(kr, want) {
+			continue
+		}
+		var in []int
+		for _, wi := range ws {
+			if area.meets(ix.wayBox[wi]) {
+				in = append(in, wi)
+			}
+		}
+		if len(in) == 0 {
+			continue
+		}
+		if hit != "" && hit != k {
+			return nil, "" // two near names: do not guess
+		}
+		hit, ways = k, in
+	}
+	if hit == "" {
+		return nil, ""
+	}
+	return ways, ix.D.Ways[ways[0]].Name
+}
+
+// within1 reports whether a and b differ by at most one edit.
+func within1(a, b []rune) bool {
+	if len(a) < len(b) {
+		a, b = b, a
+	}
+	i, j, edits := 0, 0, 0
+	for i < len(a) && j < len(b) {
+		if a[i] == b[j] {
+			i++
+			j++
+			continue
+		}
+		edits++
+		if edits > 1 {
+			return false
+		}
+		if len(a) == len(b) {
+			i++
+			j++
+		} else {
+			i++
+		}
+	}
+	return edits+(len(a)-i)+(len(b)-j) <= 1
 }
 
 // junction finds motorway junction nodes by name near the area.
@@ -547,6 +659,20 @@ func (ix *Index) junctionOne(e Element, near box) []int64 {
 						out = append(out, n)
 					}
 				}
+			}
+		}
+		if !oneCluster(ix, out, 3000) {
+			out = nil
+		}
+	}
+	if len(out) == 0 {
+		// a new exit with no junction node yet: where the slip road signed
+		// with its name leaves the road
+		for _, wi := range ix.destBy[match.NormName(e.Junction)] {
+			n := ix.D.Ways[wi].Nodes[0]
+			la, lo, _ := ix.D.Coord(n)
+			if near.empty() || near.has(la, lo) {
+				out = append(out, n)
 			}
 		}
 		if !oneCluster(ix, out, 3000) {
