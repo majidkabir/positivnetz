@@ -72,7 +72,7 @@ func main() {
 		Geometry   map[string]any `json:"geometry"`
 		Properties item           `json:"properties"`
 	}
-	var items []item
+	items := []item{}
 	var feats []feature
 	counts := map[string]int{}
 	for _, t := range a.Tables {

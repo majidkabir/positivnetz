@@ -489,6 +489,22 @@ func (ix *Index) waysNamed(name string, area box) []int {
 
 // junction finds motorway junction nodes by name near the area.
 func (ix *Index) junction(e Element, near box) []int64 {
+	if strings.Contains(e.Junction, "/") {
+		// "Salzgitter-Lichtenberg/Ost", "Hof/Töpen": try the name as written,
+		// with a hyphen, and the first part
+		for _, alt := range []string{e.Junction, strings.ReplaceAll(e.Junction, "/", "-"), strings.Split(e.Junction, "/")[0]} {
+			x := e
+			x.Junction = alt
+			if ns := ix.junctionOne(x, near); len(ns) > 0 {
+				return ns
+			}
+		}
+		return nil
+	}
+	return ix.junctionOne(e, near)
+}
+
+func (ix *Index) junctionOne(e Element, near box) []int64 {
 	var out []int64
 	for _, n := range ix.jByName[match.NormName(e.Junction)] {
 		la, lo, _ := ix.D.Coord(n)
@@ -680,7 +696,8 @@ func (ix *Index) route(src, dst []int64, named map[int]bool, area box, allowZero
 				continue
 			}
 			c := e.len
-			isNamed := named[int(e.way)]
+			// exit ramps carry no name: they belong to any route that uses them
+			isNamed := named[int(e.way)] || strings.HasSuffix(ix.D.Ways[e.way].Highway, "_link")
 			if !isNamed {
 				c *= OffNamedPenalty
 			}
