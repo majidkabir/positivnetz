@@ -66,6 +66,9 @@ async function load() {
   const meta = await (await fetch("data/meta.json")).json();
   document.getElementById("stand").textContent =
     `Verordnung: ${meta.source || "?"} · OpenStreetMap-Stand: ${meta.osm_date || "?"}`;
+  if (meta.imprint_url && /^https?:\/\//.test(meta.imprint_url)) {
+    document.querySelector("footer").append(" · ", el("a", "Impressum", { href: meta.imprint_url }));
+  }
   if (meta.legal_url && /^https?:\/\//.test(meta.legal_url)) {
     document.querySelector("footer").append(" · ", el("a", "Datenschutz", { href: meta.legal_url }));
   }

@@ -30,8 +30,9 @@ with `docker login ghcr.io` using a token that has only `read:packages`.
     image: ghcr.io/majidkabir/positivnetz:latest
     restart: unless-stopped
     environment:
-      # Link shown in the page footer. Use the sootcase.org imprint/privacy page.
-      LEGAL_URL: "https://sootcase.org/REPLACE-WITH-IMPRINT-PAGE"
+      # Links shown in the page footer.
+      LEGAL_URL: "https://sootcase.org/privacy"
+      IMPRINT_URL: "https://sootcase.org/impressum"
     expose:
       - "8080"
 ```
@@ -91,8 +92,8 @@ green and orange lines, and clicking one should show the regulation row.
 
 ## Before it is announced publicly (owner's decision)
 
-- The page footer needs the imprint and privacy link (`LEGAL_URL`), as a
-  German-facing site.
+- The page footer shows the privacy (`LEGAL_URL`) and imprint (`IMPRINT_URL`)
+  links when they are set.
 - The privacy page should mention that the map loads tiles from
   OpenFreeMap (`tiles.openfreemap.org`), which sees visitors' IP addresses.
 - Reverse-proxy access logs, if kept, are the only place visitor IPs are
