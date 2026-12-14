@@ -91,9 +91,13 @@ func main() {
 				}
 			}
 		}
+		counts := map[string]int{}
+		for _, r := range results {
+			counts[r.Res.Status]++
+		}
 		fc := map[string]any{"type": "FeatureCollection", "features": feats,
 			"license": "ODbL-1.0; contains OpenStreetMap data © OpenStreetMap contributors",
-			"source":  a.Fundstelle, "osm_date": *osmDate}
+			"source":  a.Fundstelle, "osm_date": *osmDate, "counts": counts}
 		jb, err := json.Marshal(fc)
 		must(err)
 		must(os.WriteFile(filepath.Join(*out, kind+".geojson"), jb, 0o644))
