@@ -263,7 +263,6 @@ func attachHouseNumbers(r *Route, subject string) {
 	for i, e := range r.Elements {
 		e.Text = strings.ReplaceAll(e.Text, "§HN", "Hausnummer ")
 		no, street := "", ""
-		var names []string
 		for _, n := range e.Names {
 			if m := reHNName.FindStringSubmatch(n); m != nil {
 				no, street = m[2], m[1]
@@ -271,9 +270,7 @@ func attachHouseNumbers(r *Route, subject string) {
 				if strings.TrimSpace(reNoise.ReplaceAllString(street+" ", "")) == "" || strings.EqualFold(street, "bis") {
 					street = "" // "bis Hausnummer 1"
 				}
-				continue
 			}
-			names = append(names, n)
 		}
 		if no == "" {
 			out = append(out, e)
