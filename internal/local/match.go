@@ -382,7 +382,13 @@ func (ix *Index) Place(rt Route, land box) Result {
 		}
 		var out []int64
 		seen := map[int64]bool{}
+		// in way order, so ties break the same way on every run
+		ws := make([]int, 0, len(f.ways))
 		for wi := range f.ways {
+			ws = append(ws, wi)
+		}
+		sort.Ints(ws)
+		for _, wi := range ws {
 			if exclude[wi] {
 				continue
 			}
@@ -420,6 +426,7 @@ func (ix *Index) Place(rt Route, land box) Result {
 	}
 	var path []int64
 	var total, onNamed float64
+	oneEnd := ""
 	for i := 1; i < len(fs); i++ {
 		// an element that repeats the previous road means where they meet:
 		// leave out the shared ways if something else remains
@@ -454,6 +461,38 @@ func (ix *Index) Place(rt Route, land box) Result {
 		for wi := range fs[i].ways {
 			pref[wi] = true
 		}
+		if i == 1 && last && len(fs[0].nodes) == 0 && fs[0].el.HouseNo == "" && len(fs[i].nodes) == 0 && fs[i].el.HouseNo == "" {
+			// "Krieger Straße bis Abzweig Waldstraße": a street and where it
+			// ends. If they meet, the start is not given: use the street's far
+			// end, but only if the street stops at the meeting point.
+			if meet := intersect(cur, targets); len(meet) > 0 {
+				own := map[int]bool{}
+				for wi := range fs[0].ways {
+					if !fs[1].ways[wi] {
+						own[wi] = true
+					}
+				}
+				var best []int64
+				var bestL float64
+				found := 0
+				seen := map[int64]bool{}
+				for _, m := range meet {
+					if p, l := ix.farEnd(m, own); l >= 50 && !seen[p[0]] {
+						seen[p[0]] = true
+						found++
+						best, bestL = p, l
+					}
+				}
+				if found != 1 {
+					res.Status = "unmatched"
+					res.Reason = "the text gives only one end, and in OSM the street goes on past it (or meets it more than once); not drawn"
+					return res
+				}
+				path, total, onNamed = best, bestL, bestL
+				oneEnd = "the text gives only one end; drawn from the far end of the street"
+				break
+			}
+		}
 		p, l, ln := ix.route(cur, targets, pref, searchArea, false)
 		if p == nil {
 			p, l, ln = ix.route(cur, targets, pref, searchArea, true)
@@ -480,6 +519,23 @@ func (ix *Index) Place(rt Route, land box) Result {
 		onNamed += ln
 		cur = []int64{path[len(path)-1]}
 	}
+	reason := oneEnd
+	if total < 50 && len(path) > 0 {
+		// "Krieger Straße bis Abzweig Waldstraße": only the end is given. If
+		// the street stops there, the section is the street from its far end.
+		own := map[int]bool{}
+		for _, f := range fs[:len(fs)-1] {
+			for wi := range f.ways {
+				if !fs[len(fs)-1].ways[wi] {
+					own[wi] = true
+				}
+			}
+		}
+		if p, l := ix.farEnd(path[len(path)-1], own); l >= 50 {
+			path, total, onNamed = p, l, l
+			reason = "the text gives only one end; drawn from the far end of the street"
+		}
+	}
 	var line [][2]float64
 	for _, n := range path {
 		la, lo, _ := ix.D.Coord(n)
@@ -494,9 +550,12 @@ func (ix *Index) Place(rt Route, land box) Result {
 		res.Reason = "start and end fall on the same point in OSM; not drawn"
 		return res
 	}
+	if reason != "" {
+		res.Status, res.Reason = "approx", reason
+	}
 	if skipped > 0 {
 		res.Status = "approx"
-		res.Reason = fmt.Sprintf("%d of %d places not found in OSM and left out", skipped, len(rt.Elements))
+		res.Reason = strings.TrimPrefix(res.Reason+"; ", "; ") + fmt.Sprintf("%d of %d places not found in OSM and left out", skipped, len(rt.Elements))
 	}
 	for _, e := range res.Elements {
 		if strings.HasPrefix(e.Note, "house number not found") || strings.HasPrefix(e.Note, "nearest house number") {
@@ -525,6 +584,54 @@ func (ix *Index) Place(rt Route, land box) Result {
 		}
 	}
 	return res
+}
+
+// farEnd walks from m along the given ways to their farthest point, if m
+// is an end of those ways (the street does not go on past m).
+func (ix *Index) farEnd(m int64, ways map[int]bool) ([]int64, float64) {
+	if len(ways) == 0 {
+		return nil, 0
+	}
+	deg := map[int64]bool{}
+	for _, e := range ix.adj[m] {
+		if ways[int(e.way)] {
+			deg[e.to] = true
+		}
+	}
+	if len(deg) != 1 {
+		return nil, 0 // not on the street, or the street goes on both ways
+	}
+	dist := map[int64]float64{m: 0}
+	prev := map[int64]int64{}
+	queue := []int64{m}
+	for len(queue) > 0 {
+		n := queue[0]
+		queue = queue[1:]
+		for _, e := range ix.adj[n] {
+			if !ways[int(e.way)] {
+				continue
+			}
+			if d := dist[n] + e.len; func() bool { old, ok := dist[e.to]; return !ok || d < old }() {
+				dist[e.to] = d
+				prev[e.to] = n
+				queue = append(queue, e.to)
+			}
+		}
+	}
+	far, best := m, 0.0
+	for n, d := range dist {
+		if d > best {
+			far, best = n, d
+		}
+	}
+	var p []int64
+	for n := far; ; n = prev[n] {
+		p = append(p, n)
+		if n == m {
+			break
+		}
+	}
+	return p, best // from the far end to m
 }
 
 // areaOf is the box of the route's postcodes and the towns it names.
