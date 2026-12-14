@@ -243,3 +243,39 @@ r1 Tboundary=postal_code,postal_code=12345 Mw9@outer
 		t.Errorf("got %s %v %q %+v", res.Status, res.KM, res.Reason, res.Elements)
 	}
 }
+
+// "Krieger Straße bis Abzweig Ringstraße" where Krieger Straße goes on both
+// ways: the start is where it meets the placed network (here at n1).
+func TestStartAtNetwork(t *testing.T) {
+	const opl = `n1 x8.000 y53.000
+n2 x8.005 y53.000
+n3 x8.010 y53.000
+n6 x8.005 y53.005
+n10 x7.99 y52.99
+n11 x8.02 y52.99
+n12 x8.02 y53.01
+w1 Thighway=residential,name=Krieger%20%Straße Nn1,n2,n3
+w3 Thighway=residential,name=Ringstraße Nn2,n6
+w9 Tboundary=postal_code Nn10,n11,n12,n10
+r1 Tboundary=postal_code,postal_code=12345 Mw9@outer
+`
+	d, err := osm.Read(strings.NewReader(opl))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ix := NewIndex(d)
+	rt := ParseRow("Gemeindestraße", "", "Krieger Straße bis Abzweig Ringstraße, 12345 Köln")[0]
+	if res := ix.Place(rt, ix.Bounds()); res.Status != "unmatched" {
+		t.Fatalf("without network: %s", res.Status)
+	}
+	ix.AddNet([][][2]float64{{{8.000, 53.000}, {7.990, 53.000}}})
+	res := ix.Place(rt, ix.Bounds())
+	if res.Status != "approx" || res.KM < 0.3 || res.KM > 0.4 || !strings.Contains(res.Reason, "next placed") {
+		t.Errorf("with network: %s %v %q", res.Status, res.KM, res.Reason)
+	}
+	// both directions reach the network: still unknown
+	ix.AddNet([][][2]float64{{{8.010, 53.000}, {8.020, 53.000}}})
+	if res := ix.Place(rt, ix.Bounds()); res.Status != "unmatched" {
+		t.Errorf("ambiguous: %s", res.Status)
+	}
+}
