@@ -29,6 +29,12 @@ Status: early work in progress.
   table and row in the regulation. Rebuilt weekly by the `network` workflow.
 - `data/network/*-report.md`: how every section end was placed, and
   every section that could not be placed (nothing is guessed silently).
+- `data/network/laender/`: the 16 Länder lists ("Nachgeordnetes
+  Streckennetz"), the Autohöfe and Rastplätze. Each row is read as an
+  ordered list of places (an exit, streets, road numbers, a house number)
+  and followed on the OSM street network of that Land; every place says
+  whether it was found. Federal sections that end at a street address are
+  placed the same way.
 
 Rebuild with `go run ./cmd/annex` and `go run ./cmd/network -opl roads.opl
 -poly germany.poly` (see `.github/workflows/network.yml` for the OSM steps).
@@ -42,7 +48,8 @@ data. The `image` workflow publishes `ghcr.io/majidkabir/positivnetz`; see
 Local run: put `maplibre-gl.js` and `maplibre-gl.css` (5.24.1) into
 `web/vendor/`, then `go run ./cmd/server` and open http://localhost:8080.
 
-Coming next: street-level ends, the Länder lists and a route check.
+The map page also has a route check: pick a start and an end, and it says
+whether the placed network connects them, or shows the smallest gap.
 
 ## Licences
 

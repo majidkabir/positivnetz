@@ -3,6 +3,7 @@ package match
 import (
 	"container/heap"
 	"math"
+	"regexp"
 	"sort"
 	"strings"
 
@@ -119,8 +120,12 @@ func haversine(lat1, lon1, lat2, lon2 float64) float64 {
 }
 
 // norm reduces a junction name to a comparable core.
+var reParenPart = regexp.MustCompile(`\s*\([^()]*\)`)
+
 func norm(s string) string {
-	s = strings.ToLower(s)
+	s = strings.ToLower(reParenPart.ReplaceAllString(s, ""))
+	s = strings.ReplaceAll(s, "st. ", "sankt ")
+	s = strings.ReplaceAll(s, "st.", "sankt ")
 	s = strings.ReplaceAll(s, "frankfurt am main", "frankfurt")
 	s = strings.ReplaceAll(s, "süd-west", "südwest")
 	s = strings.ReplaceAll(s, "nord-west", "nordwest")
@@ -370,3 +375,7 @@ func (ix *Index) shortestAvoid(ref string, allowed map[string]bool, avoid func(*
 	}
 	return nil, 0, 0
 }
+
+// NormName reduces a junction name to a comparable core ("AK Köln-Ost",
+// "Kreuz Köln-Ost" and "Köln-Ost" give the same result).
+func NormName(s string) string { return norm(s) }

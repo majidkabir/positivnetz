@@ -27,20 +27,28 @@
     </section>
     <section>
       <label for="road">Straße suchen</label>
-      <input id="road" list="roads" placeholder="z. B. A 7 oder B 96" autocomplete="off">
+      <input id="road" list="roads" placeholder="z. B. A 7, B 96 oder Straßenname" autocomplete="off">
       <datalist id="roads"></datalist>
+    </section>
+    <section>
+      <h2>Strecke prüfen</h2>
+      <p class="muted">Liegt eine Fahrt von A nach B ganz im Positivnetz? Start und Ziel auf der Karte anklicken.</p>
+      <button id="check-start" type="button" disabled>Start und Ziel wählen</button>
+      <div id="check-out"></div>
     </section>
     <section>
       <h2>Ebenen</h2>
       <label><input type="checkbox" id="l-autobahn" checked> Bundesautobahnen</label>
       <label><input type="checkbox" id="l-bundesstrasse" checked> Bundesstraßen</label>
-      <p class="muted">Nachgeordnetes Netz der Länder folgt.</p>
+      <label><input type="checkbox" id="l-laender" checked> Nachgeordnetes Netz der Länder</label>
+      <label><input type="checkbox" id="l-stops" checked> Autohöfe und Rastplätze <span id="stopcount" class="muted"></span></label>
     </section>
     <section>
       <h2>Legende</h2>
       <p><i class="sw ok"></i> Abschnitt verortet</p>
-      <p><i class="sw check"></i> verortet, ein Ende nach Regel gesetzt – bitte prüfen</p>
+      <p><i class="sw check"></i> verortet, aber nicht jede Angabe eindeutig gefunden – bitte prüfen</p>
       <p><i class="dot"></i> Sperrung oder Gewichtsgrenze laut OpenStreetMap <span id="restrcount"></span></p>
+      <p><i class="dot blue"></i> Autohof oder Rastplatz</p>
       <p id="unplaced" class="muted"></p>
     </section>
     <section>
@@ -61,6 +69,7 @@
 </main>
 <script src="vendor/maplibre-gl.js"></script>
 <script src="de.js"></script>
+<script src="route.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,226 @@
+// Command laender places the rows of one Land's list ("Nachgeordnetes
+// Streckennetz") on that Land's OSM street network.
+package main
+
+import (
+	"bufio"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"io"
+	"log"
+	"math"
+	"os"
+	"path/filepath"
+	"strings"
+
+	"github.com/majidkabir/positivnetz/internal/annex"
+	"github.com/majidkabir/positivnetz/internal/local"
+	"github.com/majidkabir/positivnetz/internal/osm"
+)
+
+func main() {
+	land := flag.String("land", "", "Land name as in the annex, e.g. Saarland")
+	oplPath := flag.String("opl", "", "OPL extract of that Land (comma-separated files allowed)")
+	annexPath := flag.String("annex", "data/annex/2026-I-345.json", "parsed annex")
+	out := flag.String("out", "data/network/laender", "output folder")
+	federal := flag.String("federal", "", "folder with autobahn/bundesstrasse-sections.json: retry their street-level sections in this Land")
+	flag.Parse()
+	if *land == "" || *oplPath == "" {
+		log.Fatal("need -land and -opl")
+	}
+	var a annex.Annex
+	b, err := os.ReadFile(*annexPath)
+	must(err)
+	must(json.Unmarshal(b, &a))
+	version := strings.TrimSuffix(filepath.Base(*annexPath), ".json")
+
+	var rs []io.Reader
+	for _, p := range strings.Split(*oplPath, ",") {
+		if p == "-" {
+			rs = append(rs, bufio.NewReaderSize(os.Stdin, 1<<20))
+			continue
+		}
+		f, err := os.Open(p)
+		must(err)
+		defer f.Close()
+		rs = append(rs, bufio.NewReaderSize(f, 1<<20))
+	}
+	d, err := osm.Read(rs...)
+	must(err)
+	ix := local.NewIndex(d)
+	ix.Land = *land
+	bounds := ix.Bounds()
+	log.Printf("%s: %d ways, %d addresses, %d postcodes, %d places", *land, len(d.Ways), len(d.Addresses), len(d.Postcodes), len(d.Places))
+
+	type item struct {
+		ID       string                `json:"id"`
+		Land     string                `json:"land"`
+		Table    int                   `json:"table"`
+		Row      int                   `json:"row"`
+		Section  int                   `json:"section"`
+		Road     string                `json:"road"`
+		Text     string                `json:"text"`
+		Status   string                `json:"status"`
+		Reason   string                `json:"reason,omitempty"`
+		KM       float64               `json:"km,omitempty"`
+		OneWay   bool                  `json:"one_way,omitempty"`
+		Elements []local.ElementResult `json:"elements"`
+	}
+	type feature struct {
+		Type       string         `json:"type"`
+		Geometry   map[string]any `json:"geometry"`
+		Properties item           `json:"properties"`
+	}
+	items := []item{}
+	var feats []feature
+	counts := map[string]int{}
+	for _, t := range a.Tables {
+		if t.Kind != "land" || t.Land != *land {
+			continue
+		}
+		for _, r := range t.Rows {
+			road, house, text := "", "", r.Cells[len(r.Cells)-1]
+			if len(r.Cells) >= 2 {
+				road = r.Cells[0]
+			}
+			if len(r.Cells) == 3 {
+				house = r.Cells[1]
+			}
+			for si, rt := range local.ParseRow(road, house, text) {
+				res := ix.Place(rt, bounds)
+				it := item{ID: fmt.Sprintf("%s/t%d/r%d/s%d", version, t.N, r.N, si+1), Land: *land, Table: t.N, Row: r.N,
+					Section: si + 1, Road: road, Text: rt.Text, Status: res.Status, Reason: res.Reason, KM: res.KM,
+					OneWay: rt.OneWay, Elements: res.Elements}
+				items = append(items, it)
+				counts[res.Status]++
+				if g := geometry(res.Lines); g != nil {
+					feats = append(feats, feature{"Feature", g, it})
+				}
+			}
+		}
+	}
+	if *federal != "" {
+		retryFederal(ix, *federal, *out, *land, a.Fundstelle)
+	}
+	// Autohöfe and Rastplätze of this Land: points
+	var stops []map[string]any
+	for _, t := range a.Tables {
+		if (t.Kind != "autohof" && t.Kind != "rastplatz") || t.Land != *land {
+			continue
+		}
+		for _, r := range t.Rows {
+			if len(r.Cells) < 3 {
+				continue // e.g. "In Schleswig-Holstein sind sämtliche Autohöfe ... anfahrbar."
+			}
+			st := ix.PlaceStop(r.Cells[0], r.Cells[1], r.Cells[2])
+			props := map[string]any{"id": fmt.Sprintf("%s/t%d/r%d", version, t.N, r.N), "kind": t.Kind, "land": *land,
+				"table": t.N, "row": r.N, "name": st.Name, "exit": st.Exit, "road": st.Road, "status": st.Status,
+				"method": st.Method, "note": st.Note}
+			f := map[string]any{"type": "Feature", "properties": props, "geometry": nil}
+			if st.Status != "unmatched" {
+				f["geometry"] = map[string]any{"type": "Point", "coordinates": []float64{round(st.Lon), round(st.Lat)}}
+			}
+			stops = append(stops, f)
+		}
+	}
+	must(os.MkdirAll(*out, 0o755))
+	slug := strings.ToLower(strings.NewReplacer("ä", "ae", "ö", "oe", "ü", "ue", " ", "-").Replace(*land))
+	fc := map[string]any{"type": "FeatureCollection", "features": feats, "counts": counts, "land": *land,
+		"license": "ODbL-1.0; contains OpenStreetMap data © OpenStreetMap contributors", "source": a.Fundstelle}
+	jb, err := json.Marshal(fc)
+	must(err)
+	must(os.WriteFile(filepath.Join(*out, slug+".geojson"), jb, 0o644))
+	ib, err := json.Marshal(items)
+	must(err)
+	must(os.WriteFile(filepath.Join(*out, slug+"-sections.json"), ib, 0o644))
+	if len(stops) > 0 {
+		sb, err := json.Marshal(map[string]any{"type": "FeatureCollection", "features": stops})
+		must(err)
+		must(os.WriteFile(filepath.Join(*out, slug+"-stops.geojson"), sb, 0o644))
+	}
+	log.Printf("%s: %v", *land, counts)
+}
+
+func geometry(lines [][][2]float64) map[string]any {
+	var out [][][]float64
+	for _, l := range lines {
+		if len(l) < 2 {
+			continue
+		}
+		var c [][]float64
+		for _, p := range l {
+			c = append(c, []float64{round(p[0]), round(p[1])})
+		}
+		out = append(out, c)
+	}
+	switch len(out) {
+	case 0:
+		return nil
+	case 1:
+		return map[string]any{"type": "LineString", "coordinates": out[0]}
+	}
+	return map[string]any{"type": "MultiLineString", "coordinates": out}
+}
+
+func round(x float64) float64 { return math.Round(x*1e6) / 1e6 }
+
+func must(err error) {
+	if err != nil {
+		log.Fatal(err)
+	}
+}
+
+// retryFederal places federal sections that ended at a street address, if
+// their postcodes lie in this Land. It writes federal-<land>.geojson with
+// the same properties the federal files use.
+func retryFederal(ix *local.Index, dir, out, land, source string) {
+	type section struct {
+		ID     string `json:"id"`
+		Road   string `json:"road"`
+		Table  int    `json:"table"`
+		Row    int    `json:"row"`
+		Text   string `json:"text"`
+		Status string `json:"status"`
+		Reason string `json:"reason"`
+	}
+	var feats []map[string]any
+	var items []map[string]any
+	for _, kind := range []string{"autobahn", "bundesstrasse"} {
+		b, err := os.ReadFile(filepath.Join(dir, kind+"-sections.json"))
+		if err != nil {
+			continue
+		}
+		var ss []section
+		must(json.Unmarshal(b, &ss))
+		for _, s := range ss {
+			if s.Status != "unmatched" || !strings.Contains(s.Reason, "street-level") {
+				continue
+			}
+			routes := local.ParseRow(s.Road, "", "von "+s.Text)
+			if len(routes) == 0 || !ix.Covers(routes[0].PLZ) {
+				continue
+			}
+			rt := routes[0]
+			// the federal road itself runs along the section
+			rt.Elements = append([]local.Element{rt.Elements[0], {Text: s.Road, Names: []string{s.Road}, Role: "along"}}, rt.Elements[1:]...)
+			res := ix.Place(rt, local.Box{})
+			it := map[string]any{"id": s.ID, "road": s.Road, "table": s.Table, "row": s.Row, "text": s.Text,
+				"status": res.Status, "reason": res.Reason, "km": res.KM, "kind": kind, "elements": res.Elements,
+				"source": source, "placed_by": "street network of " + land}
+			items = append(items, it)
+			if g := geometry(res.Lines); g != nil {
+				feats = append(feats, map[string]any{"type": "Feature", "geometry": g, "properties": it})
+			}
+		}
+	}
+	if len(items) == 0 {
+		return
+	}
+	must(os.MkdirAll(out, 0o755))
+	slug := strings.ToLower(strings.NewReplacer("ä", "ae", "ö", "oe", "ü", "ue", " ", "-").Replace(land))
+	jb, err := json.Marshal(map[string]any{"type": "FeatureCollection", "features": feats, "sections": items})
+	must(err)
+	must(os.WriteFile(filepath.Join(out, "federal-"+slug+".geojson"), jb, 0o644))
+	log.Printf("%s: retried %d federal sections", land, len(items))
+}

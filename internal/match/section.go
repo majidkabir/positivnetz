@@ -29,7 +29,19 @@ type Result struct {
 	// Restrictions found on the OSM ways of the section (closures, weight
 	// limits below 40 t). From OSM, not from the regulation.
 	Restrictions []Restriction `json:"restrictions,omitempty"`
+	// Interchanges (Kreuz, Dreieck) the section passes: where it connects to
+	// other motorways.
+	Interchanges []Interchange `json:"interchanges,omitempty"`
 	Path         [][]float64   `json:"-"` // lon, lat
+}
+
+// Interchange is a motorway junction node named Kreuz or Dreieck.
+type Interchange struct {
+	Name string  `json:"name"`
+	Key  string  `json:"key"` // normalised name, the same on every road
+	Node int64   `json:"osm_node"`
+	Lat  float64 `json:"lat"`
+	Lon  float64 `json:"lon"`
 }
 
 // Restriction is a closure or weight limit on part of a section.
@@ -150,9 +162,18 @@ func (ix *Index) Place(g *Graph, road string, s Segment) Result {
 	for i := range r.Points {
 		r.Points[i].Lat, r.Points[i].Lon, _ = ix.D.Coord(r.Points[i].Node)
 	}
+	seenX := map[string]bool{}
 	for _, n := range path {
 		la, lo, _ := ix.D.Coord(n)
 		r.Path = append(r.Path, []float64{lo, la})
+		if j, ok := ix.jByID[n]; ok && j.Name != "" {
+			for _, part := range strings.Split(j.Name, ";") {
+				if isInterchange(part) && !seenX[norm(part)] {
+					seenX[norm(part)] = true
+					r.Interchanges = append(r.Interchanges, Interchange{Name: part, Key: norm(part), Node: n, Lat: la, Lon: lo})
+				}
+			}
+		}
 	}
 	if rs := ix.restrictions(road, path); len(rs) > 0 {
 		// Only report restrictions the section cannot avoid: often a parallel

@@ -28,9 +28,9 @@ jobs:
           set -euo pipefail
           sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool >/dev/null
           if [ ! -f germany-latest.osm.pbf ] || [ -n "$(find germany-latest.osm.pbf -mtime +6)" ]; then
-            curl -fsSL -o germany-latest.osm.pbf https://download.geofabrik.de/europe/germany-latest.osm.pbf
+            curl -fsSL --retry 5 --retry-all-errors --retry-delay 20 -o germany-latest.osm.pbf https://download.geofabrik.de/europe/germany-latest.osm.pbf
           fi
-          curl -fsSL -o germany.poly https://download.geofabrik.de/europe/germany.poly
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 20 -o germany.poly https://download.geofabrik.de/europe/germany.poly
           osmium fileinfo -g header.option.osmosis_replication_timestamp germany-latest.osm.pbf | cut -c1-10 > osm-date.txt
           osmium tags-filter germany-latest.osm.pbf \
             w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary,secondary_link,tertiary,tertiary_link \
@@ -46,7 +46,105 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -qm "network: OSM data of $(cat osm-date.txt)"
+          git pull --rebase -q origin "${GITHUB_REF_NAME}"
+          git push
+  laender:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - { slug: baden-wuerttemberg, name: "Baden-Württemberg" }
+          - { slug: bayern, name: "Bayern" }
+          - { slug: berlin, name: "Berlin" }
+          - { slug: brandenburg, name: "Brandenburg" }
+          - { slug: bremen, name: "Bremen" }
+          - { slug: hamburg, name: "Hamburg" }
+          - { slug: hessen, name: "Hessen" }
+          - { slug: mecklenburg-vorpommern, name: "Mecklenburg-Vorpommern" }
+          - { slug: niedersachsen, name: "Niedersachsen" }
+          - { slug: nordrhein-westfalen, name: "Nordrhein-Westfalen" }
+          - { slug: rheinland-pfalz, name: "Rheinland-Pfalz" }
+          - { slug: saarland, name: "Saarland" }
+          - { slug: sachsen, name: "Sachsen" }
+          - { slug: sachsen-anhalt, name: "Sachsen-Anhalt" }
+          - { slug: schleswig-holstein, name: "Schleswig-Holstein" }
+          - { slug: thueringen, name: "Thüringen" }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }} # includes the federal data the build job just committed
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Cache OSM Germany
+        uses: actions/cache/restore@v4
+        with:
+          path: germany-latest.osm.pbf
+          key: osm-de-${{ github.run_id }}
+          restore-keys: osm-de-
+      - name: Street-level extract of the Land
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool >/dev/null
+          if [ ! -f germany-latest.osm.pbf ]; then
+            curl -fsSL --retry 8 --retry-all-errors --retry-delay 45 -o germany-latest.osm.pbf https://download.geofabrik.de/europe/germany-latest.osm.pbf
+          fi
+          # the Land's outline (with Geofabrik's margin around the border)
+          osmium extract -p "sources/polys/${{ matrix.slug }}.poly" -s simple germany-latest.osm.pbf -o land.osm.pbf --overwrite
+          rm germany-latest.osm.pbf
+          osmium tags-filter land.osm.pbf \
+            w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary,secondary_link,tertiary,tertiary_link,unclassified,residential,living_street,service,road,construction \
+            nwr/addr:housenumber n/place r/boundary=postal_code r/admin_level=2,4 \
+            n/highway=motorway_junction nwr/highway=services,rest_area nwr/amenity=fuel \
+            -o detail.osm.pbf --overwrite
+          rm land.osm.pbf
+          ls -la detail.osm.pbf
+      - name: Place the Land's list
+        run: |
+          set -euo pipefail
+          go build -o laender ./cmd/laender
+          mkdir -p out
+          osmium cat detail.osm.pbf -f opl,add_metadata=false -o - | \
+            /usr/bin/time -v ./laender -land "${{ matrix.name }}" -opl - -federal data/network -out out 2> >(tee log.txt >&2)
+          grep -E "Maximum resident|Elapsed" log.txt || true
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: laender-${{ matrix.slug }}
+          path: out/
+          retention-days: 3
+  laender-commit:
+    needs: laender
+    if: always() && needs.laender.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: laender-*
+          path: artifacts
+      - name: Commit if changed
+        run: |
+          set -euo pipefail
+          # keep the previous result of a Land whose job failed this time
+          mkdir -p data/network/laender
+          for d in artifacts/laender-*; do cp -f "$d"/* data/network/laender/ 2>/dev/null || true; done
+          git add data/network/laender
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "network: Länder lists"
+          git pull --rebase -q origin "${GITHUB_REF_NAME}"
           git push
   image:
-    needs: build
+    needs: [build, laender-commit]
+    if: always() && needs.build.result == 'success'
     uses: ./.github/workflows/image.yml

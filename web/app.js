@@ -1,8 +1,10 @@
 "use strict";
 // Lang-Lkw-Positivnetz map. All text from data is inserted with textContent.
 
-const KINDS = { autobahn: "Bundesautobahnen", bundesstrasse: "Bundesstraßen" };
+const KINDS = { autobahn: "Bundesautobahnen", bundesstrasse: "Bundesstraßen", laender: "Nachgeordnetes Netz der Länder" };
 const TABLE = { autobahn: "Tabelle Bundesautobahnen", bundesstrasse: "Tabelle Bundesstraßen" };
+const FOUND = { street: "Straße gefunden", junction: "Anschlussstelle gefunden", address: "Hausnummer gefunden",
+  border: "Landesgrenze gefunden", place: "Ortsangabe", skipped: "in OSM nicht gefunden, ausgelassen" };
 const LAW = "https://www.gesetze-im-internet.de/lkw_berlstvausnv/anlage.html";
 const METHOD = {
   junction: "Anschlussstelle/Knoten nach Name",
@@ -64,6 +66,7 @@ const data = {};
 
 async function load() {
   const meta = await (await fetch("data/meta.json")).json();
+  data.meta = meta;
   document.getElementById("stand").textContent =
     `Verordnung: ${meta.source || "?"} · OpenStreetMap-Stand: ${meta.osm_date || "?"}`;
   if (meta.imprint_url && /^https?:\/\//.test(meta.imprint_url)) {
@@ -72,14 +75,19 @@ async function load() {
   if (meta.legal_url && /^https?:\/\//.test(meta.legal_url)) {
     document.querySelector("footer").append(" · ", el("a", "Datenschutz", { href: meta.legal_url }));
   }
-  const unplaced = (meta.autobahn?.unmatched || 0) + (meta.bundesstrasse?.unmatched || 0);
+  let unplaced = (meta.autobahn?.unmatched || 0) + (meta.bundesstrasse?.unmatched || 0);
+  for (const c of Object.values(meta.laender || {})) unplaced += c.unmatched || 0;
   const up = document.getElementById("unplaced");
   up.append(`${unplaced} Abschnitte sind noch nicht verortet, meist weil ein Ende eine Straßenadresse ist. `);
   up.append(el("a", "Liste aller Abschnitte", { href: "abschnitte.html" }));
   const roads = new Set();
   for (const kind of Object.keys(KINDS)) {
-    data[kind] = await (await fetch(`data/${kind}.geojson`)).json();
-    data[kind].features.forEach((f) => roads.add(f.properties.road));
+    const r = await fetch(`data/${kind}.geojson`);
+    data[kind] = r.ok ? await r.json() : { type: "FeatureCollection", features: [] };
+    data[kind].features.forEach((f) => {
+      const road = f.properties.road;
+      if (/^(A|B|L|K|S|St) \d/.test(road || "")) roads.add(road);
+    });
   }
   const dl = document.getElementById("roads");
   [...roads].sort(roadOrder).forEach((r) => dl.append(el("option", null, { value: r })));
@@ -93,7 +101,7 @@ function roadOrder(a, b) {
 
 const ready = Promise.all([load(), mapReady]);
 
-ready.then(() => {
+ready.then(async () => {
   for (const kind of Object.keys(KINDS)) {
     map.addSource(kind, { type: "geojson", data: data[kind] });
     map.addLayer({
@@ -106,10 +114,10 @@ ready.then(() => {
       layout: { "line-cap": "round", "line-join": "round" },
       paint: {
         "line-color": ["match", ["get", "status"], "matched", "#1f7a4a", "#d98a00"],
-        "line-width": ["interpolate", ["linear"], ["zoom"], 5, kind === "autobahn" ? 2 : 2.4, 12, 6],
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, kind === "autobahn" ? 2 : kind === "laender" ? 1.6 : 2.4, 12, 6],
       },
     });
-    map.on("click", kind, (e) => show(kind, e.features[0]));
+    map.on("click", kind, (e) => { if (!picking) show(kind, e.features[0]); });
     map.on("mouseenter", kind, () => (map.getCanvas().style.cursor = "pointer"));
     map.on("mouseleave", kind, () => (map.getCanvas().style.cursor = ""));
     document.getElementById("l-" + kind).addEventListener("change", (ev) => {
@@ -118,6 +126,21 @@ ready.then(() => {
       map.setLayoutProperty(kind + "-casing", "visibility", v);
     });
   }
+  // Autohöfe and Rastplätze
+  const sr = await fetch("data/stops.geojson");
+  data.stops = sr.ok ? await sr.json() : { type: "FeatureCollection", features: [] };
+  map.addSource("stops", { type: "geojson", data: data.stops });
+  map.addLayer({ id: "stops", type: "circle", source: "stops", minzoom: 6,
+    paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 6, 4, 12, 8], "circle-color": "#1d5fa8",
+      "circle-opacity": ["match", ["get", "status"], "matched", 1, 0.55],
+      "circle-stroke-color": "#fff", "circle-stroke-width": 1.5 } });
+  map.on("click", "stops", (e) => showStop(e.features[0].properties));
+  map.on("mouseenter", "stops", () => (map.getCanvas().style.cursor = "pointer"));
+  map.on("mouseleave", "stops", () => (map.getCanvas().style.cursor = ""));
+  document.getElementById("l-stops").addEventListener("change", (ev) =>
+    map.setLayoutProperty("stops", "visibility", ev.target.checked ? "visible" : "none"));
+  document.getElementById("stopcount").textContent = `(${data.stops.features.length})`;
+
   // closures and weight limits from OSM, as points
   const pts = [];
   for (const kind of Object.keys(KINDS)) for (const f of data[kind].features) {
@@ -137,14 +160,29 @@ ready.then(() => {
   map.on("mouseenter", "restr", () => (map.getCanvas().style.cursor = "pointer"));
   map.on("mouseleave", "restr", () => (map.getCanvas().style.cursor = ""));
   document.getElementById("restrcount").textContent = pts.length ? `(${pts.length})` : "(keine)";
+  // route check
+  Route.build(["autobahn", "bundesstrasse", "laender"].map((k) => [k, data[k]]));
+  map.addSource("check", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+  map.addLayer({ id: "check-line", type: "line", source: "check", filter: ["==", ["get", "t"], "path"],
+    paint: { "line-color": "#0b5cad", "line-width": 7, "line-opacity": 0.55 } });
+  map.addLayer({ id: "check-gap", type: "line", source: "check", filter: ["==", ["get", "t"], "gap"],
+    paint: { "line-color": "#c62828", "line-width": 4, "line-dasharray": [1.5, 1.2] } });
+  map.addLayer({ id: "check-pts", type: "circle", source: "check", filter: ["==", ["get", "t"], "pt"],
+    paint: { "circle-radius": 7, "circle-color": "#0b5cad", "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
+  setupCheck();
   map.addSource("sel", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
   map.addLayer({ id: "sel", type: "line", source: "sel", paint: { "line-color": "#0b5cad", "line-width": 7, "line-opacity": 0.45 } }, "autobahn-casing");
   document.getElementById("road").addEventListener("change", (ev) => zoomRoad(ev.target.value.trim()));
 });
 
 function zoomRoad(road) {
-  const feats = [];
+  let feats = [];
   for (const kind of Object.keys(KINDS)) feats.push(...data[kind].features.filter((f) => f.properties.road === road));
+  if (!feats.length && road.length >= 3) {
+    // a street or place name: search the section texts
+    const q = road.toLowerCase();
+    for (const kind of Object.keys(KINDS)) feats.push(...data[kind].features.filter((f) => (f.properties.text || "").toLowerCase().includes(q)));
+  }
   if (!feats.length) return;
   map.getSource("sel").setData({ type: "FeatureCollection", features: feats });
   const b = new maplibregl.LngLatBounds();
@@ -156,9 +194,64 @@ function coords(g) {
   return g.type === "LineString" ? g.coordinates : g.coordinates.flat();
 }
 
+const STOPKIND = { autohof: "Autohof (Fahrtstrecke zum Autohof freigegeben)", rastplatz: "Geeigneter Rastplatz" };
+const STOPMETHOD = { address: "nach Adresse gesetzt", "osm-name": "nach Namen in OSM gesetzt",
+  "between-exits": "zwischen den beiden Anschlussstellen gesetzt (Rastplatz in OSM nicht gefunden)",
+  exit: "an der Anschlussstelle gesetzt (Autohof in OSM nicht gefunden)" };
+
+function showStop(p) {
+  const d = document.getElementById("detail");
+  d.replaceChildren();
+  d.hidden = false;
+  d.append(el("h3", p.name));
+  d.append(el("div", `${STOPKIND[p.kind] || p.kind} · ${p.land}`, { class: "muted" }));
+  const dl = el("dl");
+  const row = (k, v) => { dl.append(el("dt", k)); const dd = el("dd"); dd.append(v); dl.append(dd); };
+  if (p.exit) row("Anschluss", p.exit);
+  if (p.road) row(p.kind === "autohof" ? "Knoten" : "Strecke", p.road);
+  const src = el("span");
+  src.append(`Anlage zu § 2 Abs. 1, Tabelle ${p.table}, Zeile ${p.row} – `, el("a", "Verordnungstext", { href: LAW, rel: "noopener" }));
+  row("Quelle", src);
+  row("Position", STOPMETHOD[p.method] || "–");
+  d.append(dl);
+  d.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function showLand(f) {
+  const p = f.properties;
+  const els = typeof p.elements === "string" ? JSON.parse(p.elements) : p.elements || [];
+  const d = document.getElementById("detail");
+  d.replaceChildren();
+  d.hidden = false;
+  d.append(el("h3", p.road && p.road !== "Gemeindestraße" ? p.road : (p.text || "").split(",")[0]));
+  d.append(el("div", `Nachgeordnetes Streckennetz ${p.land}${p.one_way ? " · nur in angegebener Fahrtrichtung" : ""}`, { class: "muted" }));
+  d.append(el("blockquote", p.text));
+  const dl = el("dl");
+  const row = (k, v) => { dl.append(el("dt", k)); const dd = el("dd"); dd.append(v); dl.append(dd); };
+  const src = el("span");
+  src.append(`Anlage zu § 2 Abs. 1, Tabelle ${p.table}, Zeile ${p.row} (${(data.meta || {}).source || ""}) – `, el("a", "Verordnungstext", { href: LAW, rel: "noopener" }));
+  row("Quelle", src);
+  row("Länge", p.km ? `${dec(p.km)} km (OSM)` : "–");
+  const ul = el("ul", null, { class: "els" });
+  for (const e of els) {
+    const li = el("li", e.text);
+    li.append(el("span", ` – ${FOUND[e.found] || e.found}${e.note && e.found !== "skipped" ? ` (${de(e.note)})` : ""}`, { class: e.found === "skipped" ? "note" : "muted" }));
+    ul.append(li);
+  }
+  row("Orte", ul);
+  d.append(dl);
+  if (p.reason) d.append(el("p", "Hinweis: " + de(p.reason), { class: "note" }));
+  if (p.status !== "matched") d.append(el("p", "Nicht alle Orte des Textes wurden gefunden. Bitte mit dem Verordnungstext abgleichen.", { class: "note" }));
+  map.getSource("sel").setData({ type: "FeatureCollection", features: [f] });
+  d.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
 function show(kind, hit) {
   // use the source feature: rendered features cannot be passed back to setData
   const f = data[kind].features.find((x) => x.properties.id === hit.properties.id) || hit;
+  if (kind === "laender" || f.properties.placed_by) {
+    if (kind === "laender") return showLand(f);
+  }
   const p = f.properties;
   const points = typeof p.points === "string" ? JSON.parse(p.points) : p.points;
   if (typeof p.restrictions === "string") p.restrictions = JSON.parse(p.restrictions);
@@ -166,7 +259,7 @@ function show(kind, hit) {
   d.replaceChildren();
   d.hidden = false;
   d.append(el("h3", p.road));
-  d.append(el("div", `${KINDS[kind]} · Abschnitt ${p.segment}`, { class: "muted" }));
+  d.append(el("div", `${KINDS[kind]} · Abschnitt ${p.segment || 1}${p.placed_by ? " · über das Straßennetz gesetzt" : ""}`, { class: "muted" }));
   const q = el("blockquote", p.text);
   d.append(q);
   const dl = el("dl");
@@ -195,4 +288,60 @@ function show(kind, hit) {
   if (p.status !== "matched") d.append(el("p", "Mindestens ein Ende wurde nach einer Regel gesetzt. Bitte mit dem Verordnungstext abgleichen.", { class: "note" }));
   map.getSource("sel").setData({ type: "FeatureCollection", features: [f] });
   d.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+// ---- route check UI ----
+let picking = 0, picks = [];
+function setupCheck() {
+  const btn = document.getElementById("check-start");
+  btn.disabled = false;
+  btn.addEventListener("click", () => {
+    picking = 1; picks = [];
+    document.getElementById("check-out").textContent = "Klicken Sie auf der Karte den Start.";
+    map.getCanvas().style.cursor = "crosshair";
+    drawCheck([]);
+  });
+  map.on("click", (e) => {
+    if (!picking) return;
+    e.preventDefault();
+    picks.push([e.lngLat.lng, e.lngLat.lat]);
+    drawCheck(picks.map((p) => ({ type: "Feature", properties: { t: "pt" }, geometry: { type: "Point", coordinates: p } })));
+    if (picking === 1) {
+      picking = 2;
+      document.getElementById("check-out").textContent = "Jetzt das Ziel anklicken.";
+      return;
+    }
+    picking = 0;
+    map.getCanvas().style.cursor = "";
+    runCheck();
+  });
+}
+
+function drawCheck(features) {
+  map.getSource("check").setData({ type: "FeatureCollection", features });
+}
+
+function runCheck() {
+  const out = document.getElementById("check-out");
+  out.replaceChildren();
+  const r = Route.check(picks[0], picks[1]);
+  const pts = picks.map((p) => ({ type: "Feature", properties: { t: "pt" }, geometry: { type: "Point", coordinates: p } }));
+  if (r.error) {
+    out.append(el("p", `${r.error === "start" ? "Der Start" : "Das Ziel"} liegt mehr als 3 km vom verorteten Netz entfernt. Bitte näher an eine Linie klicken.`, { class: "note" }));
+    drawCheck(pts);
+    return;
+  }
+  if (r.ok) {
+    out.append(el("p", `Verbunden: ${dec(r.km.toFixed(1))} km auf dem verorteten Positivnetz, über ${r.sections.length} Abschnitte.`, { class: "ok" }));
+    drawCheck([...pts, { type: "Feature", properties: { t: "path" }, geometry: { type: "LineString", coordinates: r.path } }]);
+  } else if (r.gap) {
+    out.append(el("p", `Keine durchgehende Verbindung. Die kleinste Lücke im verorteten Netz ist ${dec(r.gap.km.toFixed(1))} km lang (rot gestrichelt).`, { class: "note" }));
+    drawCheck([...pts, { type: "Feature", properties: { t: "gap" }, geometry: { type: "LineString", coordinates: [r.gap.from, r.gap.to] } }]);
+    const b = new maplibregl.LngLatBounds(r.gap.from, r.gap.from).extend(r.gap.to);
+    map.fitBounds(b, { padding: 120, maxZoom: 13 });
+  } else {
+    out.append(el("p", "Keine Verbindung gefunden.", { class: "note" }));
+    drawCheck(pts);
+  }
+  out.append(el("p", "Geprüft wird nur das verortete Netz: noch nicht verortete Abschnitte fehlen, eine Lücke kann daher auch dort liegen. Fahrtrichtungen werden nicht geprüft. Keine Rechtsauskunft.", { class: "muted" }));
 }

@@ -1,0 +1,102 @@
+package local
+
+import (
+	"strings"
+	"testing"
+
+	"github.com/majidkabir/positivnetz/internal/osm"
+)
+
+// A 1 exit "Nordstadt" (n1) - link - Hafenstraße (n2-n3) - Kaistraße (n3-n4),
+// a parallel unnamed service road n2-n5-n4, and Kaistraße 5 near n4.
+const town = `n1 Thighway=motorway_junction,name=Nordstadt x8.000 y53.000
+n2 x8.002 y53.000
+n3 x8.004 y53.000
+n4 x8.004 y53.002
+n5 x8.003 y53.001
+n6 Taddr:street=Kaistraße,addr:housenumber=5,addr:postcode=12345 x8.0041 y53.0021
+n10 x7.99 y52.99
+n11 x8.02 y52.99
+n12 x8.02 y53.01
+w1 Thighway=motorway_link Nn1,n2
+w2 Thighway=secondary,name=Hafenstraße Nn2,n3
+w3 Thighway=residential,name=Kaistraße Nn3,n4
+w4 Thighway=service Nn2,n5,n4
+w9 Tboundary=postal_code Nn10,n11,n12,n10
+r1 Tboundary=postal_code,postal_code=12345 Mw9@outer
+`
+
+func TestPlaceRoute(t *testing.T) {
+	d, err := osm.Read(strings.NewReader(town))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ix := NewIndex(d)
+	rt := ParseRow("Gemeindestraße", "", "von A 1 (AS Nordstadt) über Hafenstraße bis Kaistraße 5, 12345 Hafenstadt")[0]
+	res := ix.Place(rt, ix.Bounds())
+	if res.Status != "matched" {
+		t.Fatalf("status %s: %s %+v", res.Status, res.Reason, res.Elements)
+	}
+	// the route follows the named streets, not the shorter service road
+	l := res.Lines[0]
+	if len(l) != 4 || l[2] != [2]float64{8.004, 53.000} {
+		t.Errorf("path = %v", l)
+	}
+	if res.Elements[len(res.Elements)-1].Found != "address" {
+		t.Errorf("house number not used: %+v", res.Elements)
+	}
+	whole := ix.Place(ParseRow("Kaistraße", "", "12345 Hafenstadt")[0], ix.Bounds())
+	if whole.Status != "matched" || len(whole.Lines) != 1 {
+		t.Errorf("whole street: %+v", whole)
+	}
+	miss := ix.Place(ParseRow("", "", "von Gibtsnichtweg bis Auchnichtstraße, 12345 Hafenstadt")[0], ix.Bounds())
+	if miss.Status != "unmatched" {
+		t.Errorf("unknown streets placed: %+v", miss)
+	}
+}
+
+func TestPlaceStop(t *testing.T) {
+	opl := town + `n20 Thighway=rest_area,name=Rastplatz%20%Fuchsberg%20%Nord x8.01 y53.0
+n21 Thighway=motorway_junction,name=Südstadt x8.02 y53.0
+n22 Taddr:street=Am%20%Hof,addr:housenumber=3,addr:postcode=12345 x8.005 y53.003
+`
+	d, err := osm.Read(strings.NewReader(opl))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ix := NewIndex(d)
+	if s := ix.PlaceStop("Autohof Hafen (Am Hof 3, 12345 Hafenstadt)", "AS Nordstadt", "A 1/L 5"); s.Method != "address" || s.Lat != 53.003 {
+		t.Errorf("address stop: %+v", s)
+	}
+	if s := ix.PlaceStop("Tankstelle mit Raststätte Fuchsberg", "zwischen AS Nordstadt und AS Südstadt", "A 1"); s.Method != "osm-name" {
+		t.Errorf("named rest area: %+v", s)
+	}
+	if s := ix.PlaceStop("Rastanlage Km 12,3", "zwischen AS Nordstadt und AS Südstadt", "A 1"); s.Method != "between-exits" || s.Status != "approx" {
+		t.Errorf("between exits: %+v", s)
+	}
+	if s := ix.PlaceStop("Autohof X", "AS Gibtsnicht", "A 1"); s.Status != "unmatched" {
+		t.Errorf("unknown stop placed: %+v", s)
+	}
+}
+
+func TestPreferAlongRoad(t *testing.T) {
+	// B 64 runs east; K 9 leaves it at n2 and meets K 3 at n4; B 64 also
+	// reaches K 3 (n5-n4) on a shorter way. "K 9 von B 64 bis K 3" must
+	// follow K 9.
+	opl := `n1 x8.00 y51.00
+n2 x8.01 y51.00
+n3 x8.02 y51.01
+n4 x8.03 y51.00
+n5 x8.025 y51.00
+n9 x8.03 y51.02
+w1 Thighway=primary,ref=B%20%64 Nn1,n2,n5,n4
+w2 Thighway=tertiary,ref=K%20%9,name=Am%20%Postdamm Nn2,n3,n4
+w3 Thighway=tertiary,ref=K%20%3 Nn4,n9
+`
+	d, _ := osm.Read(strings.NewReader(opl))
+	ix := NewIndex(d)
+	res := ix.Place(ParseRow("K 9", "", "K 9 (Am Postdamm) von B 64 bis Abzweig K 3")[0], ix.Bounds())
+	if res.Status != "matched" || len(res.Lines) != 1 || len(res.Lines[0]) != 3 || res.Lines[0][1] != [2]float64{8.02, 51.01} {
+		t.Errorf("route = %+v %v", res.Lines, res.Reason)
+	}
+}
