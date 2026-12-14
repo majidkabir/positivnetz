@@ -31,3 +31,4 @@ a { color: #0b5cad; }
 }
 .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #c62828; border: 2px solid #fff; box-shadow: 0 0 0 1px #c62828; vertical-align: middle; margin: 0 11px 0 5px; }
 .restr { background: #fdecea; border-left: 4px solid #c62828; padding: 6px 9px; font-size: 13.5px; }
+.info { background: #e8f1fb; border-left: 4px solid #0b5cad; padding: 8px 10px; font-size: 13.5px; }

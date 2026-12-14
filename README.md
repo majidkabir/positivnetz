@@ -1,7 +1,9 @@
 # positivnetz
 
 An open, source-linked map of Germany's **Lang-Lkw Positivnetz**: the roads on
-which longer trucks may run under the *LKWÜberlStVAusnV*.
+which longer trucks of types 2 to 5 may run under the *LKWÜberlStVAusnV*.
+(Since 21 Nov 2026, type 1, the extended semi-trailer, may use the whole road
+network, § 2 (2).)
 
 Every road section in the data points back to its line in the annex of the
 regulation. The project also shows what changed between amendments and checks
