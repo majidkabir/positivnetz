@@ -194,11 +194,12 @@ func retryFederal(ix *local.Index, dir, out, land, source string) {
 		var ss []section
 		must(json.Unmarshal(b, &ss))
 		for _, s := range ss {
-			if s.Status != "unmatched" || !strings.Contains(s.Reason, "street-level") {
+			if s.Status != "unmatched" || !(strings.Contains(s.Reason, "street-level") || strings.Contains(s.Reason, "no OSM junction or crossing")) {
 				continue
 			}
 			routes := local.ParseRow(s.Road, "", "von "+s.Text)
-			if len(routes) == 0 || !ix.Covers(routes[0].PLZ) {
+			// in this Land: by postcode, or a named town with the road nearby
+			if len(routes) == 0 || !(ix.Covers(routes[0].PLZ) || len(routes[0].PLZ) == 0 && ix.TownOnRoad(routes[0].Towns, s.Road)) {
 				continue
 			}
 			rt := routes[0]

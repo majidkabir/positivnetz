@@ -68,3 +68,37 @@ func TestStreetKey(t *testing.T) {
 		t.Error("street keys differ")
 	}
 }
+
+func TestHouseNumbers(t *testing.T) {
+	cases := []struct{ road, text, want string }{
+		{"Schleyerstraße", "bis Hausnummer 1, 36041 Fulda", "along:Schleyerstraße#1"},
+		{"Gemeindestraße", "Daniel-Eckhardt-Straße von Abzweig Hausnummer 19 bis Hausnummer 7, 45356 Essen",
+			"from:Daniel-Eckhardt-Straße#19 along:Daniel-Eckhardt-Straße# to:Daniel-Eckhardt-Straße#7"},
+		{"", "von B 96 (AS Oranienburg-Süd) über Hans-Grade-Straße bis Hausnummer 1 (Fuhrbetrieb Fromm GmbH), 16515 Oranienburg",
+			"from:# via:Hans-Grade-Straße# to:Hans-Grade-Straße#1"},
+		{"Industriestraße", "Übergang von der Jossastraße bis jeweils zur Hausnummer 50, 54 und 56, 36272 Niederaula",
+			"from:Jossastraße# along:Industriestraße# to:Industriestraße#50"},
+		{"Gemeindestraße", "Gemeinde Göhlen: Picher Weg, von Abzweig L 07 (Hauptstraße) bis Hausnummer 11",
+			"from:L 07# along:Picher Weg# to:Picher Weg#11"},
+	}
+	for _, c := range cases {
+		r := ParseRow(c.road, "", c.text)[0]
+		var got []string
+		for _, e := range r.Elements {
+			n := ""
+			if len(e.Names) > 0 {
+				n = e.Names[0]
+			}
+			got = append(got, e.Role+":"+n+"#"+e.HouseNo)
+		}
+		if g := strings.Join(got, " "); g != c.want {
+			t.Errorf("%s\n got  %s\n want %s", c.text, g, c.want)
+		}
+	}
+	if r := ParseRow("Gemeindestraße", "", "Gemeinde Göhlen: Picher Weg, von Abzweig L 07 (Hauptstraße) bis Hausnummer 11")[0]; len(r.Towns) != 1 || r.Towns[0] != "Göhlen" {
+		t.Errorf("towns %v", r.Towns)
+	}
+	if e := ParseRow("", "", "von L 680 bis In der Mark, 33378 Rheda-Wiedenbrück")[0].Elements[1]; e.Names[0] != "In der Mark" {
+		t.Errorf("names %v", e.Names)
+	}
+}
