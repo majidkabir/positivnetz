@@ -8,7 +8,7 @@ const GROUNDS = [
   ["Verordnungstext nennt nur ein Ende", /only one end/],
   ["Anfang und Ende fallen zusammen", /same point/],
   ["Name in OSM nicht gefunden", /places found|street not found|not found in OSM|no OSM junction|endpoint not found|no OSM motorway/],
-  ["Strecke in OSM unsicher", /named roads|km for ends|leaves|no connected OSM route/],
+  ["Strecke in OSM unsicher", /named roads|km for ends|leaves|no connected OSM route|far from the postcode/],
 ];
 const groundOf = (s) => {
   if (s.status !== "unmatched") return "";

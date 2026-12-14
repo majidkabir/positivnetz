@@ -47,6 +47,7 @@ const DE_NOTES = [
   [/^the text gives only one end, and in OSM the street goes on past it \(or meets it more than once\); not drawn$/, "der Text nennt nur ein Ende, und die Straße geht in OSM dort weiter (oder trifft mehrfach darauf); daher nicht gezeichnet"],
   [/^the text gives only one end; drawn from the far end of the street$/, "der Text nennt nur ein Ende; vom anderen Ende der Straße an gezeichnet"],
   [/^the text gives only one end; start taken where the street meets the next placed Positivnetz section$/, "der Text nennt nur ein Ende; Anfang dort, wo die Straße auf den nächsten verorteten Abschnitt trifft"],
+  [/^a road was found only far from the postcode, and the OSM route \((.+) km\) does not follow the named roads closely; not drawn$/, "eine Straße wurde nur weit entfernt von der Postleitzahl gefunden, und die OSM-Strecke ($1 km) folgt den genannten Straßen nicht genau; daher nicht gezeichnet"],
   [/^spelled "(.+)" in OSM$/, "in OSM „$1“ geschrieben"],
   [/^a street name is spelled differently in OSM$/, "ein Name ist in OSM anders geschrieben"],
   [/^drawn between the two places where the road meets the road named at both ends$/, "zwischen den beiden Stellen gezeichnet, an denen die Straße auf die an beiden Enden genannte Straße trifft"],

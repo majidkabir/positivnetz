@@ -379,3 +379,28 @@ r1 Tboundary=postal_code,postal_code=12345 Mw9@outer
 		t.Errorf("got %s %v %q", res.Status, res.KM, res.Reason)
 	}
 }
+
+// Without a postcode, a town name that is two places is not used to set the
+// search area; the exit decides it.
+func TestAmbiguousTownNoPostcode(t *testing.T) {
+	const opl = `n1 Thighway=motorway_junction,name=Hainichen x8.000 y53.000
+n2 x8.010 y53.000
+n3 x8.020 y53.000
+n4 Tplace=town,name=Hainichen x8.015 y53.001
+n5 Tplace=village,name=Hainichen x8.500 y52.800
+n6 x8.500 y52.800
+n7 x8.510 y52.800
+w1 Thighway=primary,ref=B%20%169 Nn1,n2,n3
+w2 Thighway=residential,name=Frankenberger%20%Straße Nn3,n2
+w3 Thighway=residential,name=Frankenberger%20%Straße Nn6,n7
+`
+	d, err := osm.Read(strings.NewReader(opl))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ix := NewIndex(d)
+	res := ix.Place(ParseRow("", "", "von A 4 (AS Hainichen) über B 169 bis Frankenberger Straße, Hainichen")[0], ix.Bounds())
+	if res.Status == "unmatched" || res.KM > 3 {
+		t.Errorf("got %s %v %q", res.Status, res.KM, res.Reason)
+	}
+}
