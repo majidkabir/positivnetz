@@ -23,6 +23,7 @@ const DE_NOTES = [
   [/^no OSM motorway carries ref (.+)$/, "in OpenStreetMap trägt keine Autobahn die Nummer $1"],
   [/^could not read a start and an end$/, "Anfang und Ende sind im Text nicht eindeutig lesbar"],
   [/^no connected OSM route for (.+) from "(.+)" to "(.+)"$/, "keine durchgehende OSM-Strecke der $1 von „$2“ bis „$3“"],
+  [/^street-level place; tried again on the street network of the Land$/, "Ort auf Straßenebene (Adresse, Einmündung); im Straßennetz des Landes erneut gesucht"],
   [/^street-level place; needs the full street network \(not done yet\)$/, "Ort auf Straßenebene (Adresse, Einmündung); dafür fehlt noch das vollständige Straßennetz"],
   [/^no OSM junction or crossing found$/, "kein passender OSM-Knoten und keine Kreuzung gefunden"],
   [/^could not read two state names$/, "zwei Ländernamen nicht lesbar"],

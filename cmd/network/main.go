@@ -187,6 +187,7 @@ func report(a annex.Annex, kind string, rs []row, osmDate string) string {
 	fmt.Fprintf(&b, "| status | segments |\n|---|---:|\n| matched (each end at a named junction, a road crossing, a state border or the national border) | %d |\n| approx (an end was placed by a rule, see notes) | %d |\n| unmatched (not placed) | %d |\n\n",
 		count["matched"], count["approx"], count["unmatched"])
 	b.WriteString("Nothing here is guessed silently: every end says how it was placed. Check `approx` rows before relying on them.\n\n")
+	b.WriteString("This is the first step only, on the main road network. Rows whose end is a street-level place (an address or a junction with a local street) are tried again on the full street network of each Land; the map and the list page (abschnitte.html) show the combined result, so their counts are higher than here.\n\n")
 	sections := []string{"unmatched", "approx", "matched"}
 	for _, st := range sections {
 		fmt.Fprintf(&b, "## %s\n\n| row | segment | km | from | to | note |\n|---|---|---:|---|---|---|\n", st)
