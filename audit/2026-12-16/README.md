@@ -44,3 +44,21 @@
 When a later OSM run draws a section differently, its old verdict is dropped and the section shows as not yet reviewed.
 
 The check also turned up places where the regulation text itself looks wrong (postcodes, exit names, motorway numbers): see [../regulation-text-issues.md](../regulation-text-issues.md).
+
+## Second round, same day
+
+**Unclear sections:** the 33 sections the first round could not decide were looked up with Nominatim in a browser, one request per second, by a separate AI session. Result: 10 correct, 19 partly, 5 wrong, 2 still unclear.
+
+**Matcher fixes:** after the fixes in #32, 197 lines were drawn differently or were new. Four fresh sessions reviewed them with the same brief, which now also counts separate pieces.
+
+**What the map shows now:**
+
+| | Sections |
+|---|---:|
+| drawn, correct | 1,836 |
+| drawn, partly right | 408 |
+| drawn, unclear | 4 |
+| drawn, not yet reviewed | 4 |
+| not drawn, judged wrong | 140 |
+| not drawn, could not be placed | 227 |
+| **all sections** | **2,619** |

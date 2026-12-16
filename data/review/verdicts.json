@@ -806,24 +806,24 @@
 },
 {
 "id": "2026-I-345/t10/r10/s1",
-"geom": "3b2503a01c61c3cc",
-"verdict": "partly",
-"problem": "gap",
-"why": "On Beim Schröderschen Hof ('gesamt') but drawn in 8 pieces."
+"geom": "400e353d2ab8271d",
+"verdict": "correct",
+"problem": "",
+"why": "Line runs along Beim Schröderschen Hof in Obergeorgswerder in one piece, with a 0.1 km connector."
 },
 {
 "id": "2026-I-345/t10/r11/s1",
-"geom": "8b5641f231de75ea",
-"verdict": "partly",
-"problem": "gap",
-"why": "Fürstenmoordamm is followed but the line is in 25 pieces."
+"geom": "daaf901b820a97f8",
+"verdict": "correct",
+"problem": "",
+"why": "Line is on Fürstenmoordamm in Moorburg with a 0.1 km Georg-Heyken-Straße connector."
 },
 {
 "id": "2026-I-345/t10/r12/s1",
-"geom": "9d05f7040a7934fe",
-"verdict": "partly",
-"problem": "gap",
-"why": "Georg-Heyken-Straße is drawn but split into 16 pieces."
+"geom": "fe8120bb1555491a",
+"verdict": "correct",
+"problem": "",
+"why": "Entire line on Georg-Heyken-Straße, Hamburg."
 },
 {
 "id": "2026-I-345/t10/r13/s1",
@@ -834,17 +834,17 @@
 },
 {
 "id": "2026-I-345/t10/r14/s1",
-"geom": "e2308b492ac61fdf",
-"verdict": "partly",
-"problem": "gap",
-"why": "Line is on Heykenaukamp but split into 8 pieces."
+"geom": "14b58292fbb001a6",
+"verdict": "correct",
+"problem": "",
+"why": "Entire line on Heykenaukamp, Hamburg."
 },
 {
 "id": "2026-I-345/t10/r15/s1",
-"geom": "d314d7337f013956",
-"verdict": "partly",
-"problem": "gap",
-"why": "All on Heykenauweg, but in 2 pieces."
+"geom": "7095b8f45f798f86",
+"verdict": "correct",
+"problem": "",
+"why": "Whole line is on Heykenauweg in Hamburg, one piece."
 },
 {
 "id": "2026-I-345/t10/r16/s1",
@@ -862,10 +862,10 @@
 },
 {
 "id": "2026-I-345/t10/r18/s1",
-"geom": "c536755610cf33d0",
-"verdict": "partly",
-"problem": "gap",
-"why": "Moorfleeter Straße is followed but the line is in 49 pieces."
+"geom": "1bc0a4e9c077af81",
+"verdict": "correct",
+"problem": "",
+"why": "Line is on Moorfleeter Straße from Schiffbek to Billbrook with a 0.1 km Schiffbeker Weg connector."
 },
 {
 "id": "2026-I-345/t10/r19/s1",
@@ -904,10 +904,10 @@
 },
 {
 "id": "2026-I-345/t10/r23/s1",
-"geom": "389f784dff8156a1",
-"verdict": "partly",
-"problem": "gap",
-"why": "Borsigstraße is drawn but broken into 11 pieces."
+"geom": "66d3c28086cac445",
+"verdict": "correct",
+"problem": "",
+"why": "Line is on Borsigstraße (incl. Borsigbrücke) in Billbrook, starting at the Grusonstraße/Wöhlerstraße junction."
 },
 {
 "id": "2026-I-345/t10/r25/s1",
@@ -925,10 +925,10 @@
 },
 {
 "id": "2026-I-345/t10/r4/s1",
-"geom": "6401107b133d0c1f",
-"verdict": "partly",
-"problem": "gap",
-"why": "Line is on Amandus-Stubbe-Straße but split into 32 pieces, with 0.3 km on a link and service road."
+"geom": "193044bd0a81974a",
+"verdict": "correct",
+"problem": "",
+"why": "Whole Amandus-Stubbe-Straße drawn as one piece, with only a 0.3 km unnamed service link in the middle."
 },
 {
 "id": "2026-I-345/t10/r5/s1",
@@ -946,17 +946,17 @@
 },
 {
 "id": "2026-I-345/t10/r7/s1",
-"geom": "57158b26acb50ce9",
-"verdict": "partly",
-"problem": "gap",
-"why": "On Wilhelm-Iwan-Ring ('gesamt') but drawn in 3 pieces."
+"geom": "5af800d02519f8f7",
+"verdict": "correct",
+"problem": "",
+"why": "Line is on Wilhelm-Iwan-Ring with a 0.1 km Hans-Duncker-Straße connector."
 },
 {
 "id": "2026-I-345/t10/r8/s1",
-"geom": "fcadab157bfe422a",
-"verdict": "partly",
-"problem": "gap",
-"why": "On Georgswerder Bogen ('gesamt') but drawn in 17 pieces."
+"geom": "0efc9339d7642616",
+"verdict": "correct",
+"problem": "",
+"why": "Runs 1.7 km on Georgswerder Bogen from the B 75 ramp at Veddel."
 },
 {
 "id": "2026-I-345/t10/r9/s1",
@@ -1072,10 +1072,10 @@
 },
 {
 "id": "2026-I-345/t11/r2/s1",
-"geom": "db2ae451387abf7f",
-"verdict": "partly",
-"problem": "gap",
-"why": "All pieces lie on Am Galgenfeld in Gelnhausen, but the line is split into 11 pieces over ~0.5 km."
+"geom": "edc778650a5b8860",
+"verdict": "correct",
+"problem": "",
+"why": "Entire line on Am Galgenfeld in Gelnhausen."
 },
 {
 "id": "2026-I-345/t11/r20/s1",
@@ -1093,10 +1093,10 @@
 },
 {
 "id": "2026-I-345/t11/r22/s1",
-"geom": "79c9ac980b259a32",
-"verdict": "partly",
-"problem": "gap",
-"why": "On Gottfried-Schenker-Straße in Friedewald as the row implies, but only 0.3 km split into 5 pieces."
+"geom": "8d93ee4878d2ea58",
+"verdict": "correct",
+"problem": "",
+"why": "Whole line is on Gottfried-Schenker-Straße in Friedewald, one piece."
 },
 {
 "id": "2026-I-345/t11/r23/s1",
@@ -1107,10 +1107,10 @@
 },
 {
 "id": "2026-I-345/t11/r24/s1",
-"geom": "174faef15257603c",
-"verdict": "partly",
-"problem": "gap",
-"why": "Line is on Hermesstraße in Friedewald but is in 2 pieces."
+"geom": "c4dae2599d1c797a",
+"verdict": "correct",
+"problem": "",
+"why": "Entire line on Hermesstraße in Friedewald."
 },
 {
 "id": "2026-I-345/t11/r25/s1",
@@ -1128,17 +1128,17 @@
 },
 {
 "id": "2026-I-345/t11/r27/s1",
-"geom": "655d710871fec970",
+"geom": "d1ff485099dd1c4a",
 "verdict": "partly",
 "problem": "gap",
-"why": "Harzweg is drawn but in 3 pieces, ending at the Kassel side."
+"why": "On Harzweg only, but drawn as 2 separate pieces."
 },
 {
 "id": "2026-I-345/t11/r28/s1",
-"geom": "56557bde586b2149",
+"geom": "2322965343be7cb6",
 "verdict": "partly",
 "problem": "gap",
-"why": "Line is on Hannoversche Straße in Baunatal but is broken into 4 parts."
+"why": "Line is on Hannoversche Straße in Baunatal but in 3 separate pieces."
 },
 {
 "id": "2026-I-345/t11/r29/s1",
@@ -1184,10 +1184,10 @@
 },
 {
 "id": "2026-I-345/t11/r34/s1",
-"geom": "107fb7d7d8df65dc",
-"verdict": "partly",
-"problem": "gap",
-"why": "Mönchhofallee is drawn but broken into 36 pieces."
+"geom": "9b9a780645258593",
+"verdict": "correct",
+"problem": "",
+"why": "Runs 1.2 km on Mönchhofallee near Raunheim/Eddersheim."
 },
 {
 "id": "2026-I-345/t11/r35/s1",
@@ -1212,10 +1212,10 @@
 },
 {
 "id": "2026-I-345/t11/r38/s1",
-"geom": "83e7257386414613",
+"geom": "f49bf15304d8a5b2",
 "verdict": "correct",
 "problem": "",
-"why": "0.4 km on Tejostraße (start and end at the same spot, the street forms a loop); one small gap."
+"why": "Whole line is on Tejostraße near Raunheim, one piece."
 },
 {
 "id": "2026-I-345/t11/r39/s1",
@@ -1240,10 +1240,10 @@
 },
 {
 "id": "2026-I-345/t11/r41/s1",
-"geom": "2de6c03e28190f74",
-"verdict": "partly",
-"problem": "gap",
-"why": "On Daimler-Benz-Straße in Fulda (row's street) but split into 21 pieces."
+"geom": "43fd993769a20771",
+"verdict": "correct",
+"problem": "",
+"why": "Runs 1.2 km on Daimler-Benz-Straße from L 3139 Lehnerzer Straße in Fulda."
 },
 {
 "id": "2026-I-345/t11/r42/s1",
@@ -1282,10 +1282,10 @@
 },
 {
 "id": "2026-I-345/t11/r47/s1",
-"geom": "8af5579243c37c1d",
+"geom": "2f155e4d15091eb0",
 "verdict": "correct",
 "problem": "",
-"why": "A 66 ramp then B 8 Am Kreuzstein, Frankfurter Landstraße, Hanauer Landstraße to the L 3001 junction (OSM names it Kilianstädter Straße; Ernst-Heinkel-Straße is 1.4 km away)."
+"why": "From the A 66 Maintal-Bischofsheim link along B 8 Am Kreuzstein, Frankfurter and Hanauer Landstraße to L 3001 Ernst-Heinkel-Straße in Fechenheim."
 },
 {
 "id": "2026-I-345/t11/r48/s1",
@@ -1373,10 +1373,10 @@
 },
 {
 "id": "2026-I-345/t11/r59/s1",
-"geom": "f235c9ee8e5fc464",
-"verdict": "partly",
-"problem": "gap",
-"why": "Werner-von-Siemens-Straße drawn (plus 0.2 km Böcklerstraße) but in 3 pieces."
+"geom": "ed0e00b789a39d12",
+"verdict": "correct",
+"problem": "",
+"why": "Entire 1.3 km on Werner-von-Siemens-Straße in Fulda."
 },
 {
 "id": "2026-I-345/t11/r6/s1",
@@ -1394,10 +1394,10 @@
 },
 {
 "id": "2026-I-345/t11/r61/s1",
-"geom": "88fbc1563af0358b",
-"verdict": "partly",
-"problem": "gap",
-"why": "Line is on Am Landrücken near Flieden but in 3 pieces with start and end at the same point."
+"geom": "92ac045770983bce",
+"verdict": "unclear",
+"problem": "other",
+"why": "Line runs 1.2 km on Am Landrücken but starts and ends at the same K 90/A 66 junction near Adenmühle, so where house no. 11 is cannot be checked; look up Am Landrücken 11, 36103 Flieden."
 },
 {
 "id": "2026-I-345/t11/r62/s1",
@@ -1415,10 +1415,10 @@
 },
 {
 "id": "2026-I-345/t11/r64/s1",
-"geom": "878dfa172594b218",
+"geom": "34398497f4f16686",
 "verdict": "partly",
-"problem": "wrong_street_same_name",
-"why": "Three pieces on Lise-Meitner-Straße spread 4.8 km apart (Klein-Auheim to Kesselstadt) with only 1 km drawn; looks like several same-named streets, check which one has no. 26."
+"problem": "gap",
+"why": "On Lise-Meitner-Straße only, but drawn as 2 separate pieces."
 },
 {
 "id": "2026-I-345/t11/r65/s1",
@@ -1478,10 +1478,10 @@
 },
 {
 "id": "2026-I-345/t11/r73/s1",
-"geom": "4837cdaab02be34c",
+"geom": "dcdd213f58f9afcd",
 "verdict": "partly",
-"problem": "gap",
-"why": "Line is on Industriestraße (Kirchheim towards Mengshausen) but split into 9 pieces."
+"problem": "wrong_street_same_name",
+"why": "3 separate pieces of Industriestraße; start piece is near B 62 in Niederaula, not Kirchheim, so another town's Industriestraße is included."
 },
 {
 "id": "2026-I-345/t11/r74/s1",
@@ -1492,10 +1492,10 @@
 },
 {
 "id": "2026-I-345/t11/r75/s1",
-"geom": "426a1aaf185a2d86",
-"verdict": "partly",
-"problem": "gap",
-"why": "On Am Fieseler Werk in Lohfelden but drawn in 8 separate pieces."
+"geom": "45bdd76835f84fc7",
+"verdict": "correct",
+"problem": "",
+"why": "Whole line is on Am Fieseler Werk in Lohfelden, one piece; house number not checkable."
 },
 {
 "id": "2026-I-345/t11/r76/s1",
@@ -1506,10 +1506,10 @@
 },
 {
 "id": "2026-I-345/t11/r77/s1",
-"geom": "00801be764a7a5c0",
-"verdict": "partly",
-"problem": "gap",
-"why": "Line is on Falderbaumstraße but split into 22 pieces."
+"geom": "8f64b0104b2d1f47",
+"verdict": "correct",
+"problem": "",
+"why": "Runs 2.2 km on Falderbaumstraße from L 3460 and ends on it (Hausnummer 31 position not checkable)."
 },
 {
 "id": "2026-I-345/t11/r78/s1",
@@ -1534,10 +1534,10 @@
 },
 {
 "id": "2026-I-345/t11/r80/s1",
-"geom": "bb95433d4b42f3e1",
+"geom": "835634bf55891394",
 "verdict": "partly",
-"problem": "wrong_street_same_name",
-"why": "Line is in 4 pieces and its ends are 6 km apart, one end on a Kruppstraße in Weilburg rather than Merenberg."
+"problem": "gap",
+"why": "Line is on Kruppstraße near Merenberg/Weilburg but consists of 2 separate pieces."
 },
 {
 "id": "2026-I-345/t11/r81/s1",
@@ -1548,10 +1548,10 @@
 },
 {
 "id": "2026-I-345/t11/r82/s1",
-"geom": "be0ff68f5637280a",
+"geom": "2b8eeb626473a53d",
 "verdict": "correct",
 "problem": "",
-"why": "L 3482 briefly then Am Schindberg."
+"why": "Starts at L 3482 and runs on Am Schindberg in Bischofsheim area."
 },
 {
 "id": "2026-I-345/t11/r83/s1",
@@ -1576,10 +1576,10 @@
 },
 {
 "id": "2026-I-345/t11/r86/s1",
-"geom": "8d480f6f6d569400",
+"geom": "84030deaffce5344",
 "verdict": "partly",
 "problem": "gap",
-"why": "On Industriestraße near K 32, but 10 pieces totalling 2.5 km with start and end at the same spot; no clear run to no. 5."
+"why": "2.5 km of Industriestraße in 4 separate pieces, starting in Niederaula but ending near Kirchheim, so other same-name segments are likely included."
 },
 {
 "id": "2026-I-345/t11/r87/s1",
@@ -1590,10 +1590,10 @@
 },
 {
 "id": "2026-I-345/t11/r9/s1",
-"geom": "43be6f0726349ebd",
+"geom": "bf4b39c68d3637e8",
 "verdict": "correct",
 "problem": "",
-"why": "From L 3001 Carl-Benz-Straße via a short link onto Robert-Bosch-Straße."
+"why": "Starts at L 3001 Carl-Benz-Straße and runs on Robert-Bosch-Straße in Fechenheim."
 },
 {
 "id": "2026-I-345/t11/r90/s1",
@@ -1618,10 +1618,10 @@
 },
 {
 "id": "2026-I-345/t11/r93/s1",
-"geom": "2d246a05e0875ebd",
-"verdict": "partly",
-"problem": "gap",
-"why": "On Fritz-Haber-Straße in Viernheim but in 2 pieces."
+"geom": "75ebd4fbd67fe927",
+"verdict": "correct",
+"problem": "",
+"why": "Whole line is on Fritz-Haber-Straße in Viernheim; house number not checkable."
 },
 {
 "id": "2026-I-345/t11/r94/s1",
@@ -1660,10 +1660,10 @@
 },
 {
 "id": "2026-I-345/t12/r10/s1",
-"geom": "e514dc0d63ac6286",
-"verdict": "wrong",
-"problem": "off_named_roads",
-"why": "Only 0.1 km is on L 081; 0.5 km runs along L 08 Grabower Chaussee to Werler Weg."
+"geom": "99a2f70e7ee26359",
+"verdict": "correct",
+"problem": "",
+"why": "Starts at L 08 near Zierzow, follows L 081 (with a 0.2 km Rosenweg link) and ends at Werler Weg in Balow."
 },
 {
 "id": "2026-I-345/t12/r101/s1",
@@ -1772,10 +1772,10 @@
 },
 {
 "id": "2026-I-345/t12/r116/s1",
-"geom": "9791b72f1f25ad59",
+"geom": "2f1f9fa82cb85109",
 "verdict": "correct",
 "problem": "",
-"why": "L 13 Schwaaner Chaussee from Bad Doberan to the A 20 ramp."
+"why": "Starts on Schwaaner Chaussee in Bad Doberan, follows L 13 throughout and ends at the A 20 junction link."
 },
 {
 "id": "2026-I-345/t12/r117/s1",
@@ -1982,10 +1982,10 @@
 },
 {
 "id": "2026-I-345/t12/r41/s1",
-"geom": "f29ee76bd3ed503a",
+"geom": "57c015e4ea1f5108",
 "verdict": "correct",
 "problem": "",
-"why": "Holmer Berg to B 105."
+"why": "Runs 0.5 km on Holmer Berg and ends at B 105 near Dassow."
 },
 {
 "id": "2026-I-345/t12/r42/s1",
@@ -2143,10 +2143,10 @@
 },
 {
 "id": "2026-I-345/t12/r69/s1",
-"geom": "fc5e6159a30dcf19",
-"verdict": "partly",
-"problem": "gap",
-"why": "On Birkenallee in Malchow but drawn in 2 pieces (starts with 0.1 km of Ebereschenallee)."
+"geom": "1ea4b3d7edd54263",
+"verdict": "correct",
+"problem": "",
+"why": "0.2 km on Birkenallee to L 20 Eichenallee in Malchow, with a ~0.1 km lead-in on Ebereschenallee."
 },
 {
 "id": "2026-I-345/t12/r7/s1",
@@ -2304,10 +2304,10 @@
 },
 {
 "id": "2026-I-345/t12/r90/s1",
-"geom": "f49b327932976671",
-"verdict": "partly",
-"problem": "off_named_roads",
-"why": "Ends at Südring, but 0.5 of 0.6 km is on an unnamed service road, not Erich-Schlesinger-Straße."
+"geom": "5774aafb8f54b99f",
+"verdict": "correct",
+"problem": "",
+"why": "Runs on Erich-Schlesinger-Straße in Rostock and ends at Südring."
 },
 {
 "id": "2026-I-345/t12/r91/s1",
@@ -2395,10 +2395,10 @@
 },
 {
 "id": "2026-I-345/t13/r104/s1",
-"geom": "05905f1b60e87b1e",
+"geom": "9f95a02980be1bb3",
 "verdict": "correct",
 "problem": "",
-"why": "A 2 ramp then K 26 Hansestraße in Veltenhof."
+"why": "A 2 junction ramp then K 26 Hansestraße in Braunschweig."
 },
 {
 "id": "2026-I-345/t13/r105/s1",
@@ -2423,10 +2423,10 @@
 },
 {
 "id": "2026-I-345/t13/r108/s1",
-"geom": "aa7137288ee686e0",
+"geom": "96b70c2baeb26378",
 "verdict": "correct",
 "problem": "",
-"why": "From A 7 ramp onto B 1, ending at Albert-Einstein-Straße in Hildesheim (short link pieces only)."
+"why": "A 7 junction ramps and B 1, ending on Albert-Einstein-Straße in Hildesheim; unnamed parts are junction links of 0.6 km or less."
 },
 {
 "id": "2026-I-345/t13/r109/s1",
@@ -2542,10 +2542,10 @@
 },
 {
 "id": "2026-I-345/t13/r123/s1",
-"geom": "99d58b6dcdf24b0f",
+"geom": "de2b8c8e700d81f0",
 "verdict": "correct",
 "problem": "",
-"why": "A 7 ramp, B 248, Bornhäuser Straße, Frankfurter Straße, short Spohrweg link to Triftstraße in Seesen."
+"why": "A 7 ramp, B 248, Bornhäuser Straße, Frankfurter Straße, ending beside Triftstraße in Seesen."
 },
 {
 "id": "2026-I-345/t13/r124/s1",
@@ -2710,10 +2710,10 @@
 },
 {
 "id": "2026-I-345/t13/r147/s1",
-"geom": "4f66a9648185e397",
+"geom": "83210b43c3e8e25c",
 "verdict": "correct",
 "problem": "",
-"why": "A 7 Göttingen-Nord ramp, B 27, K 37, K 36 to Robert-Bosch-Breite."
+"why": "Starts on A 7 link (A 7 161 m), follows B 27, exit link, K 37, K 36 and ends on Robert-Bosch-Breite."
 },
 {
 "id": "2026-I-345/t13/r148/s1",
@@ -2864,10 +2864,10 @@
 },
 {
 "id": "2026-I-345/t13/r17/s1",
-"geom": "f060fb86571fd0cf",
-"verdict": "partly",
-"problem": "end_wrong_place",
-"why": "B 218, B 214, B 213, Ulanenstraße to Friedrich-Ebert-Straße are right, but it first drives 5.6 km of A 1 from another junction before reaching B 218."
+"geom": "868d92e80538067e",
+"verdict": "correct",
+"problem": "",
+"why": "From A 1 via B 218, B 214, B 213 and Ulanenstraße to Friedrich-Ebert-Straße in Lingen in the named order; about 7 km on A 1 to reach B 218 and about 1.5 km through Fürstenau streets are the only off-route parts (under a fifth)."
 },
 {
 "id": "2026-I-345/t13/r170/s1",
@@ -3067,10 +3067,10 @@
 },
 {
 "id": "2026-I-345/t13/r197/s1",
-"geom": "23dfc094408c3053",
+"geom": "05b37de89d5d195a",
 "verdict": "partly",
 "problem": "off_named_roads",
-"why": "Ends at Sägemühlenstraße, but goes through Leer on B 436 and town streets; B 70 Papenburger Straße and Südumgehung are not driven."
+"why": "Runs A 28 link and B 436 correctly and ends on Sägemühlenstraße, but 6.2-7.7 km goes through town on Bremer Str./Bahnhofsring/Georgstraße instead of running along B 70 Papenburger Straße and the Südumgehung (only touched)."
 },
 {
 "id": "2026-I-345/t13/r198/s1",
@@ -3130,10 +3130,10 @@
 },
 {
 "id": "2026-I-345/t13/r204/s1",
-"geom": "ede81d35a3415d69",
+"geom": "9c2cb1cb9b619213",
 "verdict": "correct",
 "problem": "",
-"why": "A 29 ramp, L 815 Blauhander Str./Oldenburger Damm to Bahnhofstraße."
+"why": "A 29 ramp, L 815 Blauhander Straße and Oldenburger Damm, short link to Bahnhofstraße in Sande."
 },
 {
 "id": "2026-I-345/t13/r205/s1",
@@ -3354,10 +3354,10 @@
 },
 {
 "id": "2026-I-345/t13/r235/s1",
-"geom": "e1da9ea433d39805",
+"geom": "71aab4967b902894",
 "verdict": "correct",
 "problem": "",
-"why": "A 31 link, B 213 (incl. shared B 70/B 213), Haselünner Straße, Ulanenstraße, ending at Friedrich-Ebert-Straße."
+"why": "A 31 ramp, B 213, Haselünner Straße, Ulanenstraße, ending on Friedrich-Ebert-Straße in Lingen."
 },
 {
 "id": "2026-I-345/t13/r237/s1",
@@ -3389,10 +3389,10 @@
 },
 {
 "id": "2026-I-345/t13/r240/s1",
-"geom": "3d098b5ef3ee4c87",
+"geom": "5ce32f1922899c69",
 "verdict": "correct",
 "problem": "",
-"why": "A 31 ramp, L 47, Süd-Nord-Straße, Albert-Einstein-Straße to Otto-Hahn-Straße in Twist (small loop via Max-Planck-Straße)."
+"why": "From A 31 link via L 47, Süd-Nord-Straße and Albert-Einstein-Straße to Otto-Hahn-Straße in Rühlerfeld (Twist); only a 0.2 km Max-Planck-Straße detour."
 },
 {
 "id": "2026-I-345/t13/r241/s1",
@@ -3459,10 +3459,10 @@
 },
 {
 "id": "2026-I-345/t13/r250/s1",
-"geom": "1bf80c2427add25b",
+"geom": "15315c75e6fdd0e9",
 "verdict": "partly",
 "problem": "other",
-"why": "Reaches Kampweg at 1.7 km but then loops back along Industriestraße and Am Hasenkamp for another 0.9 km."
+"why": "Ends are right (A 33 link to Kampweg) but the line runs Industriestraße–Am Hasenkamp twice (a ~1.1 km loop) and never runs along Südring."
 },
 {
 "id": "2026-I-345/t13/r251/s1",
@@ -3746,10 +3746,10 @@
 },
 {
 "id": "2026-I-345/t13/r289/s1",
-"geom": "e582eb2e2ef24bbf",
+"geom": "3bf59cf5e796152f",
 "verdict": "correct",
 "problem": "",
-"why": "From B 213/Haselünner Straße along Ulanenstraße to Friedrich-Ebert-Straße in Lingen."
+"why": "From B 213 at Haselünner Straße via B 213 Ulanenstraße onto Friedrich-Ebert-Straße in Lingen."
 },
 {
 "id": "2026-I-345/t13/r29/s1",
@@ -3851,10 +3851,10 @@
 },
 {
 "id": "2026-I-345/t13/r301/s1",
-"geom": "23a98afb6ea1aa1d",
+"geom": "f633eaf4a0776196",
 "verdict": "correct",
 "problem": "",
-"why": "Bremer Straße, Luhner Weg, B 71, B 75, Ernst-Rinck-Straße, ending at Karl-Göx-Straße."
+"why": "Bremer Straße, Luhner Weg, B 71, link, B 75, Ernst-Rinck-Straße, ends at Karl-Göx-Straße in Rotenburg."
 },
 {
 "id": "2026-I-345/t13/r304/s1",
@@ -3879,10 +3879,10 @@
 },
 {
 "id": "2026-I-345/t13/r308/s1",
-"geom": "d107720f81868bfe",
-"verdict": "partly",
-"problem": "gap",
-"why": "On Heinrich-Nordhoff-Ring in Garbsen but only 0.8 km in 10 pieces, not the complete ring."
+"geom": "09d48b9c4ab1ae7a",
+"verdict": "correct",
+"problem": "",
+"why": "Whole line is on Heinrich-Nordhoff-Ring in Garbsen (Meyenfeld), one piece."
 },
 {
 "id": "2026-I-345/t13/r309/s1",
@@ -4040,10 +4040,10 @@
 },
 {
 "id": "2026-I-345/t13/r5/s1",
-"geom": "6ca2f0ad392c5d7d",
+"geom": "62f9939c3af448a8",
 "verdict": "partly",
 "problem": "off_named_roads",
-"why": "Ends right on L 78 Vördener Straße at Heywinkelstraße, but 1.0 of 2.8 km is on B 218 Bramscher Allee, which the text does not name."
+"why": "Starts at A 1 and follows L 78 Vördener Straße to Heywinkelstraße, but about 1.3 of 2.9 km is on B 218 Bramscher Allee plus a link, which the text does not name."
 },
 {
 "id": "2026-I-345/t13/r50/s1",
@@ -4431,6 +4431,13 @@
 "why": "Am Eifeltor to A 4 AS Eifeltor."
 },
 {
+"id": "2026-I-345/t14/r101/s1",
+"geom": "7bcfcbc3265d0422",
+"verdict": "correct",
+"problem": "",
+"why": "Runs on Hansastraße and ends where Danziger Straße joins, in Neuss-Hafen."
+},
+{
 "id": "2026-I-345/t14/r102/s1",
 "geom": "e2e316d68d0b682c",
 "verdict": "partly",
@@ -4691,17 +4698,17 @@
 },
 {
 "id": "2026-I-345/t14/r137/s1",
-"geom": "4cbc3f8375c53233",
+"geom": "0eac04c1aa93f3fe",
 "verdict": "partly",
 "problem": "stops_early",
-"why": "Runs B 1 Nördlicher Zubringer from A 52 but stops at Grashofstraße; Johannstraße (1.2 km) and Uerdinger Straße (1.8 km) are not reached."
+"why": "Follows B 1 Nördlicher Zubringer to Grashofstraße but stops there; Johannstraße is 1013 m and Uerdinger Straße 1599 m from the line."
 },
 {
 "id": "2026-I-345/t14/r139/s1",
-"geom": "1a20e79fa6721ea2",
-"verdict": "partly",
-"problem": "stops_early",
-"why": "On B 7 Brüsseler Straße over the Theodor-Heuss-Brücke but ends at B 1 Kennedydamm; L 56 Ulmenstraße is 625 m away."
+"geom": "15e219228044cba8",
+"verdict": "correct",
+"problem": "",
+"why": "Starts on the A 52/B 7 link, follows B 7 Brüsseler Straße and Theodor-Heuss-Brücke, ends at B 1 Johannstraße with Ulmenstraße/L 56 146 m away."
 },
 {
 "id": "2026-I-345/t14/r140/s1",
@@ -4761,10 +4768,10 @@
 },
 {
 "id": "2026-I-345/t14/r148/s1",
-"geom": "70a95bd78ba72d97",
+"geom": "90b4161f2bb42773",
 "verdict": "correct",
 "problem": "",
-"why": "On Westuferstraße from Am Stadthafen."
+"why": "Runs 1 km on Westuferstraße from the Am Stadthafen junction in Bergeborbeck/Vogelheim."
 },
 {
 "id": "2026-I-345/t14/r149/s1",
@@ -4810,10 +4817,10 @@
 },
 {
 "id": "2026-I-345/t14/r154/s1",
-"geom": "9d44589d0201708c",
+"geom": "fa5b59f583b7b28d",
 "verdict": "correct",
 "problem": "",
-"why": "Max-Planck-Straße from Alfred-Nobel-Straße to the L 679 roundabout."
+"why": "Runs 0.5 km on Max-Planck-Straße from Alfred-Nobel-Straße to L 679 in Unna."
 },
 {
 "id": "2026-I-345/t14/r155/s1",
@@ -4943,10 +4950,10 @@
 },
 {
 "id": "2026-I-345/t14/r172/s1",
-"geom": "b901908d75d7ad75",
+"geom": "ca984ca606ed95f6",
 "verdict": "correct",
 "problem": "",
-"why": "Salinger Feld from L 660 Dortmunder Straße in Witten."
+"why": "Starts at L 660 Dortmunder Straße and runs 0.2 km on Salinger Feld in Witten-Annen."
 },
 {
 "id": "2026-I-345/t14/r173/s1",
@@ -5027,10 +5034,10 @@
 },
 {
 "id": "2026-I-345/t14/r184/s1",
-"geom": "aabe24319e64f064",
+"geom": "b4cedafd61b1808c",
 "verdict": "correct",
 "problem": "",
-"why": "On L 684 Walther-Kohlmann-Straße from Kemminghauser Straße to the B 236 link."
+"why": "Follows L 684 from Kemminghauser Straße to the B 54/B 236 junction; the last 4 km carry other street names and end in Lünen, not Dortmund."
 },
 {
 "id": "2026-I-345/t14/r185/s1",
@@ -5223,10 +5230,10 @@
 },
 {
 "id": "2026-I-345/t14/r211/s1",
-"geom": "f08db454b8b3f13c",
-"verdict": "partly",
-"problem": "wrong_street_same_name",
-"why": "Ends at the K 13 junction, but the 0.2 km line is on K 13 Weidkamp itself; the municipal Weidkamp branch (no ref) leaves from that junction."
+"geom": "6e3dd241bf4f21cf",
+"verdict": "correct",
+"problem": "",
+"why": "On K 13 Weidkamp in Bergeborbeck (Essen), ending at the Weidkamp/Alte Bottroper Straße junction."
 },
 {
 "id": "2026-I-345/t14/r212/s1",
@@ -5328,10 +5335,10 @@
 },
 {
 "id": "2026-I-345/t14/r226/s1",
-"geom": "69c196848e11d4d6",
+"geom": "74e45746e28f6a94",
 "verdict": "correct",
 "problem": "",
-"why": "Nominatim: the drawn end coincides exactly with the motorway_junction node 'Essen-Nord' on B 224 Gladbecker Straße (n25269692), the exit to A 42 at AK Essen-Nord. (checked with Nominatim)"
+"why": "Starts at L 641 (Arenbergstraße 41 m), runs Braukstraße then Gladbecker Straße (B 224) and ends at trunk_link near A 42 in Essen-Vogelheim."
 },
 {
 "id": "2026-I-345/t14/r227/s1",
@@ -5419,10 +5426,10 @@
 },
 {
 "id": "2026-I-345/t14/r239/s1",
-"geom": "6317b32e3691a401",
+"geom": "317a3dd834b5a75b",
 "verdict": "partly",
 "problem": "stops_early",
-"why": "Follows K 56 Isenstedter Straße, Stukendamm, Gehlenbecker Straße but ends at Isenstedt; L 918 is 1.66 km away and the last Isenstedter Straße piece is not drawn."
+"why": "Follows B 65, K 56 Isenstedter Straße, Stukendamm, Gehlenbecker Straße, but ends at Isenstedt; L 918 is 1.6 km away, last Isenstedter Straße part missing."
 },
 {
 "id": "2026-I-345/t14/r240/s1",
@@ -5531,10 +5538,10 @@
 },
 {
 "id": "2026-I-345/t14/r255/s1",
-"geom": "fe4dafb97839c3e1",
+"geom": "f659b8cefc0eee94",
 "verdict": "correct",
 "problem": "",
-"why": "B 62 from Niederschelden (state border) to the L 531 Eiserfelder Straße link at Siegen-Eiserfeld."
+"why": "3 km on B 62 from Niederschelden (state border) to the L 531 junction ramp; the Hüttentalstraße name in OSM starts further north."
 },
 {
 "id": "2026-I-345/t14/r256/s1",
@@ -5615,10 +5622,10 @@
 },
 {
 "id": "2026-I-345/t14/r266/s1",
-"geom": "723c315caa467849",
-"verdict": "partly",
-"problem": "end_wrong_place",
-"why": "Amelsbürener Straße to K 11 is drawn, but the line first runs 1.7 km along Wiedaustraße before the roundabout (L 885, km 1.7) where the section starts."
+"geom": "0394aab9c16c7db8",
+"verdict": "correct",
+"problem": "",
+"why": "Whole line on L 885 (Wiedaustraße, Amelsbürener Straße, Marktallee) ending at K 11 in Hiltrup; K 11 there is named Glasuritstraße in OSM, not Hansastraße."
 },
 {
 "id": "2026-I-345/t14/r267/s1",
@@ -5720,10 +5727,10 @@
 },
 {
 "id": "2026-I-345/t14/r283/s1",
-"geom": "576bbab109f709a2",
+"geom": "765a4952570cf168",
 "verdict": "correct",
 "problem": "",
-"why": "From A 57 ramps on B 288 Berliner Straße to Floßstraße."
+"why": "A 57 junction ramps then B 288 Berliner Straße, ending at the Floßstraße ramp in Uerdingen."
 },
 {
 "id": "2026-I-345/t14/r284/s1",
@@ -5811,10 +5818,10 @@
 },
 {
 "id": "2026-I-345/t14/r296/s1",
-"geom": "6e0dadcdc97a9e6a",
-"verdict": "partly",
-"problem": "stops_early",
-"why": "0.1 km on K 2 Am Roten Kreuz to the start of Harkortstraße; nothing drawn along Harkortstraße toward no. 60."
+"geom": "9e70eeaea91d861b",
+"verdict": "correct",
+"problem": "",
+"why": "Starts on K 2 Am Roten Kreuz (~0.1 km) and turns onto Harkortstraße in Tiefenbroich; very short line."
 },
 {
 "id": "2026-I-345/t14/r297/s1",
@@ -5881,10 +5888,10 @@
 },
 {
 "id": "2026-I-345/t14/r304/s1",
-"geom": "6393efdd2d285263",
+"geom": "249396d7dbf4bdeb",
 "verdict": "correct",
 "problem": "",
-"why": "B 229 from B 54 Volmestraße along Talstraße to the L 561 Herscheider Landstraße junction."
+"why": "Starts at B 54/B 229 Volmestraße in Brügge, follows B 229 Talstraße and ends at L 561 Herscheider Landstraße in Lüdenscheid."
 },
 {
 "id": "2026-I-345/t14/r305/s1",
@@ -5895,10 +5902,10 @@
 },
 {
 "id": "2026-I-345/t14/r306/s1",
-"geom": "e5ba31fb6481fd5d",
-"verdict": "wrong",
+"geom": "eeed05ec52514ec7",
+"verdict": "partly",
 "problem": "end_wrong_place",
-"why": "Starts 4.5 km away at Fischersverse Hammer and runs on B 229; Bräuckenstraße is 20 m from the end, so only the last 0.7 km on L 691 belongs to the section."
+"why": "Ends correctly at L 655 Brunscheider Straße, but starts 4.4 km out on B 229 at Hammer (Werdohl) instead of at the B 229 Bräuckenstraße junction near Eichholz; only 0.7 km is on L 691."
 },
 {
 "id": "2026-I-345/t14/r307/s1",
@@ -6035,10 +6042,10 @@
 },
 {
 "id": "2026-I-345/t14/r325/s1",
-"geom": "14a667fb8a77fd87",
+"geom": "35e3bc55bdf2f0eb",
 "verdict": "correct",
 "problem": "",
-"why": "From Holunderstraße over the B 61 slip road to the B 64 junction."
+"why": "From Holunderstraße along B 61 Bielefelder Straße to the B 64 ramps in Wiedenbrück."
 },
 {
 "id": "2026-I-345/t14/r326/s1",
@@ -6070,10 +6077,10 @@
 },
 {
 "id": "2026-I-345/t14/r33/s1",
-"geom": "7f1d2386efe49fc6",
+"geom": "b4298787a27ab0f9",
 "verdict": "correct",
 "problem": "",
-"why": "On Westfaliastraße to the Königsbergstraße junction."
+"why": "Runs 0.3 km on Westfaliastraße and ends at the Königsbergstraße junction in Dortmund."
 },
 {
 "id": "2026-I-345/t14/r330/s1",
@@ -6252,17 +6259,17 @@
 },
 {
 "id": "2026-I-345/t14/r358/s1",
-"geom": "c8dbaaae6f014cb3",
-"verdict": "wrong",
-"problem": "off_named_roads",
-"why": "The 0.1 km is on L 778 Bielefelder Straße and stops at Borsigstraße; Borsigstraße itself is not drawn."
+"geom": "38f6d159d5a81a83",
+"verdict": "correct",
+"problem": "",
+"why": "Starts at L 778 Bielefelder Straße and runs 0.4 km on Borsigstraße to its end in Steinhagen."
 },
 {
 "id": "2026-I-345/t14/r359/s1",
-"geom": "700930e9d8b2d194",
-"verdict": "wrong",
-"problem": "off_named_roads",
-"why": "The 0.1 km line runs on Borsigstraße from L 778 and stops where Dieselstraße begins; nothing is drawn on Dieselstraße."
+"geom": "77a71983a46c4db2",
+"verdict": "correct",
+"problem": "",
+"why": "Runs on Dieselstraße from Borsigstraße to its end near A 33 in Steinhagen."
 },
 {
 "id": "2026-I-345/t14/r36/s1",
@@ -6462,10 +6469,10 @@
 },
 {
 "id": "2026-I-345/t14/r387/s1",
-"geom": "b8b6b9370b340268",
-"verdict": "correct",
-"problem": "",
-"why": "Groppendiek to Kochs Kämpe in Bad Driburg."
+"geom": "b29a67170b2f540b",
+"verdict": "partly",
+"problem": "off_named_roads",
+"why": "Ends at Kochs Kämpe and stays within 60 m of Groppendiek, but the whole 0.3 km is on an unnamed service road, not Groppendiek itself."
 },
 {
 "id": "2026-I-345/t14/r388/s1",
@@ -6504,10 +6511,10 @@
 },
 {
 "id": "2026-I-345/t14/r394/s1",
-"geom": "b0decd5c277a885c",
+"geom": "577982689b02a9b6",
 "verdict": "correct",
 "problem": "",
-"why": "Industriestraße from L 828, 0.1 km."
+"why": "Starts at L 828 and runs on Industriestraße in Altenbeken (Buke/Schwaney)."
 },
 {
 "id": "2026-I-345/t14/r395/s1",
@@ -6532,10 +6539,10 @@
 },
 {
 "id": "2026-I-345/t14/r398/s1",
-"geom": "0c232b7ce2db7451",
+"geom": "ba6ea115bc14faf7",
 "verdict": "correct",
 "problem": "",
-"why": "From L 191 Gerlingstraße on L 448 Schützenbahn to Gildehofstraße."
+"why": "Starts at L 191 Gerlingstraße, runs on L 448 Schützenbahn, ends by Gildehofstraße in Essen."
 },
 {
 "id": "2026-I-345/t14/r399/s1",
@@ -6644,10 +6651,10 @@
 },
 {
 "id": "2026-I-345/t14/r413/s1",
-"geom": "606c67287c9fe99a",
-"verdict": "correct",
-"problem": "",
-"why": "B 57 from L 225 (named Ludwig-Erhard-Ring there; Friedrich-Ebert-Straße is 1 km away) to L 240."
+"geom": "8201168795f883ce",
+"verdict": "partly",
+"problem": "end_wrong_place",
+"why": "Runs on B 57 to the L 240 junction, but starts where L 225 is Ludwig-Erhard-Ring; Friedrich-Ebert-Straße is 1033 m from the line, so the start may be at the wrong L 225 junction."
 },
 {
 "id": "2026-I-345/t14/r415/s1",
@@ -6749,10 +6756,10 @@
 },
 {
 "id": "2026-I-345/t14/r429/s1",
-"geom": "8f6c35fb73ff9788",
+"geom": "d701ab6b86b68a7c",
 "verdict": "wrong",
 "problem": "off_named_roads",
-"why": "The 0.2 km line runs on Edsel-Ford-Straße and Robert-Bosch-Straße, not on Merianstraße, which it only touches at the end."
+"why": "The 0.2 km line runs on Edsel-Ford-Straße and Robert-Bosch-Straße and only touches Merianstraße at its end, so Merianstraße itself is not drawn."
 },
 {
 "id": "2026-I-345/t14/r43/s1",
@@ -6903,10 +6910,10 @@
 },
 {
 "id": "2026-I-345/t14/r450/s1",
-"geom": "2b15181f74156a8c",
-"verdict": "partly",
-"problem": "off_named_roads",
-"why": "Ends at K 7 Bergerstraße, but the 0.2 km line lies on an unnamed service road next to Schildgesstraße rather than on it."
+"geom": "9f314a7046c5f747",
+"verdict": "unclear",
+"problem": "other",
+"why": "Line is on Schildgesstraße and ends at K 7 Bergerstraße, but is only 0.1 km long, which seems short for house numbers 71-163; decide by locating Schildgesstraße 71 in Brühl."
 },
 {
 "id": "2026-I-345/t14/r451/s1",
@@ -6987,7 +6994,7 @@
 },
 {
 "id": "2026-I-345/t14/r463/s1",
-"geom": "bc10fc2003829aaa",
+"geom": "981fba363490f113",
 "verdict": "partly",
 "problem": "off_named_roads",
 "why": "Starts at Lierenfelder Straße and ends at B 8 Werdener Straße, but 0.6 of 1.0 km is on an unnamed service road, only 0.3 km on Fichtenstraße."
@@ -7260,10 +7267,10 @@
 },
 {
 "id": "2026-I-345/t14/r5/s1",
-"geom": "e81f4e3fe27d6e97",
+"geom": "f9e022b03f9a8143",
 "verdict": "correct",
 "problem": "",
-"why": "From A 1 ramp on L 496 Dürener Straße/Holzstraße to A 61 Türnich."
+"why": "From A 1 AS Frechen via Dürener Straße and L 496 Holzstraße along L 496 to the A 61 ramp at Türnich (OSM tags the start as L 496, not B 264)."
 },
 {
 "id": "2026-I-345/t14/r500/s1",
@@ -7421,10 +7428,10 @@
 },
 {
 "id": "2026-I-345/t14/r524/s1",
-"geom": "8d2712b0622dea6c",
+"geom": "620f89b5685feb7c",
 "verdict": "correct",
 "problem": "",
-"why": "Belgische Allee from B 8 Hauptstraße along the street."
+"why": "Starts at B 8 Hauptstraße in Spich and runs 1.5 km on Belgische Allee."
 },
 {
 "id": "2026-I-345/t14/r525/s1",
@@ -7561,10 +7568,10 @@
 },
 {
 "id": "2026-I-345/t14/r543/s1",
-"geom": "6dabd1b972b3e976",
+"geom": "e292bf48c759e6f8",
 "verdict": "correct",
 "problem": "",
-"why": "0.2 km of B 475 at Westladbergener Straße to the B 219 junction."
+"why": "0.2 km on B 475 at Westladbergener Straße in Saerbeck, ending at the B 219 junction as named."
 },
 {
 "id": "2026-I-345/t14/r544/s1",
@@ -7673,10 +7680,10 @@
 },
 {
 "id": "2026-I-345/t14/r558/s1",
-"geom": "b901908d75d7ad75",
+"geom": "ca984ca606ed95f6",
 "verdict": "correct",
 "problem": "",
-"why": "Salinger Feld from L 660 Dortmunder Straße."
+"why": "Starts at L 660 Dortmunder Straße and runs 0.2 km on Salinger Feld in Witten-Annen."
 },
 {
 "id": "2026-I-345/t14/r559/s1",
@@ -7777,11 +7784,18 @@
 "why": "On K 11 Hansestraße from K 42 Am Dornbusch to B 54 Westfalenstraße."
 },
 {
+"id": "2026-I-345/t14/r571/s1",
+"geom": "dca981fe08d6d05f",
+"verdict": "wrong",
+"problem": "off_named_roads",
+"why": "All 0.7 km is on B 54 Westfalenstraße; the line only touches K 11 Glasuritstraße at its end instead of running along it."
+},
+{
 "id": "2026-I-345/t14/r572/s1",
-"geom": "791d9d29485f3756",
-"verdict": "correct",
-"problem": "",
-"why": "B 61 Ostwestfalendamm from the A 33 side then Südring (named in text) to the Senner Straße junction."
+"geom": "025523767fd4bc19",
+"verdict": "partly",
+"problem": "end_wrong_place",
+"why": "Only 0.5 km on B 61 Ostwestfalendamm, then 1.5 km along L 756 Südring past the L 756 junction where the text ends; A 33 not within 60 m of start."
 },
 {
 "id": "2026-I-345/t14/r573/s1",
@@ -7806,10 +7820,10 @@
 },
 {
 "id": "2026-I-345/t14/r576/s1",
-"geom": "38bb65fd25b09797",
+"geom": "2af8c7ddf8a1b4ac",
 "verdict": "correct",
 "problem": "",
-"why": "A 2 ramp then L 712n Ostwestfalenstraße to L 778 Altenhagener Straße."
+"why": "A 2 link to L 712n Ostwestfalenstraße and its ramp ending at L 778 Altenhagener Straße."
 },
 {
 "id": "2026-I-345/t14/r577/s1",
@@ -7841,10 +7855,10 @@
 },
 {
 "id": "2026-I-345/t14/r580/s1",
-"geom": "0625d4c6d6d45c14",
+"geom": "dd4e5fd30faf19c7",
 "verdict": "wrong",
 "problem": "other",
-"why": "Text is only the B 61/B 239 crossing area in Herford, but the line is 54 km in 373 pieces spread over Herford roads from Brake to Bad Salzuflen."
+"why": "Text is only the B 61/B 239 crossing area in Herford, but the line is 54 km over the B 61 and B 239 network out to Holzhausen (Bad Salzuflen), in 2 pieces."
 },
 {
 "id": "2026-I-345/t14/r581/s1",
@@ -8135,10 +8149,10 @@
 },
 {
 "id": "2026-I-345/t14/r620/s1",
-"geom": "6f05ca0d88319672",
+"geom": "615bd42380559865",
 "verdict": "correct",
 "problem": "",
-"why": "From A 52 ramp along B 225 to Marler Straße."
+"why": "Starts on the A 52 ramp, stays on B 225 (Dorstener Str., then the B 225 through Marl) and ends on B 225 Marler Straße as the text says."
 },
 {
 "id": "2026-I-345/t14/r621/s1",
@@ -8387,10 +8401,10 @@
 },
 {
 "id": "2026-I-345/t14/r656/s1",
-"geom": "7e62846270d6cebe",
+"geom": "b5ec1f56b1876ba2",
 "verdict": "correct",
 "problem": "",
-"why": "B 1 Völklinger Straße from Südring to Plockstraße."
+"why": "On B 1 Völklinger Straße from the Südring junction to Plockstraße in Unterbilk."
 },
 {
 "id": "2026-I-345/t14/r657/s1",
@@ -8401,17 +8415,17 @@
 },
 {
 "id": "2026-I-345/t14/r658/s1",
-"geom": "cf62e4d0540452ca",
-"verdict": "partly",
-"problem": "gap",
-"why": "On Holzstraße in Düsseldorf as the row implies, but 1.4 km split into 22 pieces."
+"geom": "2a1798f1b09def55",
+"verdict": "correct",
+"problem": "",
+"why": "Whole line is on Holzstraße in Düsseldorf Hafen, one connected piece."
 },
 {
 "id": "2026-I-345/t14/r659/s1",
-"geom": "f226991df69c09cf",
-"verdict": "partly",
-"problem": "gap",
-"why": "On Fringsstraße but drawn in 7 pieces."
+"geom": "60cc89fb8537b366",
+"verdict": "correct",
+"problem": "",
+"why": "Line runs along Fringsstraße in Düsseldorf-Hafen with only 0.1 km on Holzstraße."
 },
 {
 "id": "2026-I-345/t14/r66/s1",
@@ -8457,10 +8471,10 @@
 },
 {
 "id": "2026-I-345/t14/r665/s1",
-"geom": "de773131889b2288",
+"geom": "e58d642c5f097cbe",
 "verdict": "correct",
 "problem": "",
-"why": "On Starenweg from L 336 Krottorfer Straße."
+"why": "On Starenweg in Morsbach starting at L 336 Krottorfer Straße (spelling variant)."
 },
 {
 "id": "2026-I-345/t14/r666/s1",
@@ -8688,10 +8702,10 @@
 },
 {
 "id": "2026-I-345/t14/r70/s1",
-"geom": "a4f2feb06d65337a",
-"verdict": "partly",
-"problem": "off_named_roads",
-"why": "Starts at Völklinger Straße and ends at L 293, but 0.3 of 1.3 km detours via Räuscherweg instead of B 326 Südring."
+"geom": "5759d96d850a4db1",
+"verdict": "correct",
+"problem": "",
+"why": "Runs on Südring (B 1/B 326) from Völklinger Straße to the Münchener Straße ramp (L 293 66 m) in Bilk."
 },
 {
 "id": "2026-I-345/t14/r700/s1",
@@ -8856,10 +8870,10 @@
 },
 {
 "id": "2026-I-345/t14/r723/s1",
-"geom": "45df7228461a67c6",
-"verdict": "wrong",
+"geom": "f05a2b3dd0468d6d",
+"verdict": "partly",
 "problem": "off_named_roads",
-"why": "The 0.2 km line runs on a service road and K 31 Querspange, not on Minkeldonk; it ends at K 35 Bahnhofstraße while Alte Landstraße is 868 m away."
+"why": "Ends at K 35 Alte Landstraße on Minkeldonk, but the first 0.4 of 1.0 km is on an unnamed service road and Amazonstraße although Minkeldonk is within 60 m of the start."
 },
 {
 "id": "2026-I-345/t14/r724/s1",
@@ -8884,10 +8898,10 @@
 },
 {
 "id": "2026-I-345/t14/r728/s1",
-"geom": "c87e10727e496426",
-"verdict": "wrong",
-"problem": "wrong_street_same_name",
-"why": "Line is A 44 and its ramps ending at L 239 Mettmanner Straße in Ratingen; Meiersberger Straße is 2.1 km and L 403 8.6 km away."
+"geom": "d522821d653d7468",
+"verdict": "correct",
+"problem": "",
+"why": "From A 44 link along L 422 Brachter Str. and Meiersberger Str. to L 403 Mettmanner Straße in Wülfrath."
 },
 {
 "id": "2026-I-345/t14/r729/s1",
@@ -8940,10 +8954,10 @@
 },
 {
 "id": "2026-I-345/t14/r736/s1",
-"geom": "67beb2d0f2b9f52e",
+"geom": "2e975959c75a57a4",
 "verdict": "correct",
 "problem": "",
-"why": "A 1 link then B 233 Unnaer Straße to Henry-Everling-Straße."
+"why": "From A 1 ramp onto B 233 Unnaer Straße, ending at Henry-Everling-Straße in Kamen."
 },
 {
 "id": "2026-I-345/t14/r737/s1",
@@ -8968,10 +8982,10 @@
 },
 {
 "id": "2026-I-345/t14/r74/s1",
-"geom": "051e804abfd48842",
+"geom": "a930c56475f26ce0",
 "verdict": "correct",
 "problem": "",
-"why": "B 8 from Auf'm Hennekamp/B 326 to the B 1 Nördlicher Zubringer ramp at Grashofstraße."
+"why": "Starts at B 326/B 8 Auf'm Hennekamp in Bilk, follows B 8 streets and ends on Grashofstraße where B 1 ramps branch off."
 },
 {
 "id": "2026-I-345/t14/r740/s1",
@@ -9157,10 +9171,10 @@
 },
 {
 "id": "2026-I-345/t14/r79/s1",
-"geom": "4dcdebd31ddf1487",
-"verdict": "partly",
-"problem": "stops_early",
-"why": "On Kieshecker Weg to K 3 Wanheimer Straße, but no A 44 or ramp is within 60 m of the start, so it does not reach the Flughafen junction."
+"geom": "f9b29f8680392ba4",
+"verdict": "correct",
+"problem": "",
+"why": "From A 44 via junction link onto K 3 Kieshecker Weg, ending at the Wanheimer Straße junction in Unterrath."
 },
 {
 "id": "2026-I-345/t14/r8/s1",
@@ -9192,10 +9206,10 @@
 },
 {
 "id": "2026-I-345/t14/r83/s1",
-"geom": "f2ebbf63b167a023",
+"geom": "50dc1262dce6f843",
 "verdict": "correct",
 "problem": "",
-"why": "A 52 Rath ramp then L 49 Theodorstraße to Wahlerstraße."
+"why": "A 52 AS Rath ramp then L 49 Theodorstraße, ending where Wahlerstraße is within 60 m."
 },
 {
 "id": "2026-I-345/t14/r84/s1",
@@ -9262,10 +9276,10 @@
 },
 {
 "id": "2026-I-345/t14/r92/s1",
-"geom": "c2a7e03190a6a60a",
+"geom": "43ad11fb384a3634",
 "verdict": "wrong",
 "problem": "off_named_roads",
-"why": "Runs on Egon-Senger-Straße, Offenbergweg and Bonifatiusstraße; Borsigstraße is only touched at the end."
+"why": "Starts at Ohmstraße but 0.7 of 1.1 km is on Egon-Senger Straße, Offenbergweg and Bonifatiusstraße; only 0.4 km on Borsigstraße."
 },
 {
 "id": "2026-I-345/t14/r93/s1",
@@ -9360,10 +9374,10 @@
 },
 {
 "id": "2026-I-345/t15/r104/s1",
-"geom": "7e1474acc3ee09b8",
+"geom": "f79e0cf7ad1a0fd4",
 "verdict": "wrong",
 "problem": "other",
-"why": "Text is one roundabout at L 53/B 50 in Platten, but the line is 65.9 km in 319 pieces along B 50/L 53."
+"why": "Text is a single roundabout (L 53/B 50 junction) in Platten, but the line is 65.9 km in 6 pieces running back and forth on B 50/L 53 from Bernkastel to Binsfeld."
 },
 {
 "id": "2026-I-345/t15/r105/s1",
@@ -9374,10 +9388,10 @@
 },
 {
 "id": "2026-I-345/t15/r106/s1",
-"geom": "4820db1549f879b7",
-"verdict": "partly",
-"problem": "gap",
-"why": "Große Ahlmühle in Rohrbach is drawn but in 4 pieces."
+"geom": "c55c28f3e7754aff",
+"verdict": "correct",
+"problem": "",
+"why": "Runs 1.7 km on Große Ahlmühle from L 493 in Rohrbach (Pfalz)."
 },
 {
 "id": "2026-I-345/t15/r107/s1",
@@ -9423,10 +9437,10 @@
 },
 {
 "id": "2026-I-345/t15/r113/s1",
-"geom": "9154894de2657402",
+"geom": "79c26d1a54b1ad82",
 "verdict": "correct",
 "problem": "",
-"why": "A 602 ramp, Loebstraße to Rudolf-Diesel-Straße in Trier-Biewer."
+"why": "A 602 ramp, L 145 Loebstraße, ending at Rudolf-Diesel-Straße in Trier."
 },
 {
 "id": "2026-I-345/t15/r114/s1",
@@ -9612,10 +9626,10 @@
 },
 {
 "id": "2026-I-345/t15/r31/s1",
-"geom": "ca30e4daa1d2f9de",
+"geom": "d45506b0f79d8895",
 "verdict": "wrong",
 "problem": "off_named_roads",
-"why": "Text is L 400 between two L 242 junctions in Gensingen, but the line is 15 km of L 242 around Guldental in 79 pieces."
+"why": "Line is 15 km on L 242 to Langenlonsheim in 6 pieces, not on L 400 between the two L 242 junctions (L 400 touched only at start)."
 },
 {
 "id": "2026-I-345/t15/r32/s1",
@@ -9647,10 +9661,10 @@
 },
 {
 "id": "2026-I-345/t15/r37/s1",
-"geom": "299e06dc25fdb5f4",
+"geom": "efcb788e2480d022",
 "verdict": "correct",
 "problem": "",
-"why": "A 65 ramp, L 530, to K 12 Böhler Straße."
+"why": "From the A 65 link along L 530 Holidayparkstraße onto L 530 Böhler Straße in Haßloch (ends ~0.4 km into Böhler Straße)."
 },
 {
 "id": "2026-I-345/t15/r38/s1",
@@ -9787,10 +9801,10 @@
 },
 {
 "id": "2026-I-345/t15/r56/s1",
-"geom": "f0d9980468a6e235",
+"geom": "1b339d3818ff3b82",
 "verdict": "correct",
 "problem": "",
-"why": "From K 47/Koblenzer Straße over Hans-Julius-Ahlmann-Straße and Augsbergweg to Werftstraße."
+"why": "Starts by K 47, runs on Hans-Julius-Ahlmann-Straße and Augsbergweg, ends by Werftstraße in Andernach."
 },
 {
 "id": "2026-I-345/t15/r57/s1",
@@ -9812,6 +9826,13 @@
 "verdict": "partly",
 "problem": "stops_early",
 "why": "Nominatim: L 70 continues north to 50.3594,6.7752, where reverse geocoding switches to L 65, Ahrdorf/Blankenheim (NRW); the RLP/NRW border is ~400 m beyond the drawn end, which is still in Üxheim (RLP). (checked with Nominatim)"
+},
+{
+"id": "2026-I-345/t15/r60/s1",
+"geom": "7ed5c3e6b73592d0",
+"verdict": "correct",
+"problem": "",
+"why": "Runs 0.2 km on Industriestraße from K 1 in Bobenheim-Roxheim."
 },
 {
 "id": "2026-I-345/t15/r61/s1",
@@ -9836,10 +9857,10 @@
 },
 {
 "id": "2026-I-345/t15/r64/s1",
-"geom": "34230c1bda187a3e",
-"verdict": "partly",
-"problem": "gap",
-"why": "On Vulkanring in Gerolstein (row's street), but split into 17 pieces with start and end at the same spot."
+"geom": "db6b7c6b20f72646",
+"verdict": "correct",
+"problem": "",
+"why": "Runs 3 km round Vulkanring from L 29 Lindenstraße in Gerolstein, one connected piece."
 },
 {
 "id": "2026-I-345/t15/r65/s1",
@@ -10228,17 +10249,17 @@
 },
 {
 "id": "2026-I-345/t16/r31/s1",
-"geom": "5aef28ff3a692cc4",
-"verdict": "partly",
-"problem": "gap",
-"why": "On Untertürkheimer Straße but in 16 pieces."
+"geom": "d9b2667e13cdb789",
+"verdict": "correct",
+"problem": "",
+"why": "Whole 2.9 km line is on Untertürkheimer Straße in Saarbrücken (Folsterhöhe), one connected piece."
 },
 {
 "id": "2026-I-345/t16/r32/s1",
-"geom": "4f6fd80916a4a221",
-"verdict": "partly",
-"problem": "gap",
-"why": "Line is on Mary-Lonsdorfer-Straße but in 3 pieces."
+"geom": "263c1832a47f1869",
+"verdict": "correct",
+"problem": "",
+"why": "Whole 0.4 km on Mary-Lonsdorfer-Straße near Saarlouis."
 },
 {
 "id": "2026-I-345/t16/r33/s1",
@@ -10305,10 +10326,10 @@
 },
 {
 "id": "2026-I-345/t16/r40/s1",
-"geom": "85fd26563075a553",
-"verdict": "partly",
-"problem": "gap",
-"why": "On Heinrich-Imbusch-Straße in St. Ingbert but drawn in 3 pieces."
+"geom": "8a64b00ba2574a3c",
+"verdict": "correct",
+"problem": "",
+"why": "Line is on Heinrich-Imbusch-Straße in St. Ingbert."
 },
 {
 "id": "2026-I-345/t16/r41/s1",
@@ -10326,10 +10347,10 @@
 },
 {
 "id": "2026-I-345/t16/r44/s1",
-"geom": "14f70fef2dc92b7c",
-"verdict": "partly",
-"problem": "gap",
-"why": "Frankfurter Straße in St. Wendel is drawn but in 3 pieces."
+"geom": "79bd2a25813f460e",
+"verdict": "correct",
+"problem": "",
+"why": "Whole line is on Frankfurter Straße in St. Wendel, one piece."
 },
 {
 "id": "2026-I-345/t16/r45/s1",
@@ -10361,10 +10382,10 @@
 },
 {
 "id": "2026-I-345/t16/r49/s1",
-"geom": "2396379556a092bf",
-"verdict": "partly",
-"problem": "gap",
-"why": "Werner-Stickling-Straße drawn but in 3 pieces."
+"geom": "901c99d44abe93e4",
+"verdict": "correct",
+"problem": "",
+"why": "Line runs along Werner-Stickling-Straße with a 0.1 km connector on Else-Schmidt-Straße."
 },
 {
 "id": "2026-I-345/t16/r5/s1",
@@ -10466,10 +10487,10 @@
 },
 {
 "id": "2026-I-345/t17/r18/s1",
-"geom": "8ed871a73f2119b1",
+"geom": "024dba9ec1df508e",
 "verdict": "correct",
 "problem": "",
-"why": "A 72 ramp, S 283, S 286 Gewerbestraße, B 93, Thurmer Straße, Pölbitzer Brücke/Straße, Alfred-Schön-Allee to Dorotheenstraße in Zwickau."
+"why": "A 72, S 283, S 286 (Gewerbestraße etc.), a link to B 93, then Thurmer Straße, Pölbitzer Brücke/Straße and Alfred-Schön-Allee to Dorotheenstraße."
 },
 {
 "id": "2026-I-345/t17/r19/s1",
@@ -10606,17 +10627,17 @@
 },
 {
 "id": "2026-I-345/t17/r38/s1",
-"geom": "3d3dac001cd0e337",
-"verdict": "wrong",
+"geom": "2d5495f4f006c28d",
+"verdict": "partly",
 "problem": "wrong_street_same_name",
-"why": "Goal is S 201 Frankenberger Straße 60 in Hainichen, but the line follows B 169 21 km south and ends on a Frankenberger Straße in Chemnitz-Hilbersdorf."
+"why": "A 4 link, S 201 and B 169 are right, but the line then goes 4 km over B 180 and local streets to K 8203 Frankenberger Straße near Mühlbach/Frankenberg, not S 201 Frankenberger Straße in Hainichen."
 },
 {
 "id": "2026-I-345/t17/r39/s1",
-"geom": "2d7a84b8f597a3a2",
+"geom": "f3440765407bbf83",
 "verdict": "wrong",
 "problem": "wrong_street_same_name",
-"why": "From A 4 the line follows B 169 through Frankenberg towards Chemnitz and ends on Frankenberger Straße in Chemnitz-Hilbersdorf, not in Hainichen."
+"why": "Leaves B 169 after 3.5 km, goes through Frankenberg on B 180 and local streets and ends on K 8203 Frankenberger Straße at Mühlbach, never reaching S 201 in Hainichen."
 },
 {
 "id": "2026-I-345/t17/r4/s1",
@@ -10634,24 +10655,24 @@
 },
 {
 "id": "2026-I-345/t17/r41/s1",
-"geom": "967a44d5544980eb",
+"geom": "24962e405054573f",
 "verdict": "correct",
 "problem": "",
-"why": "A 4 link, B 175, Am Schafteich."
+"why": "A 4 Glauchau-Ost ramp, B 175, then Am Schafteich ending in Glauchau."
 },
 {
 "id": "2026-I-345/t17/r42/s1",
-"geom": "6502fe89ea8e3251",
+"geom": "1470bde50c0da7c1",
 "verdict": "correct",
 "problem": "",
-"why": "A 72 ramp, S 283, S 286, B 93, B 175 to Am Schafteich in Glauchau."
+"why": "From A 72 link via S 283, S 286 Gewerbestraße, link, B 93/B 175, B 175 to Am Schafteich in Glauchau; only 0.5 km Berthelsdorfer Straße connector."
 },
 {
 "id": "2026-I-345/t17/r43/s1",
-"geom": "e2f659fa21f77cae",
-"verdict": "correct",
-"problem": "",
-"why": "From the VW Mosel access on S 289 Glauchauer Straße (text's address) via B 93, B 175 to Am Schafteich; K 9316 itself is 1 km away."
+"geom": "9eea8b53b30d4261",
+"verdict": "partly",
+"problem": "end_wrong_place",
+"why": "B 93, B 175 and Am Schafteich to Glauchau are right, but the start is on S 289 Glauchauer Straße about 1.1-1.2 km from K 9316/Moseler Allee (the VW Mosel access)."
 },
 {
 "id": "2026-I-345/t17/r44/s1",
@@ -10662,17 +10683,17 @@
 },
 {
 "id": "2026-I-345/t17/r45/s1",
-"geom": "1d7fe3c46ae28ac9",
+"geom": "ffd56dd212961ae8",
 "verdict": "correct",
 "problem": "",
-"why": "A 72 ramp, S 283, B 93, B 93/B 175, Thurmer Straße, Pölbitzer Brücke/Straße, Alfred-Schön-Allee to Dorotheenstraße."
+"why": "A 72 Zwickau-Ost, S 283, B 93, B 93/B 175, Thurmer Straße, Pölbitzer Brücke/Straße, Alfred-Schön-Allee, ending at Dorotheenstraße."
 },
 {
 "id": "2026-I-345/t17/r46/s1",
-"geom": "fd0f1593ed7d2ea2",
+"geom": "2cbbec4a06372959",
 "verdict": "partly",
 "problem": "off_named_roads",
-"why": "Follows S 293, B 173, Humboldt-, Crimmitschauer, Kolping-, Pölbitzer Straße and Alfred-Schön-Allee to Dorotheenstraße, but skips Horchstraße and uses 1.2 km of unnamed Leipziger Straße."
+"why": "Follows S 293, B 173 Reichenbacher Str., Humboldtstr., Crimmitschauer Str., Kolpingstr., Pölbitzer Str., Alfred-Schön-Allee to Dorotheenstraße, but uses 1.2 km of Leipziger Straße and only touches Horchstraße instead of running along it."
 },
 {
 "id": "2026-I-345/t17/r47/s1",
@@ -10704,17 +10725,17 @@
 },
 {
 "id": "2026-I-345/t17/r50/s1",
-"geom": "dbedd5de876950b2",
+"geom": "31ad7022d82b37fb",
 "verdict": "correct",
 "problem": "",
-"why": "From Reichenbacher Straße over side streets onto B 173 to Bürgerschachtstraße."
+"why": "Runs 4.6 km on B 173 Reichenbacher Straße in Zwickau and ends at Bürgerschachtstraße."
 },
 {
 "id": "2026-I-345/t17/r51/s1",
-"geom": "a11810330049e08d",
+"geom": "97f3886e671cf02b",
 "verdict": "correct",
 "problem": "",
-"why": "A 72, S 293, B 175 Werdauer Straße, Kopernikusstraße, Jahnstraße, Alfred-Schön-Allee to Dorotheenstraße."
+"why": "Follows A 72 link, S 293, B 175 Werdauer Str., Kopernikusstr., Jahnstr., a 0.2 km Horchstraße link, Alfred-Schön-Allee to Dorotheenstraße; 'Sorge' cannot be checked."
 },
 {
 "id": "2026-I-345/t17/r52/s1",
@@ -10774,10 +10795,10 @@
 },
 {
 "id": "2026-I-345/t17/r61/s1",
-"geom": "28dded839db2888b",
+"geom": "06348a7b063ec91b",
 "verdict": "partly",
 "problem": "wrong_street_same_name",
-"why": "S 299 and B 169 right, but then 2.9 km on S 278 and town streets to an Am Graben in Auerbach centre (108 m), not Rodewisch."
+"why": "S 299 and B 169 from A 72 Treuen are right, but it then leaves B 169 via S 278 and town streets (2.7 km) and ends at an Am Graben in Auerbach, not in Rodewisch."
 },
 {
 "id": "2026-I-345/t17/r62/s1",
@@ -10921,17 +10942,17 @@
 },
 {
 "id": "2026-I-345/t19/r17/s1",
-"geom": "22450add49edcfca",
+"geom": "97cffab6693b4762",
 "verdict": "partly",
 "problem": "end_wrong_place",
-"why": "Thesdorfer Weg, Lange Twiete, Westring, L 105 to Holm are right, but it starts 1.7 km from A 23 on K 1 Jappopweg/Datumer Chaussee; Rellinger Straße (885 m away) is not used."
+"why": "Thesdorfer Weg, Lange Twiete, Westring and L 105 to Pinneberger Straße are right, but the start is 1.7 km from A 23 and Rellinger Straße (885 m) is never used; the first 4 km run on Jappopweg/Datumer Chaussee."
 },
 {
 "id": "2026-I-345/t19/r18/s1",
-"geom": "c182afbbddfeed1c",
+"geom": "d493e77d5f0f46fc",
 "verdict": "partly",
 "problem": "end_wrong_place",
-"why": "Thesdorfer Weg and L 105 to Holm are right, but start is 1.7 km from A 23 and Rellinger Straße (885 m) is not used; ~4 km on Jappopweg/Datumer Chaussee."
+"why": "Thesdorfer Weg and L 105 to Pinneberger Straße are right, but the start is 1.7 km from A 23 and Rellinger Straße (885 m) is not used; the first 4 km are on Jappopweg/Datumer Chaussee."
 },
 {
 "id": "2026-I-345/t19/r19/s1",
@@ -10998,17 +11019,17 @@
 },
 {
 "id": "2026-I-345/t19/r27/s1",
-"geom": "a8217fb21ff8bfff",
+"geom": "da4b17408f176306",
 "verdict": "correct",
 "problem": "",
-"why": "Industriestraße Tarp, L 15, A 7, A 210, A 215, B 76, B 404, Edisonstraße, Bunsenstraße in order."
+"why": "Starts at Industriestraße in Tarp, follows L 15, A 7, A 210, A 215, B 76, B 404, Edisonstraße, ends on Bunsenstraße near Kiel/Schwentinental."
 },
 {
 "id": "2026-I-345/t19/r28/s1",
-"geom": "b237b3bd08e3b560",
+"geom": "7b985ee9151e1ff7",
 "verdict": "correct",
 "problem": "",
-"why": "Tarp Industriestraße, L 15, A 7, A 210, A 215, B 76, B 404, Wellseedamm (0 m), Edisonstraße to Bunsenstraße."
+"why": "From Tarp via L 15, A 7, A 210, A 215, B 76, B 404 and Edisonstraße to Bunsenstraße in Kiel in the named order; Wellseedamm touched."
 },
 {
 "id": "2026-I-345/t19/r29/s1",
@@ -11040,17 +11061,17 @@
 },
 {
 "id": "2026-I-345/t19/r32/s1",
-"geom": "06cda51b4788deed",
+"geom": "56db448596c7b0c5",
 "verdict": "correct",
 "problem": "",
-"why": "A 7 Tarp ramp, L 15, Industriestraße, Boschstraße, Gutenbergring back to Industriestraße."
+"why": "A 7, L 15, Industriestraße, Boschstraße, Gutenbergring in order, ending by Industriestraße in Tarp."
 },
 {
 "id": "2026-I-345/t19/r33/s1",
-"geom": "4da7fe6e42f2587b",
+"geom": "96ec5c44d7963bd3",
 "verdict": "correct",
 "problem": "",
-"why": "A 7 ramp, L 15, K 86, K 87, Am Bahnerwald, L 247 to Hauptstraße in Eggebek."
+"why": "A 7, L 15, K 86, K 87, Am Bahnerwald, L 247 in order, ending on Hauptstraße in Eggebek."
 },
 {
 "id": "2026-I-345/t19/r34/s1",
@@ -11075,10 +11096,10 @@
 },
 {
 "id": "2026-I-345/t19/r37/s1",
-"geom": "78f4bf1a1ead3eb1",
+"geom": "dc4a619bf3647f1e",
 "verdict": "correct",
 "problem": "",
-"why": "A 7 ramp, K 24, K 113, L 284, Oststraße, Mühlenweg in order."
+"why": "A 7 Quickborn link, Friedrichsgaber Straße, Kohtla-Järve-Straße, Schleswig-Holstein-Straße, Oststraße, ends on Mühlenweg in Friedrichsgabe."
 },
 {
 "id": "2026-I-345/t19/r38/s1",
@@ -11936,10 +11957,10 @@
 },
 {
 "id": "2026-I-345/t2/r77/s1",
-"geom": "91599d8ff4bb0be0",
-"verdict": "partly",
-"problem": "stops_early",
-"why": "Only the A 61 ramp is drawn; Karl-Heinz-Kipp-Straße is 377 m from the line."
+"geom": "f0829da5ede97eb5",
+"verdict": "correct",
+"problem": "",
+"why": "A 61 ramp, B 271, ending at Karl-Heinz-Kipp-Straße in Alzey."
 },
 {
 "id": "2026-I-345/t2/r78/s1",
@@ -12215,6 +12236,13 @@
 "why": "A 4 ramp, B 85, then 1.5 km K 503 (likely the unnamed-in-OSM Am Troistedter Weg) to Stangenallee."
 },
 {
+"id": "2026-I-345/t20/r19/s1",
+"geom": "a72db976680edbf5",
+"verdict": "correct",
+"problem": "",
+"why": "A 4 AS Ronneburg ramp, K 532 Alte Straße, ending at the start of Neue Straße in Beerwalde (Löbichau)."
+},
+{
 "id": "2026-I-345/t20/r2/s1",
 "geom": "f1b944dda5ec85e0",
 "verdict": "correct",
@@ -12314,17 +12342,17 @@
 },
 {
 "id": "2026-I-345/t20/r9/s1",
-"geom": "a5972d755a6c030e",
+"geom": "5f460456e2290ee4",
 "verdict": "correct",
 "problem": "",
-"why": "A 4 ramp, L 1022, L 1021 to Auf der Höhe in Gerstungen."
+"why": "A 4 junction ramps, L 1022, L 1021, ending at Auf der Höhe in Gerstungen."
 },
 {
 "id": "2026-I-345/t3/r1/s1",
-"geom": "170edf6836e90d6d",
+"geom": "b1dcd5aff4fb03fc",
 "verdict": "correct",
 "problem": "",
-"why": "A 81 ramps, Ludwigsburger Straße, Porschestraße, Carl-Benz-Straße."
+"why": "From A 81 links (B 27 within 60 m) along Ludwigsburger Straße and Porschestraße, ending at Carl-Benz-Straße."
 },
 {
 "id": "2026-I-345/t3/r10/s1",
@@ -12384,10 +12412,10 @@
 },
 {
 "id": "2026-I-345/t3/r107/s1",
-"geom": "1b7c1bcfcdc72415",
-"verdict": "partly",
-"problem": "end_wrong_place",
-"why": "Line is only B 27 from Burgholzhof north to a Zuffenhausen exit; the B 10 on-ramp at Adestraße (located at Neuwirtshaus, per row 131 in this chunk) is several km away, so the start and the B 10 part are missing."
+"geom": "3404a725ac616fdc",
+"verdict": "correct",
+"problem": "",
+"why": "Runs on B 27/B 10 Heilbronner Straße from near Burgholzhof to the Zuffenhausen exit by Kornwestheim; 'Adestraße' start not found in OSM."
 },
 {
 "id": "2026-I-345/t3/r108/s1",
@@ -12811,17 +12839,17 @@
 },
 {
 "id": "2026-I-345/t3/r164/s1",
-"geom": "42ab5e835fb7831d",
-"verdict": "correct",
-"problem": "",
-"why": "A 5, B 3 with loop, L 607 Rudolf-Plank-Straße, Einsteinstraße, Zeppelinstraße in order."
+"geom": "939b1a71d33a0ac2",
+"verdict": "partly",
+"problem": "stops_early",
+"why": "Follows A 5, B 3, L 607, Rudolf-Plank-Straße and Einsteinstraße but stops at the Zeppelinstraße corner instead of running along Zeppelinstraße to no. 21."
 },
 {
 "id": "2026-I-345/t3/r165/s1",
-"geom": "0674559ef3d1d44d",
+"geom": "88eb216472db250c",
 "verdict": "correct",
 "problem": "",
-"why": "Zeppelinstraße, Einsteinstraße, L 607 Rudolf-Plank-Straße, B 3 to the A 5 Karlsruhe-Süd ramp."
+"why": "Starts at Zeppelinstraße/Einsteinstraße in Ettlingen, follows Einsteinstraße, Rudolf-Plank-Straße (L 607), link to B 3 and ends on the A 5 ramp."
 },
 {
 "id": "2026-I-345/t3/r166/s1",
@@ -13070,10 +13098,10 @@
 },
 {
 "id": "2026-I-345/t3/r2/s1",
-"geom": "8434779bedee11b7",
+"geom": "cfa14c4f17d9a33f",
 "verdict": "correct",
 "problem": "",
-"why": "Carl-Benz-Straße, Porschestraße, Ludwigsburger Straße, B 27, link to A 81 in order."
+"why": "Carl-Benz-, Porsche-, Ludwigsburger Straße, link to B 27 and ramp to A 81; Junkerstraße is only a direction in the text."
 },
 {
 "id": "2026-I-345/t3/r20/s1",
@@ -13217,10 +13245,10 @@
 },
 {
 "id": "2026-I-345/t3/r218/s1",
-"geom": "1a7bdd13bb25e7d1",
+"geom": "72ea642659e02918",
 "verdict": "correct",
 "problem": "",
-"why": "A 5 ramp, B 462, L 67 to Mercedesstraße in Kuppenheim."
+"why": "A 5 Rastatt-Nord, B 462, L 67, ending at the Mercedesstraße turn in Kuppenheim (Mercedesstraße 1 is plausibly at the entrance)."
 },
 {
 "id": "2026-I-345/t3/r22/s1",
@@ -13273,10 +13301,10 @@
 },
 {
 "id": "2026-I-345/t3/r227/s1",
-"geom": "7e052f59abf0daea",
+"geom": "8590c0da49b2376a",
 "verdict": "correct",
 "problem": "",
-"why": "Ferdinand-Porsche-, Carl-Benz-, Robert-Bosch-Straße, Bietigheimer Straße, L 1125 to A 81 Pleidelsheim."
+"why": "Follows Ferdinand-Porsche-, Carl-Benz-, Robert-Bosch-, Bietigheimer and Marbacher Straße (L 1125) in order and ends on the A 81 ramp at Pleidelsheim."
 },
 {
 "id": "2026-I-345/t3/r228/s1",
@@ -14176,10 +14204,10 @@
 },
 {
 "id": "2026-I-345/t4/r1/s1",
-"geom": "e98f54654f6953b2",
+"geom": "6328f0d78f8f1c52",
 "verdict": "partly",
 "problem": "off_named_roads",
-"why": "A 9 to Bühlstraße, but 1.3 km is on St 2460 and 0.4 km on a service road; B 2 and Lehengraben are not driven."
+"why": "Ends are right (A 9 Bayreuth-Nord to Bühlstraße/Lehengraben in Bindlach), but 1.4 of 2.2 km is on St 2460 rather than B 2, and it ends on a service road, not on Bühlstraße."
 },
 {
 "id": "2026-I-345/t4/r10/s1",
@@ -14414,10 +14442,10 @@
 },
 {
 "id": "2026-I-345/t4/r134/s1",
-"geom": "18251cb9ba3c0e7c",
+"geom": "aa464ccdb74e2546",
 "verdict": "correct",
 "problem": "",
-"why": "A 92 ramp, LA 26, Am Hascherkeller to Altdorfer Straße in Landshut."
+"why": "From the A 92 link along LA 26, Am Hascherkeller and Altdorfer Straße to Bayerwaldsiedlung, Landshut; B 299 is not visible but may be the junction link."
 },
 {
 "id": "2026-I-345/t4/r135/s1",
@@ -14449,10 +14477,10 @@
 },
 {
 "id": "2026-I-345/t4/r139/s1",
-"geom": "8049ece86c5a22b1",
+"geom": "d2e89188c7818805",
 "verdict": "correct",
 "problem": "",
-"why": "A 92 ramp, B 299, Siemensstraße, Neidenburger Straße to Ohmstraße."
+"why": "A 92 ramp, B 299, Siemensstraße, Neidenburger Straße in order; ends beside Ohmstraße in Landshut."
 },
 {
 "id": "2026-I-345/t4/r14/s1",
@@ -14491,10 +14519,10 @@
 },
 {
 "id": "2026-I-345/t4/r145/s1",
-"geom": "51ab917345ea1115",
+"geom": "60f858ea5f0469be",
 "verdict": "correct",
 "problem": "",
-"why": "B 300 link, AIC 2 Freisinger Straße, St 2047 Donauwörther/Hauptstraße to Ziegeleistraße."
+"why": "B 300 link, AIC 2 Freisinger Straße, St 2047 Donauwörther/Hauptstraße to an end within 60 m of Ziegeleistraße in Aichach; last 0.4 km is an unnamed service road."
 },
 {
 "id": "2026-I-345/t4/r146/s1",
@@ -14547,10 +14575,10 @@
 },
 {
 "id": "2026-I-345/t4/r156/s1",
-"geom": "79997e127b312519",
-"verdict": "correct",
-"problem": "",
-"why": "B 469 end, St 2441, St 2309 to Industriestraße in Großheubach (short Dieselstraße link)."
+"geom": "ec99349815fdf83f",
+"verdict": "partly",
+"problem": "end_wrong_place",
+"why": "Runs B 469, St 2441, St 2309 to Industriestraße in Großheubach, but the start is near Kleinheubach/Miltenberg, not near Klingenberg-Trennfurt as stated; decide by locating the B 469 Ausbauende."
 },
 {
 "id": "2026-I-345/t4/r157/s1",
@@ -14575,10 +14603,10 @@
 },
 {
 "id": "2026-I-345/t4/r16/s1",
-"geom": "e21da122126a4781",
+"geom": "479e77e1895d8e1d",
 "verdict": "partly",
-"problem": "off_named_roads",
-"why": "A 3, B 8, WÜ 28 and Alte Landstraße are reached, but it zigzags through Rottendorf over Rotkreuzweg and Würzburger Straße twice before continuing."
+"problem": "end_wrong_place",
+"why": "A 3 link and B 8 are right and it touches Kitzinger Str./Alte Landstraße, but the last km zigzags over Rotkreuzweg and Würzburger Straße and ends near Rottendorf, not Gerbrunn."
 },
 {
 "id": "2026-I-345/t4/r160/s1",
@@ -14603,10 +14631,10 @@
 },
 {
 "id": "2026-I-345/t4/r163/s1",
-"geom": "7dd153e346046e0d",
+"geom": "cf0ac89cb14bb904",
 "verdict": "correct",
 "problem": "",
-"why": "A 9 ramp, B 471 to Zeppelinstraße."
+"why": "A 9 Garching Süd link, B 471, then 1.5 km on Zeppelinstraße ending in Hochbrück."
 },
 {
 "id": "2026-I-345/t4/r164/s1",
@@ -14750,10 +14778,10 @@
 },
 {
 "id": "2026-I-345/t4/r184/s1",
-"geom": "c3dddd97bc7fc914",
+"geom": "50a10735a796eece",
 "verdict": "correct",
 "problem": "",
-"why": "A 99 Neuherberg ramp, St 2053/B 13 Ingolstädter Landstraße."
+"why": "A 99 Neuherberg link, St 2053 then B 13 Ingolstädter Landstraße in Neuherberg."
 },
 {
 "id": "2026-I-345/t4/r185/s1",
@@ -14855,10 +14883,10 @@
 },
 {
 "id": "2026-I-345/t4/r199/s1",
-"geom": "6655c5b0e05518b4",
+"geom": "faa16ec9feaca8ca",
 "verdict": "correct",
 "problem": "",
-"why": "A 99 ramp, St 2082, Eichendorffstraße, ends on Uhlandstraße in Aschheim."
+"why": "Follows A 99 link, St 2082 and Eichendorffstraße and ends at Uhlandstraße (0 m); it does not run along Uhlandstraße, so No. 15 is assumed near the junction."
 },
 {
 "id": "2026-I-345/t4/r2/s1",
@@ -14988,10 +15016,10 @@
 },
 {
 "id": "2026-I-345/t4/r216/s1",
-"geom": "4bc5fafa0b2b8b29",
+"geom": "b587956b5cc36f52",
 "verdict": "partly",
 "problem": "off_named_roads",
-"why": "A 3 ramp, St 2125 to Passauer Straße in Winzer, but 2.1 of 7.7 km is on Donaustraße, an unnamed road and Aukapelle."
+"why": "Ends right on Passauer Straße, but 2.1 of 7.8 km is on Donaustraße, an unnamed road and Aukapelle instead of St 2125."
 },
 {
 "id": "2026-I-345/t4/r217/s1",
@@ -15093,10 +15121,10 @@
 },
 {
 "id": "2026-I-345/t4/r230/s1",
-"geom": "d36f1f2fffe7e1a5",
+"geom": "bf6d3bfcce07b04d",
 "verdict": "correct",
 "problem": "",
-"why": "A 7 Rothenburg ramp, St 2250, AN 33, Erlbacher Straße."
+"why": "A 7 ramp, St 2250, AN 33, ending on Erlbacher Straße near Rothenburg."
 },
 {
 "id": "2026-I-345/t4/r231/s1",
@@ -15107,10 +15135,10 @@
 },
 {
 "id": "2026-I-345/t4/r233/s1",
-"geom": "bb0d8b6f99f30f96",
-"verdict": "partly",
-"problem": "stops_early",
-"why": "Industriestraße and St 2309 to Bürgstadt are drawn, but it ends at an St 2309 ramp junction where St 507 starts, without running on St 507 to the roundabout; distance to that roundabout cannot be checked here."
+"geom": "2305a38006f164b0",
+"verdict": "correct",
+"problem": "",
+"why": "Industriestraße then St 2309 from Großheubach to the St 2309/St 507 junction in Bürgstadt; no length on St 507 itself, so the roundabout is assumed to be at that junction."
 },
 {
 "id": "2026-I-345/t4/r234/s1",
@@ -15163,10 +15191,10 @@
 },
 {
 "id": "2026-I-345/t4/r240/s1",
-"geom": "5d660543016e3a00",
+"geom": "66a5faa4323c1464",
 "verdict": "correct",
 "problem": "",
-"why": "A 93 ramp then St 2363/RO 7 Kufsteiner Straße."
+"why": "A 93 AS Reischenhart ramp onto St 2363 Kufsteiner Straße, ending on Kufsteiner Straße in Kirchdorf (Raubling)."
 },
 {
 "id": "2026-I-345/t4/r241/s1",
@@ -15324,17 +15352,17 @@
 },
 {
 "id": "2026-I-345/t4/r265/s1",
-"geom": "700d4a9f102eb259",
-"verdict": "correct",
-"problem": "",
-"why": "A 94 ramp, M 1, Weißenfelder Straße in Heimstetten."
+"geom": "951a673cd8bde475",
+"verdict": "partly",
+"problem": "wrong_street_same_name",
+"why": "Starts right on M 1/Weißenfelder Straße but then detours via Feldkirchener, Neustift and Ottendichler Straße (1.4 km) and ends on a Weißenfelder Straße at Ottendichl, not towards Kirchheim-Heimstetten."
 },
 {
 "id": "2026-I-345/t4/r266/s1",
-"geom": "21d52efcf261ad9c",
-"verdict": "correct",
-"problem": "",
-"why": "A 96 ramp and MM 30 Europastraße, ending at Fraunhoferstraße."
+"geom": "7ce8cf45629c5e1a",
+"verdict": "partly",
+"problem": "off_named_roads",
+"why": "Last 0.6 of 1.3 km is on an unnamed service road, not Fraunhoferstraße, though the end is near Fraunhoferstraße."
 },
 {
 "id": "2026-I-345/t4/r267/s1",
@@ -15562,10 +15590,10 @@
 },
 {
 "id": "2026-I-345/t4/r3/s1",
-"geom": "97e939109df969de",
+"geom": "2dedcf2e7b040090",
 "verdict": "correct",
 "problem": "",
-"why": "From B 2 via a short residential link to Jahnstraße/Buchenweg in Weißenburg."
+"why": "From B 2 via a short unnamed residential piece (likely Buchenweg) onto Jahnstraße, ending on Jahnstraße in Weißenburg; OSM tags it WUG 37 not WUG 18."
 },
 {
 "id": "2026-I-345/t4/r30/s1",
@@ -15590,10 +15618,10 @@
 },
 {
 "id": "2026-I-345/t4/r303/s1",
-"geom": "dc558b6cb0cc11be",
+"geom": "c743a1d0fde11daf",
 "verdict": "correct",
 "problem": "",
-"why": "From St 2248 onto Liebigstraße in Elpersdorf."
+"why": "0.1 km on Liebigstraße from St 2248 in Elpersdorf."
 },
 {
 "id": "2026-I-345/t4/r304/s1",
@@ -15730,10 +15758,10 @@
 },
 {
 "id": "2026-I-345/t4/r40/s1",
-"geom": "73a63317e94005fb",
+"geom": "8997aac0bf5b672d",
 "verdict": "correct",
 "problem": "",
-"why": "A 9 Lauf link (B 14 at start), LAU 7 In der Nessenau ending at Industriestraße."
+"why": "Starts at the B 14/A 9 link junction (A 9 80 m), runs via LAU 7 onto Industriestraße and ends on it in Lauf; B 14 itself is only touched at the start."
 },
 {
 "id": "2026-I-345/t4/r41/s1",
@@ -15793,10 +15821,10 @@
 },
 {
 "id": "2026-I-345/t4/r49/s1",
-"geom": "c51ee2b3a3dd49a0",
+"geom": "0453f6efc5b1ce18",
 "verdict": "partly",
 "problem": "off_named_roads",
-"why": "Ends at Robert-Bosch-Straße but half the line runs on St 2615 Leibniz-/Max-Planck-Straße, not B 15."
+"why": "Ends right on Robert-Bosch-Straße, but instead of B 15 it uses a service road and St 2615 Leibniz-/Max-Planck-Straße (0.7 of 1.5 km)."
 },
 {
 "id": "2026-I-345/t4/r5/s1",
@@ -15828,10 +15856,10 @@
 },
 {
 "id": "2026-I-345/t4/r53/s1",
-"geom": "6bea608bb5329d22",
+"geom": "048cb2cd2a5a397d",
 "verdict": "wrong",
-"problem": "wrong_street_same_name",
-"why": "1 km line in Piflas (Landshut) via Sonnenstraße to a local Landshuter Straße; B 299 and Vilsbiburg are never reached."
+"problem": "wrong_town",
+"why": "Line never uses B 299 and ends 8 km out on St 2074 Landshuter Straße near Ergolding/Gaden instead of Landshuter Straße 100 in Vilsbiburg."
 },
 {
 "id": "2026-I-345/t4/r54/s1",
@@ -15849,10 +15877,10 @@
 },
 {
 "id": "2026-I-345/t4/r56/s1",
-"geom": "535b11d98cbec6a0",
+"geom": "bcc1029202cd9742",
 "verdict": "correct",
 "problem": "",
-"why": "A 92 ramp, B 15, Neue Regensburger Straße, B 299, Siemensstraße, Neidenburger Straße to Ohmstraße."
+"why": "A 92 ramp, B 15, Neue Regensburger Straße, B 299, Siemensstraße, Neidenburger Straße, ending at the Ohmstraße junction in Landshut."
 },
 {
 "id": "2026-I-345/t4/r59/s1",
@@ -15870,10 +15898,10 @@
 },
 {
 "id": "2026-I-345/t4/r60/s1",
-"geom": "053fdd41d77fe371",
+"geom": "d64732ba7f4f3da1",
 "verdict": "correct",
 "problem": "",
-"why": "A 7 Kempten, B 12, B 16 and ends at Gewerbepark/Dietweg in Altdorf (Biessenhofen); OAL 5 touched."
+"why": "From A 7 at Kempten along B 12 and B 16 to an end beside Gewerbepark, Dietweg and OAL 5 in Altdorf (Biessenhofen); the last local streets are only touched."
 },
 {
 "id": "2026-I-345/t4/r62/s1",
@@ -15926,10 +15954,10 @@
 },
 {
 "id": "2026-I-345/t4/r7/s1",
-"geom": "ee2d1fee6c459427",
+"geom": "964168f9658ecbf2",
 "verdict": "partly",
-"problem": "end_wrong_place",
-"why": "Starts at the A 8 ramp and runs 0.9 km on B 2 before reaching AS Gersthofen; St 2036 not evidenced; end on Finkenweg is right."
+"problem": "off_named_roads",
+"why": "Has no length on St 2036 or Bahnhofstraße; goes trunk link plus an unnamed service road to Dieselstraße and Finkenweg."
 },
 {
 "id": "2026-I-345/t4/r71/s1",
@@ -15940,10 +15968,10 @@
 },
 {
 "id": "2026-I-345/t4/r72/s1",
-"geom": "63a3d3f46f33cff0",
+"geom": "c1f8b31a79a41303",
 "verdict": "correct",
 "problem": "",
-"why": "A 9, B 16, Germanenstraße, Bajuwarenstraße in order to Ilmendorf."
+"why": "A 9 Manching ramp, B 16 for 11.5 km, then Germanenstraße and Bajuwarenstraße, ending on Bajuwarenstraße at Ilmendorf (Geisenfeld)."
 },
 {
 "id": "2026-I-345/t4/r73/s1",
@@ -16031,10 +16059,10 @@
 },
 {
 "id": "2026-I-345/t4/r85/s1",
-"geom": "08d30daad2a9fab4",
+"geom": "e47ab2baf1510c95",
 "verdict": "correct",
 "problem": "",
-"why": "A 8 ramp, B 16, a 0.3 km unnamed link, Alois-Mengele-Straße to Ferdinand-Porsche-Straße."
+"why": "A 8 Günzburg ramp, B 16, short link and unnamed piece, Alois-Mengele-Straße, ending on Ferdinand-Porsche-Straße."
 },
 {
 "id": "2026-I-345/t4/r86/s1",
@@ -16073,10 +16101,10 @@
 },
 {
 "id": "2026-I-345/t4/r91/s1",
-"geom": "d5ec61ac273a09f2",
+"geom": "2d0bc6a094541ff0",
 "verdict": "correct",
 "problem": "",
-"why": "A 7 ramp then B 19 Kaufbeurer Straße to the Dieselstraße junction."
+"why": "From A 7 link via B 19 Kaufbeurer Straße to Dieselstraße in Kempten."
 },
 {
 "id": "2026-I-345/t4/r92/s1",
@@ -16087,10 +16115,10 @@
 },
 {
 "id": "2026-I-345/t4/r93/s1",
-"geom": "87120268eef83561",
+"geom": "a845ea58b21f734b",
 "verdict": "correct",
 "problem": "",
-"why": "A 7 ramp, B 19, St 2260, WÜ 26 to Industriepark in Kürnach."
+"why": "A 7 ramp, B 19, St 2260, WÜ 26, ending at Industriepark in Kürnach."
 },
 {
 "id": "2026-I-345/t4/r94/s1",
@@ -16227,17 +16255,17 @@
 },
 {
 "id": "2026-I-345/t5/r24/s1",
-"geom": "15f90abf7a5ae515",
+"geom": "7c27176f75a41bf4",
 "verdict": "partly",
 "problem": "off_named_roads",
-"why": "A 10 link and B 1/B 5 towards Berlin are right and it ends at Industriestraße, but it reaches it via L 339 Neuer Hönower Weg; Gewerbestraße is 606 m away."
+"why": "A 10 ramp and B 1 are right and it ends on Industriestraße, but it uses L 339 Neuer Hönower Weg; Gewerbestraße is 567 m from the line."
 },
 {
 "id": "2026-I-345/t5/r25/s1",
-"geom": "3142c60f8757a3f7",
+"geom": "37ae8213c0645d66",
 "verdict": "correct",
 "problem": "",
-"why": "L 339 Neuer Hönower Weg from B 1 to Industriestraße."
+"why": "From B 1 along L 339 Neuer Hönower Weg, then 0.1 km on Industriestraße."
 },
 {
 "id": "2026-I-345/t5/r4/s1",
@@ -16304,10 +16332,10 @@
 },
 {
 "id": "2026-I-345/t7/r14/s1",
-"geom": "bb55dbb29287ffe0",
+"geom": "c60ade386ef7e166",
 "verdict": "correct",
 "problem": "",
-"why": "Senator-Nolting-Hauff-Straße from Merkurstraße, 0.2 km."
+"why": "Starts at Merkurstraße junction and runs on Senator-Nolting-Hauff-Straße to its end in Bremen-Seehausen."
 },
 {
 "id": "2026-I-345/t7/r15/s1",
@@ -16395,10 +16423,10 @@
 },
 {
 "id": "2026-I-345/t8/r1/s1",
-"geom": "07a1e62cfc9d889c",
-"verdict": "partly",
-"problem": "gap",
-"why": "Entirely on Am Moldauhafen, but drawn in 19 separate pieces."
+"geom": "d94fe29b0af3aaea",
+"verdict": "correct",
+"problem": "",
+"why": "Runs 1.1 km on Am Moldauhafen in Veddel."
 },
 {
 "id": "2026-I-345/t8/r10/s1",
@@ -16409,10 +16437,10 @@
 },
 {
 "id": "2026-I-345/t8/r11/s1",
-"geom": "f0ab270e2b1bb508",
-"verdict": "partly",
-"problem": "gap",
-"why": "All on Moorburger Straße (whole street), but drawn as 17 pieces totalling 2.3 km between ends 0.7 km apart, so not one continuous line."
+"geom": "fd7ffb44fcc105eb",
+"verdict": "correct",
+"problem": "",
+"why": "Entire line on Moorburger Straße, Hamburg."
 },
 {
 "id": "2026-I-345/t8/r12/s1",
@@ -16437,24 +16465,24 @@
 },
 {
 "id": "2026-I-345/t8/r15/s1",
-"geom": "af206e4392b43247",
-"verdict": "partly",
-"problem": "gap",
-"why": "Entirely on Am Rosengarten, but in 12 separate pieces."
+"geom": "dc0f8bb283834416",
+"verdict": "correct",
+"problem": "",
+"why": "Entire line on Am Rosengarten, Neuenfelde, Hamburg."
 },
 {
 "id": "2026-I-345/t8/r2/s1",
-"geom": "6ae462de7d4012b7",
-"verdict": "partly",
-"problem": "gap",
-"why": "Rampenstraße is drawn but in 11 pieces."
+"geom": "41200546713c0736",
+"verdict": "wrong",
+"problem": "off_named_roads",
+"why": "Line runs on Am Moldauhafen, not on Rampenstraße (which is only nearby at both ends)."
 },
 {
 "id": "2026-I-345/t8/r3/s1",
-"geom": "d3c08dddf04ca791",
-"verdict": "partly",
-"problem": "gap",
-"why": "On Am Saalehafen as the row implies, but the 1.3 km line is split into 15 pieces."
+"geom": "e95a1e1ecc1d17b0",
+"verdict": "correct",
+"problem": "",
+"why": "Entire line on Am Saalehafen, Veddel, Hamburg."
 },
 {
 "id": "2026-I-345/t8/r4/s1",
@@ -16465,24 +16493,24 @@
 },
 {
 "id": "2026-I-345/t8/r5/s1",
-"geom": "2d4aa7c74a27549a",
-"verdict": "partly",
-"problem": "gap",
-"why": "All pieces lie on Ellerholzbrücke with ends at both bridge ends (~350 m apart), but the line is split into 8 pieces."
+"geom": "08191e9c5ea824c5",
+"verdict": "correct",
+"problem": "",
+"why": "Whole Ellerholzbrücke drawn as one piece with a 0.1 km connector on Steinwerder Damm."
 },
 {
 "id": "2026-I-345/t8/r6/s1",
-"geom": "eab6b68a1d260283",
-"verdict": "partly",
-"problem": "gap",
-"why": "Line follows Roßdamm but is broken into 5 pieces."
+"geom": "b5c93ea675254df2",
+"verdict": "correct",
+"problem": "",
+"why": "Entire line on Roßdamm, Hamburg."
 },
 {
 "id": "2026-I-345/t8/r7/s1",
-"geom": "6e93313abefdd1f3",
+"geom": "d2100c79b4d326ce",
 "verdict": "partly",
 "problem": "gap",
-"why": "Köhlbrandbrücke (both carriageways) from Waltershof to Breslauer Straße is covered, but in 29 pieces."
+"why": "Covers the Köhlbrandbrücke (B 3) in both directions, ~3.5 km each, but drawn as 2 separate pieces, likely the two carriageways not joined at the ends."
 },
 {
 "id": "2026-I-345/t8/r8/s1",
@@ -16493,10 +16521,10 @@
 },
 {
 "id": "2026-I-345/t8/r9/s1",
-"geom": "a8d7be8218afe7cc",
-"verdict": "partly",
-"problem": "gap",
-"why": "Line is on Finkenwerder Ring but split into 11 pieces."
+"geom": "34d45b8052a44aea",
+"verdict": "correct",
+"problem": "",
+"why": "Whole line is on Finkenwerder Ring in Waltershof, Hamburg, one piece."
 },
 {
 "id": "2026-I-345/t9/r1/s1",
@@ -16507,10 +16535,10 @@
 },
 {
 "id": "2026-I-345/t9/r10/s1",
-"geom": "0b60550ff66f46ae",
-"verdict": "partly",
-"problem": "gap",
-"why": "On Am Windhukkai ('gesamt') but drawn in 24 pieces."
+"geom": "c799cfe02a5f5311",
+"verdict": "correct",
+"problem": "",
+"why": "Whole line is on Am Windhukkai in Kleiner Grasbrook, one piece."
 },
 {
 "id": "2026-I-345/t9/r11/s1",
@@ -16521,10 +16549,10 @@
 },
 {
 "id": "2026-I-345/t9/r12/s1",
-"geom": "ba2b3d79a2144e97",
-"verdict": "partly",
-"problem": "gap",
-"why": "Line is on Kamerunweg but split into 5 pieces."
+"geom": "94fe095493586d34",
+"verdict": "correct",
+"problem": "",
+"why": "Whole line is on Kamerunweg in Kleiner Grasbrook, one piece."
 },
 {
 "id": "2026-I-345/t9/r13/s1",
@@ -16549,17 +16577,17 @@
 },
 {
 "id": "2026-I-345/t9/r16/s1",
-"geom": "1748bac506cf818a",
-"verdict": "partly",
-"problem": "gap",
-"why": "All on Breslauer Straße, but in 24 pieces."
+"geom": "cba8fa5327d5129e",
+"verdict": "correct",
+"problem": "",
+"why": "Whole line is on Breslauer Straße in Hamburg, one piece."
 },
 {
 "id": "2026-I-345/t9/r17/s1",
-"geom": "ccd67360d641ab07",
+"geom": "88680f76a7e0c26d",
 "verdict": "partly",
 "problem": "gap",
-"why": "On Am Travehafen as the row implies, but 0.5 km in 6 pieces."
+"why": "Line on Am Travehafen but in 2 separate pieces."
 },
 {
 "id": "2026-I-345/t9/r18/s1",
@@ -16570,45 +16598,45 @@
 },
 {
 "id": "2026-I-345/t9/r19/s1",
-"geom": "9e1dd77e0ea58b35",
-"verdict": "partly",
-"problem": "gap",
-"why": "0.1 km on Am Vulkanhafen but in 3 pieces."
+"geom": "f543cbb66c661756",
+"verdict": "correct",
+"problem": "",
+"why": "0.1 km line on Am Vulkanhafen in Steinwerder from Roßweg."
 },
 {
 "id": "2026-I-345/t9/r2/s1",
-"geom": "f52d9711102b1f63",
-"verdict": "partly",
-"problem": "gap",
-"why": "Whole 2. Hafenstraße is drawn but the line is in 3 pieces."
+"geom": "8eac5c445f351397",
+"verdict": "correct",
+"problem": "",
+"why": "Short Seehafenstraße link then the rest of 2. Hafenstraße, Hamburg."
 },
 {
 "id": "2026-I-345/t9/r20/s1",
-"geom": "418e8e3fdbb97b7f",
-"verdict": "partly",
-"problem": "gap",
-"why": "On Waltershofer Damm as the row implies, but 0.4 km in 7 pieces."
+"geom": "6888777e9c86250a",
+"verdict": "correct",
+"problem": "",
+"why": "Runs 0.3 km on Waltershofer Damm after a 0.1 km service lead-in, ending at Altenwerder Damm."
 },
 {
 "id": "2026-I-345/t9/r21/s1",
-"geom": "fc38aa2438c8ba53",
-"verdict": "partly",
-"problem": "gap",
-"why": "On Kurt-Eckelmann-Straße but only 0.4 km drawn, in 10 separate pieces."
+"geom": "3ffc7fc5e74ffc89",
+"verdict": "correct",
+"problem": "",
+"why": "Whole Kurt-Eckelmann-Straße drawn as one connected piece in Waltershof."
 },
 {
 "id": "2026-I-345/t9/r22/s1",
-"geom": "bfde08d44cee9206",
-"verdict": "partly",
-"problem": "gap",
-"why": "Whole Altenwerder Hauptdeich is drawn but the line is in 18 pieces."
+"geom": "77cc34b35e663f13",
+"verdict": "correct",
+"problem": "",
+"why": "Runs on Altenwerder Hauptdeich (incl. its ramps) with a 0.1 km link via Finkenwerder Ring."
 },
 {
 "id": "2026-I-345/t9/r24/s1",
-"geom": "7e030b75e777bfd2",
+"geom": "7df9a75941ec530d",
 "verdict": "partly",
 "problem": "gap",
-"why": "On Dradenaustraße but drawn in 20 separate pieces."
+"why": "Line on Dradenaustraße but in 2 separate pieces."
 },
 {
 "id": "2026-I-345/t9/r26/s1",
@@ -16619,10 +16647,10 @@
 },
 {
 "id": "2026-I-345/t9/r27/s1",
-"geom": "7017df9014ed88c3",
-"verdict": "partly",
-"problem": "gap",
-"why": "Line is on Antwerpenstraße but split into 10 pieces."
+"geom": "c358c04a13d1b565",
+"verdict": "correct",
+"problem": "",
+"why": "Entire line on Antwerpenstraße, Hamburg."
 },
 {
 "id": "2026-I-345/t9/r28/s1",
@@ -16633,17 +16661,17 @@
 },
 {
 "id": "2026-I-345/t9/r29/s1",
-"geom": "3e95e4bb92e9359e",
-"verdict": "partly",
-"problem": "gap",
-"why": "On Am Ballinkai but in 3 pieces."
+"geom": "f44479b4b16c786e",
+"verdict": "correct",
+"problem": "",
+"why": "Entire line on Am Ballinkai in Altenwerder, Hamburg."
 },
 {
 "id": "2026-I-345/t9/r3/s1",
-"geom": "85b58dd77383e77d",
-"verdict": "partly",
-"problem": "gap",
-"why": "On Schumacherwerder but in 5 pieces."
+"geom": "525e44ea9e343336",
+"verdict": "correct",
+"problem": "",
+"why": "On Schumacherwerder (OSM spelling) from a 0.1 km Rampenstraße link, Veddel, Hamburg."
 },
 {
 "id": "2026-I-345/t9/r31/s1",
@@ -16654,17 +16682,17 @@
 },
 {
 "id": "2026-I-345/t9/r32/s1",
-"geom": "6e49afc03a1081de",
-"verdict": "partly",
-"problem": "gap",
-"why": "Finkenwerder Weg is drawn but in 4 pieces over 0.4 km."
+"geom": "d7587efa7962cb9e",
+"verdict": "correct",
+"problem": "",
+"why": "Runs 0.4 km on Finkenwerder Weg in Waltershof."
 },
 {
 "id": "2026-I-345/t9/r33/s1",
-"geom": "606ef62ea66562e0",
-"verdict": "partly",
-"problem": "gap",
-"why": "On Müggenburger Hauptdeich but in 5 pieces."
+"geom": "60dffae03f0ccbe8",
+"verdict": "correct",
+"problem": "",
+"why": "Line runs the whole Müggenburger Hauptdeich from Obergeorgswerder to Niedergeorgswerder in one piece."
 },
 {
 "id": "2026-I-345/t9/r34/s1",
@@ -16682,38 +16710,38 @@
 },
 {
 "id": "2026-I-345/t9/r4/s1",
-"geom": "57f11b32438d423d",
-"verdict": "partly",
-"problem": "gap",
-"why": "Line is on Tunnelstraße but split into 8 pieces."
+"geom": "9e59ccaecb654664",
+"verdict": "correct",
+"problem": "",
+"why": "Entire line on Tunnelstraße, Veddel, Hamburg."
 },
 {
 "id": "2026-I-345/t9/r5/s1",
-"geom": "f680aa66fd559a20",
-"verdict": "partly",
-"problem": "gap",
-"why": "Am Bahndamm is drawn but in 9 pieces."
+"geom": "20a2f45438815da9",
+"verdict": "correct",
+"problem": "",
+"why": "Line is on Am Bahndamm in Veddel only."
 },
 {
 "id": "2026-I-345/t9/r6/s1",
-"geom": "71d5c95d6a18fbf5",
-"verdict": "partly",
-"problem": "gap",
-"why": "On Prielstraße but in 5 pieces, with 0.1 km on Veddeler Elbdeich."
+"geom": "13b0f22db58a99f0",
+"verdict": "wrong",
+"problem": "off_named_roads",
+"why": "Line runs on Veddeler Elbdeich and a motorway link, not on Prielstraße (which is only nearby at both ends)."
 },
 {
 "id": "2026-I-345/t9/r7/s1",
-"geom": "63b6c368852fabac",
-"verdict": "partly",
-"problem": "gap",
-"why": "On Veddeler Marktplatz (whole street) but split into 10 pieces with start and end at the same spot."
+"geom": "c3371c767c7ab8e5",
+"verdict": "correct",
+"problem": "",
+"why": "Whole Veddeler Marktplatz drawn as one connected piece in Veddel."
 },
 {
 "id": "2026-I-345/t9/r8/s1",
-"geom": "fb87b95707e5d8f4",
-"verdict": "partly",
-"problem": "gap",
-"why": "Peutestraße is drawn but in 19 pieces."
+"geom": "a15d088c5e9622b9",
+"verdict": "correct",
+"problem": "",
+"why": "Line runs 3.2 km on Peutestraße end to end (0.1 km lead-in from Obergeorgswerder Hauptdeich, ramp to B 4/B 75 at Veddel end)."
 },
 {
 "id": "2026-I-345/t9/r9/s1",
