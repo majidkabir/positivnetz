@@ -10,6 +10,8 @@ Regulation: BGBl. 2026 I Nr. 345, S. 3 – 105. OSM data: 2026-12-13.
 
 Nothing here is guessed silently: every end says how it was placed. Check `approx` rows before relying on them.
 
+This is the first step only, on the main road network. Rows whose end is a street-level place (an address or a junction with a local street) are tried again on the full street network of each Land; the map and the list page (abschnitte.html) show the combined result, so their counts are higher than here.
+
 ## unmatched
 
 | row | segment | km | from | to | note |
@@ -22,9 +24,9 @@ Nothing here is guessed silently: every end says how it was placed. Check `appro
 | A 99 (Z. 63) | Eschenrieder Spange (AD München/Eschenried bis AD München-Allach) | 11.7 | [junction](https://www.openstreetmap.org/node/375609) | [junction](https://www.openstreetmap.org/node/129001) | OSM route is 11.7 km for ends 4.5 km apart and uses 1.5 km of other roads; not drawn |
 | A 540 (Z. 83) | Anschluss B 59/A 46 (bei km 0,1) bis AS Grevenbroich-Süd | 0.0 |  |  | no OSM motorway carries ref A 540 |
 | A 544 (Z. 85) | Anschluss Aachen-Europaplatz bis AK Aachen | 7.4 | [junction](https://www.openstreetmap.org/node/131366227) | [junction](https://www.openstreetmap.org/node/2951070318) | OSM route leaves A 544 for 2.5 of 7.4 km; not drawn |
-| A 562 (Z. 90) | Anschluss Bonn-Bad Godesberg bis Anschluss Oberkasseler Straße (bei km 17,4 nahe AK Bonn-Ost) | 0.0 | junction | none: street-level place; needs the full street network (not done yet) | endpoint not found: "Anschluss Oberkasseler Straße (bei km 17,4 nahe AK Bonn-Ost)" (street-level place; needs the full street network (not done yet)) |
+| A 562 (Z. 90) | Anschluss Bonn-Bad Godesberg bis Anschluss Oberkasseler Straße (bei km 17,4 nahe AK Bonn-Ost) | 0.0 | junction | none: street-level place; tried again on the street network of the Land | endpoint not found: "Anschluss Oberkasseler Straße (bei km 17,4 nahe AK Bonn-Ost)" (street-level place; tried again on the street network of the Land) |
 | A 565 (Z. 91) | AD Bonn-Nordost bis AK Meckenheim | 66.0 | [junction](https://www.openstreetmap.org/node/26041866) | [junction](https://www.openstreetmap.org/node/26405838) | OSM route leaves A 565 for 46.7 of 66.0 km; not drawn |
-| A 648 (Z. 98) | Eschborner Dreieck (A 66) bis Frankfurt Katharinenkreisel | 0.0 | junction | none: street-level place; needs the full street network (not done yet) | endpoint not found: "Frankfurt Katharinenkreisel" (street-level place; needs the full street network (not done yet)) |
+| A 648 (Z. 98) | Eschborner Dreieck (A 66) bis Frankfurt Katharinenkreisel | 0.0 | junction | none: street-level place; tried again on the street network of the Land | endpoint not found: "Frankfurt Katharinenkreisel" (street-level place; tried again on the street network of the Land) |
 | A 995 (Z. 106) | AS München-Giesing bis AK München-Süd | 2.8 | [exit-sign](https://www.openstreetmap.org/node/1564111637): no junction of that name in OSM; placed where the slip road signed "München-Giesing" meets the road | [junction](https://www.openstreetmap.org/node/146886) | OSM route leaves A 995 for 2.8 of 2.8 km; not drawn |
 
 ## approx
