@@ -15,6 +15,7 @@ import (
 	"strings"
 
 	"github.com/majidkabir/positivnetz/internal/annex"
+	"github.com/majidkabir/positivnetz/internal/evidence"
 	"github.com/majidkabir/positivnetz/internal/local"
 	"github.com/majidkabir/positivnetz/internal/osm"
 )
@@ -24,6 +25,7 @@ func main() {
 	oplPath := flag.String("opl", "", "OPL extract of that Land (comma-separated files allowed)")
 	annexPath := flag.String("annex", "data/annex/2026-I-345.json", "parsed annex")
 	out := flag.String("out", "data/network/laender", "output folder")
+	evid := flag.Bool("evidence", false, "also write <land>-evidence.json: each drawn line described in OSM terms, for an independent check")
 	federal := flag.String("federal", "", "folder with autobahn/bundesstrasse-sections.json: retry their street-level sections in this Land")
 	flag.Parse()
 	if *land == "" || *oplPath == "" {
@@ -195,7 +197,69 @@ func main() {
 		must(err)
 		must(os.WriteFile(filepath.Join(*out, slug+"-stops.geojson"), sb, 0o644))
 	}
+	if *evid {
+		var rows []evRow
+		for _, p := range placed {
+			if len(p.res.Lines) > 0 {
+				rows = append(rows, evRow{p.it.ID, p.it.Road, p.it.Text, p.res.KM, p.res.Lines})
+			}
+		}
+		writeEvidence(d, *out, slug, rows)
+	}
 	log.Printf("%s: %v", *land, counts)
+}
+
+type evRow struct {
+	id, road, text string
+	km             float64
+	lines          [][][2]float64
+}
+
+// writeEvidence describes every drawn line in plain OSM terms for an
+// independent check: the Land's rows and the federal rows placed here.
+func writeEvidence(d *osm.Data, out, slug string, rows []evRow) {
+	if b, err := os.ReadFile(filepath.Join(out, "federal-"+slug+".geojson")); err == nil {
+		var fc struct {
+			Features []struct {
+				Geometry *struct {
+					Type        string          `json:"type"`
+					Coordinates json.RawMessage `json:"coordinates"`
+				} `json:"geometry"`
+				Properties struct {
+					ID   string  `json:"id"`
+					Road string  `json:"road"`
+					Text string  `json:"text"`
+					KM   float64 `json:"km"`
+				} `json:"properties"`
+			} `json:"features"`
+		}
+		must(json.Unmarshal(b, &fc))
+		for _, f := range fc.Features {
+			if f.Geometry == nil {
+				continue
+			}
+			var ls [][][2]float64
+			if f.Geometry.Type == "LineString" {
+				var l [][2]float64
+				if json.Unmarshal(f.Geometry.Coordinates, &l) == nil {
+					ls = [][][2]float64{l}
+				}
+			} else {
+				_ = json.Unmarshal(f.Geometry.Coordinates, &ls)
+			}
+			if len(ls) > 0 {
+				rows = append(rows, evRow{f.Properties.ID, f.Properties.Road, f.Properties.Text, f.Properties.KM, ls})
+			}
+		}
+	}
+	ev := evidence.NewIndex(d)
+	items := make([]evidence.Item, 0, len(rows))
+	for _, r := range rows {
+		items = append(items, ev.Describe(r.id, r.road, r.text, r.km, r.lines))
+	}
+	b, err := json.Marshal(items)
+	must(err)
+	must(os.WriteFile(filepath.Join(out, slug+"-evidence.json"), b, 0o644))
 }
 
 // federalLines reads the lines of a federal GeoJSON file (missing file: none).

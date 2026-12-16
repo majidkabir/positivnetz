@@ -2,3 +2,6 @@
 sources
 web/vendor
 web/test
+data/network/**/*-evidence.json
+data/network/*-evidence.json
+audit

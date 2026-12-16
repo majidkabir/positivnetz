@@ -38,7 +38,7 @@ jobs:
             n/highway=motorway_junction r/admin_level=2,4 -o roads.osm.pbf --overwrite
           osmium cat roads.osm.pbf -f opl,add_metadata=false -o roads.opl --overwrite
       - name: Place the sections
-        run: go run ./cmd/network -opl roads.opl -poly germany.poly -osm-date "$(cat osm-date.txt)" -out data/network
+        run: go run ./cmd/network -opl roads.opl -poly germany.poly -osm-date "$(cat osm-date.txt)" -out data/network -evidence
       - name: Commit if changed
         run: |
           set -euo pipefail
@@ -110,7 +110,7 @@ jobs:
           go build -o laender ./cmd/laender
           mkdir -p out
           osmium cat detail.osm.pbf -f opl,add_metadata=false -o - | \
-            /usr/bin/time -v ./laender -land "${{ matrix.name }}" -opl - -federal data/network -out out 2> >(tee log.txt >&2)
+            /usr/bin/time -v ./laender -land "${{ matrix.name }}" -opl - -federal data/network -out out -evidence 2> >(tee log.txt >&2)
           grep -E "Maximum resident|Elapsed" log.txt || true
           ls -la out
       - uses: actions/upload-artifact@v4
