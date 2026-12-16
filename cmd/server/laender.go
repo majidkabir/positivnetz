@@ -70,6 +70,7 @@ func laender(dir string) (geo, sections []byte, counts map[string]map[string]int
 // federalFixes reads federal-<land>.geojson: federal sections placed on a
 // Land's street network. It returns features per kind and sections by id.
 func federalFixes(dir string) (map[string][]json.RawMessage, map[string]json.RawMessage) {
+	overrideIDs = map[string]bool{}
 	feats := map[string][]json.RawMessage{}
 	secs := map[string]json.RawMessage{}
 	files, _ := filepath.Glob(filepath.Join(dir, "federal-*.geojson"))
@@ -98,10 +99,20 @@ func federalFixes(dir string) (map[string][]json.RawMessage, map[string]json.Raw
 		}
 		for _, s := range fc.Sections {
 			var id struct {
-				ID     string `json:"id"`
-				Status string `json:"status"`
+				ID       string `json:"id"`
+				Status   string `json:"status"`
+				Override bool   `json:"override"`
 			}
 			json.Unmarshal(s, &id)
+			if id.Override {
+				// an individual placement always replaces the federal result
+				overrideIDs[id.ID] = true
+				secs[id.ID] = s
+				continue
+			}
+			if overrideIDs[id.ID] {
+				continue
+			}
 			// a section can be tried by two Länder: keep the better result
 			if old, ok := secs[id.ID]; ok {
 				var o struct {
@@ -117,6 +128,9 @@ func federalFixes(dir string) (map[string][]json.RawMessage, map[string]json.Raw
 	}
 	return feats, secs
 }
+
+// overrideIDs are federal sections placed individually (set by federalFixes)
+var overrideIDs = map[string]bool{}
 
 func rank(status string) int {
 	switch status {
@@ -139,9 +153,36 @@ func mergeFeatures(b []byte, extra []json.RawMessage) ([]byte, error) {
 	if err := json.Unmarshal(b, &fc); err != nil {
 		return nil, err
 	}
+	var base []json.RawMessage
+	json.Unmarshal(fc["features"], &base)
+	fid := func(f json.RawMessage) string {
+		var x struct {
+			Properties struct {
+				ID       string `json:"id"`
+				Override bool   `json:"override"`
+			} `json:"properties"`
+		}
+		json.Unmarshal(f, &x)
+		return x.Properties.ID
+	}
 	var feats []json.RawMessage
-	json.Unmarshal(fc["features"], &feats)
-	feats = append(feats, extra...)
+	for _, f := range base {
+		if !overrideIDs[fid(f)] {
+			feats = append(feats, f)
+		}
+	}
+	// a section placed by two Länder is drawn once
+	seen := map[string]bool{}
+	for _, wantOverride := range []bool{true, false} {
+		for _, f := range extra {
+			id := fid(f)
+			if seen[id] || overrideIDs[id] != wantOverride {
+				continue
+			}
+			seen[id] = true
+			feats = append(feats, f)
+		}
+	}
 	fb, _ := json.Marshal(feats)
 	fc["features"] = fb
 	delete(fc, "counts") // recomputed from the merged list
@@ -167,7 +208,7 @@ func mergeSections(b []byte, fixes map[string]json.RawMessage, counts map[string
 				Status string `json:"status"`
 			}
 			json.Unmarshal(f, &fs)
-			if rank(fs.Status) > rank(it.Status) {
+			if overrideIDs[it.ID] || rank(fs.Status) > rank(it.Status) {
 				list[i] = f
 				it.Status = fs.Status
 			}

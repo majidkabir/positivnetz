@@ -540,3 +540,28 @@ r1 Tboundary=postal_code,postal_code=12345 Mw9@outer
 		t.Errorf("got %s %v %q %v", res.Status, res.KM, res.Reason, res.Lines)
 	}
 }
+
+func TestPlaceOverride(t *testing.T) {
+	const opl = `n1 x8.000 y53.000
+n2 x8.010 y53.000
+n3 x8.010 y53.010
+n4 x8.000 y53.010
+w1 Thighway=primary,ref=B%20%1 Nn1,n2,n3
+w2 Thighway=residential,name=Werkstraße Nn1,n4,n3
+`
+	d, err := osm.Read(strings.NewReader(opl))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ix := NewIndex(d)
+	o := Override{ID: "x", Points: []Waypoint{{53.0001, 8.0001, "start"}, {53.0101, 8.0101, "Tor 2"}}, Roads: []string{"Werkstraße"}, Sources: []string{"https://example.org"}}
+	res := ix.PlaceOverride(o)
+	if res.Status != "matched" || res.KM < 1.7 || res.KM > 1.9 || len(res.Sources) != 1 {
+		t.Errorf("got %s %v %q", res.Status, res.KM, res.Reason)
+	}
+	// along B 1 when that is the named road
+	o.Roads = []string{"B 1"}
+	if res := ix.PlaceOverride(o); res.Status != "matched" {
+		t.Errorf("B 1: %s %q", res.Status, res.Reason)
+	}
+}

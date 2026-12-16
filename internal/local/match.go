@@ -204,6 +204,8 @@ type Result struct {
 	KM       float64         `json:"km,omitempty"`
 	Elements []ElementResult `json:"elements"`
 	Lines    [][][2]float64  `json:"-"` // lon, lat
+	// Sources: web pages that research used for an individual placement
+	Sources []string `json:"sources,omitempty"`
 }
 
 // Box is an area; the zero Box means "no limit".
