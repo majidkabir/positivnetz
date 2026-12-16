@@ -42,3 +42,5 @@
 - **correct / unclear:** the verdict is shown.
 
 When a later OSM run draws a section differently, its old verdict is dropped and the section shows as not yet reviewed.
+
+The check also turned up places where the regulation text itself looks wrong (postcodes, exit names, motorway numbers): see [../regulation-text-issues.md](../regulation-text-issues.md).
