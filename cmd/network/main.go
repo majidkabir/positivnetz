@@ -16,6 +16,7 @@ import (
 	"strings"
 
 	"github.com/majidkabir/positivnetz/internal/annex"
+	"github.com/majidkabir/positivnetz/internal/evidence"
 	"github.com/majidkabir/positivnetz/internal/match"
 	"github.com/majidkabir/positivnetz/internal/osm"
 )
@@ -24,6 +25,7 @@ func main() {
 	oplPath := flag.String("opl", "", "OPL road extracts (osmium cat -f opl), comma-separated")
 	polyPath := flag.String("poly", "", "Geofabrik germany.poly (optional, for border ends)")
 	annexPath := flag.String("annex", "data/annex/2026-I-345.json", "parsed annex")
+	evid := flag.Bool("evidence", false, "also write federal-evidence.json: each drawn line described in OSM terms, for an independent check")
 	osmDate := flag.String("osm-date", "", "date of the OSM data, for the report")
 	out := flag.String("out", "data/network", "output folder")
 	flag.Parse()
@@ -59,6 +61,11 @@ func main() {
 		Properties map[string]any `json:"properties"`
 	}
 	must(os.MkdirAll(*out, 0o755))
+	var evRows []evidence.Item
+	ev := (*evidence.Index)(nil)
+	if *evid {
+		ev = evidence.NewIndex(d)
+	}
 	for _, kind := range []string{"autobahn", "bundesstrasse"} {
 		var feats []feature
 		var results []row
@@ -78,6 +85,12 @@ func main() {
 					results = append(results, row{ID: id, Table: t.N, Row: r.N, Res: res})
 					if len(res.Path) < 2 {
 						continue
+					}
+					if ev != nil {
+						// main roads only: ends at local streets show as unnamed
+						it := ev.Describe(id, road, s.Text, res.KM, splitPath(res.Path))
+						it.Note = "OSM extract with main roads only (motorway to tertiary)"
+						evRows = append(evRows, it)
 					}
 					feats = append(feats, feature{
 						Type:     "Feature",
@@ -124,6 +137,11 @@ func main() {
 		must(os.WriteFile(filepath.Join(*out, kind+"-sections.json"), ib, 0o644))
 		log.Printf("%s: %d segments", kind, len(results))
 	}
+	if ev != nil {
+		b, err := json.Marshal(evRows)
+		must(err)
+		must(os.WriteFile(filepath.Join(*out, "federal-evidence.json"), b, 0o644))
+	}
 }
 
 // roadRef turns "B 5 (Bergedorfer Straße)" or "B 16 B 2 B 25" into "B 5"/"B 16".
@@ -142,6 +160,26 @@ type row struct {
 	ID         string
 	Table, Row int
 	Res        match.Result
+}
+
+// splitPath turns a path with nil separators into lines of (lon, lat).
+func splitPath(path [][]float64) [][][2]float64 {
+	var out [][][2]float64
+	var cur [][2]float64
+	for _, p := range path {
+		if p == nil {
+			if len(cur) > 1 {
+				out = append(out, cur)
+			}
+			cur = nil
+			continue
+		}
+		cur = append(cur, [2]float64{p[0], p[1]})
+	}
+	if len(cur) > 1 {
+		out = append(out, cur)
+	}
+	return out
 }
 
 func geometry(path [][]float64) map[string]any {
