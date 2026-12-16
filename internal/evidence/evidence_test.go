@@ -45,3 +45,15 @@ w3 Thighway=residential,name=Edsel-Ford-Straße Nn6,n7
 		t.Errorf("not found %v", it.NotFound)
 	}
 }
+
+func TestDoubledBack(t *testing.T) {
+	// 1 km east, then 0.4 km back west the same way
+	out := [][2]float64{{8.000, 53.0}, {8.015, 53.0}, {8.009, 53.0}}
+	if got := doubledBack([][][2]float64{out}); got < 0.3 || got > 0.5 {
+		t.Errorf("out and back: got %v km, want about 0.4", got)
+	}
+	// a straight line and a loop that does not retrace
+	if got := doubledBack([][][2]float64{{{8.0, 53.0}, {8.02, 53.0}}, {{8.0, 53.01}, {8.01, 53.01}, {8.01, 53.02}, {8.0, 53.02}}}); got != 0 {
+		t.Errorf("no retrace: got %v", got)
+	}
+}
