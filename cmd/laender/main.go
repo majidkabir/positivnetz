@@ -380,14 +380,18 @@ func retryFederal(ix *local.Index, dir, out, land, source string, overrides map[
 			if o, ok := overrides[s.ID]; ok && ix.InBounds(o, bounds) {
 				// placed from researched points: replaces the federal result
 				res := ix.PlaceOverride(o)
-				it := map[string]any{"id": s.ID, "road": s.Road, "table": s.Table, "row": s.Row, "text": s.Text,
-					"status": res.Status, "reason": res.Reason, "km": res.KM, "kind": kind, "elements": res.Elements,
-					"source": source, "placed_by": "street network of " + land, "override": true, "sources": res.Sources}
-				items = append(items, it)
-				if g := geometry(res.Lines); g != nil {
-					feats = append(feats, map[string]any{"type": "Feature", "geometry": g, "properties": it})
+				if res.Status != "unmatched" {
+					it := map[string]any{"id": s.ID, "road": s.Road, "table": s.Table, "row": s.Row, "text": s.Text,
+						"status": res.Status, "reason": res.Reason, "km": res.KM, "kind": kind, "elements": res.Elements,
+						"source": source, "placed_by": "street network of " + land, "override": true, "sources": res.Sources}
+					items = append(items, it)
+					if g := geometry(res.Lines); g != nil {
+						feats = append(feats, map[string]any{"type": "Feature", "geometry": g, "properties": it})
+					}
+					continue
 				}
-				continue
+				// keep the federal result (or another Land's placement)
+				log.Printf("override %s not placed in %s: %s", s.ID, land, res.Reason)
 			}
 			if s.Status != "unmatched" || !(strings.Contains(s.Reason, "street-level") || strings.Contains(s.Reason, "no OSM junction or crossing")) {
 				continue

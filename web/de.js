@@ -5,6 +5,7 @@
 const dec = (x) => String(x).replace(/(\d)\.(\d)/g, "$1,$2");
 
 const DE_NOTES = [
+  [/^no road within 150 m of this point \(400 m for a named road\)$/, "keine Straße innerhalb von 150 m um diesen Punkt (400 m bei einer genannten Straße)"],
   [/^open road end at the German border, on the (.+) side$/, "offenes Straßenende an der Bundesgrenze, Seite $1"],
   [/^open road end nearest to junction (.+)$/, "offenes Straßenende nahe Knoten $1"],
   [/^open road end nearest to (.+)$/, "offenes Straßenende, das $1 am nächsten liegt"],
@@ -60,6 +61,7 @@ const DE_NOTES = [
   [/^individual placement: no OSM route from "(.+)" to "(.+)"$/, "Einzelzuordnung: keine OSM-Strecke von „$1“ nach „$2“"],
   [/^individual placement: the points are on the same spot; nothing to draw$/, "Einzelzuordnung: die Punkte liegen an derselben Stelle; nichts zu zeichnen"],
   [/^individual placement needs at least two points$/, "Einzelzuordnung braucht mindestens zwei Punkte"],
+  [/^individual placement: bad piece (.+)$/, "Einzelzuordnung: ungültiges Teilstück $1"],
   [/^spelled "(.+)" in OSM$/, "in OSM „$1“ geschrieben"],
   [/^a street name is spelled differently in OSM$/, "ein Name ist in OSM anders geschrieben"],
   [/^drawn between the two places where the road meets the road named at both ends$/, "zwischen den beiden Stellen gezeichnet, an denen die Straße auf die an beiden Enden genannte Straße trifft"],
