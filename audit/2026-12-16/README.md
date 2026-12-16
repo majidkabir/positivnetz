@@ -74,15 +74,24 @@ For each section they wrote the points the road passes (start, roads in between,
 
 Then fresh sessions, which had not seen the research, judged every new line with the same brief as above (evidence only, no browser): 851 lines, 647 correct, 167 partly, 25 unclear, 12 wrong (not drawn).
 
+## Fixes after the research, 17.12.
+
+Three problems with research placements showed up on the map (the A 33 near Paderborn was missing):
+- Long motorways across Länder (A 33, A 20, A 5) could only be routed inside one Land extract and were not drawn. Federal sections are now also routed on the whole main-road network.
+- Both carriageways of a dual road carry the same number; a point on the other carriageway made the line cross over at the next interchange and come back. The router may now use either carriageway.
+- Where the named road is cut in OSM (the A 565 Rhine bridge in Bonn, a construction site, closed in OSM from June 2026 to April 2028), the router drew a detour through the city. Such stretches are now left as a gap, with the reason shown.
+
+The 404 lines that changed were reviewed again by fresh sessions with the same brief: 302 correct, 73 partly, 24 unclear, 5 wrong.
+
 ## What the map shows now
 
 | | Sections |
 |---|---:|
-| drawn, correct | 2,360 |
-| drawn, partly right | 196 |
-| drawn, unclear | 26 |
-| not drawn, judged wrong | 18 |
-| not drawn, could not be placed | 19 |
+| drawn, correct | 2,379 |
+| drawn, partly right | 170 |
+| drawn, unclear | 41 |
+| not drawn, judged wrong | 16 |
+| not drawn, could not be placed | 13 |
 | **all sections** | **2,619** |
 
 Some sections are judged only partly right because the regulation text itself is wrong or out of date (a misspelled street, a renamed road, a missing link road), so a correct line cannot follow the text to the letter. The research found 246 such hints; separate sessions checked each against a second source and confirmed 113 (93 errors, 7 gaps, 13 outdated entries): [../regulation-text-issues.md](../regulation-text-issues.md). Brief for that check: [research/VERIFY.md](research/VERIFY.md).
