@@ -17,6 +17,7 @@ import (
 
 	"github.com/majidkabir/positivnetz/internal/annex"
 	"github.com/majidkabir/positivnetz/internal/evidence"
+	"github.com/majidkabir/positivnetz/internal/local"
 	"github.com/majidkabir/positivnetz/internal/match"
 	"github.com/majidkabir/positivnetz/internal/osm"
 )
@@ -28,6 +29,7 @@ func main() {
 	evid := flag.Bool("evidence", false, "also write federal-evidence.json: each drawn line described in OSM terms, for an independent check")
 	osmDate := flag.String("osm-date", "", "date of the OSM data, for the report")
 	out := flag.String("out", "data/network", "output folder")
+	ovDir := flag.String("overrides", "data/overrides", "folder with individual placements: federal sections are routed through researched points on the main-road network (the Länder step may still place them with local streets)")
 	flag.Parse()
 
 	var a annex.Annex
@@ -54,6 +56,10 @@ func main() {
 		pf.Close()
 		must(err)
 	}
+
+	overrides, err := local.LoadOverrides(*ovDir)
+	must(err)
+	var lix *local.Index // built only if a federal section has a researched placement
 
 	type feature struct {
 		Type       string         `json:"type"`
@@ -82,7 +88,23 @@ func main() {
 				for si, s := range match.ParseRow(r.Cells[1]) {
 					res := ix.Place(g, road, s)
 					id := fmt.Sprintf("%s/t%d/r%d/s%d", version, t.N, r.N, si+1)
-					results = append(results, row{ID: id, Table: t.N, Row: r.N, Res: res})
+					var sources []string
+					placed := false
+					if o, ok := overrides[id]; ok {
+						if lix == nil {
+							lix = local.NewIndex(d)
+						}
+						// a long road across several Länder can only be routed here,
+						// where the whole main-road network is in one piece
+						if pr := lix.PlaceOverride(o); pr.Status != "unmatched" {
+							res = match.Result{Road: road, Segment: res.Segment, Text: res.Text, Status: pr.Status,
+								Reason: pr.Reason, KM: pr.KM, Path: joinLines(pr.Lines)}
+							sources, placed = pr.Sources, true
+						} else {
+							log.Printf("override %s not placed on main roads: %s", id, pr.Reason)
+						}
+					}
+					results = append(results, row{ID: id, Table: t.N, Row: r.N, Res: res, Sources: sources, Override: placed})
 					if len(res.Path) < 2 {
 						continue
 					}
@@ -100,6 +122,7 @@ func main() {
 							"text": s.Text, "row_text": r.Cells[1], "status": res.Status, "km": res.KM,
 							"points": res.Points, "note": res.Reason, "source": a.Fundstelle,
 							"restrictions": res.Restrictions, "interchanges": res.Interchanges,
+							"sources": sources, "override": placed,
 						},
 					})
 				}
@@ -118,19 +141,20 @@ func main() {
 		must(os.WriteFile(filepath.Join(*out, kind+"-report.md"), []byte(report(a, kind, results, *osmDate)), 0o644))
 		// every section, placed or not, without geometry: for the lists on the site
 		type item struct {
-			ID     string        `json:"id"`
-			Road   string        `json:"road"`
-			Table  int           `json:"table"`
-			Row    int           `json:"row"`
-			Text   string        `json:"text"`
-			Status string        `json:"status"`
-			Reason string        `json:"reason,omitempty"`
-			KM     float64       `json:"km,omitempty"`
-			Points []match.Point `json:"points"`
+			ID      string        `json:"id"`
+			Road    string        `json:"road"`
+			Table   int           `json:"table"`
+			Row     int           `json:"row"`
+			Text    string        `json:"text"`
+			Status  string        `json:"status"`
+			Reason  string        `json:"reason,omitempty"`
+			KM      float64       `json:"km,omitempty"`
+			Points  []match.Point `json:"points"`
+			Sources []string      `json:"sources,omitempty"`
 		}
 		var items []item
 		for _, r := range results {
-			items = append(items, item{r.ID, r.Res.Road, r.Table, r.Row, r.Res.Text, r.Res.Status, r.Res.Reason, r.Res.KM, r.Res.Points})
+			items = append(items, item{r.ID, r.Res.Road, r.Table, r.Row, r.Res.Text, r.Res.Status, r.Res.Reason, r.Res.KM, r.Res.Points, r.Sources})
 		}
 		ib, err := json.Marshal(items)
 		must(err)
@@ -160,6 +184,22 @@ type row struct {
 	ID         string
 	Table, Row int
 	Res        match.Result
+	Sources    []string // researched placement
+	Override   bool
+}
+
+// joinLines turns lines of (lon, lat) into a path with nil separators.
+func joinLines(lines [][][2]float64) [][]float64 {
+	var p [][]float64
+	for i, l := range lines {
+		if i > 0 {
+			p = append(p, nil)
+		}
+		for _, c := range l {
+			p = append(p, []float64{c[0], c[1]})
+		}
+	}
+	return p
 }
 
 // splitPath turns a path with nil separators into lines of (lon, lat).

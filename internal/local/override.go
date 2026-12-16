@@ -1,8 +1,11 @@
 package local
 
 import (
+	"encoding/json"
 	"fmt"
 	"math"
+	"os"
+	"path/filepath"
 )
 
 // Override places one section from waypoints that research found (a start,
@@ -168,4 +171,24 @@ func (ix *Index) PlaceOverride(o Override) Result {
 	}
 	res.Sources = o.Sources
 	return res
+}
+
+// LoadOverrides reads the individual placements (*.json in dir), by section id.
+func LoadOverrides(dir string) (map[string]Override, error) {
+	out := map[string]Override{}
+	files, _ := filepath.Glob(filepath.Join(dir, "*.json"))
+	for _, f := range files {
+		b, err := os.ReadFile(f)
+		if err != nil {
+			return nil, err
+		}
+		var list []Override
+		if err := json.Unmarshal(b, &list); err != nil {
+			return nil, fmt.Errorf("%s: %w", f, err)
+		}
+		for _, o := range list {
+			out[o.ID] = o
+		}
+	}
+	return out, nil
 }
