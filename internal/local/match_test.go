@@ -1,7 +1,6 @@
 package local
 
 import (
-	"fmt"
 	"strings"
 	"testing"
 
@@ -667,15 +666,29 @@ w3 Thighway=secondary Nn2,n5,n6,n3
 	}
 }
 
-func TestTrimSpikes(t *testing.T) {
-	got := trimSpikes([]int64{1, 2, 3, 4, 3, 2, 5, 6})
-	want := []int64{1, 2, 5, 6}
-	if fmt.Sprint(got) != fmt.Sprint(want) {
-		t.Errorf("got %v want %v", got, want)
+func TestPlaceOverrideKeepsNamedArms(t *testing.T) {
+	// one chain of research points visits two named arms of an estate,
+	// out and back each: both arms are part of the section and stay
+	const opl = `n1 x10.000 y51.000
+n2 x10.005 y51.000
+n3 x10.010 y51.000
+n4 x10.005 y51.004
+n5 x10.010 y51.004
+w1 Thighway=residential,name=Ringstraße Nn1,n2,n3
+w2 Thighway=residential,name=Am%20%Burgsteig Nn2,n4
+w3 Thighway=residential,name=Weg%20%B Nn3,n5
+`
+	d, err := osm.Read(strings.NewReader(opl))
+	if err != nil {
+		t.Fatal(err)
 	}
-	// a line that ends at the tip keeps it
-	if got := trimSpikes([]int64{1, 2, 3}); len(got) != 3 {
-		t.Errorf("trimmed a plain path: %v", got)
+	ix := NewIndex(d)
+	o := Override{ID: "x", Roads: []string{"Ringstraße", "Am Burgsteig", "Weg B"},
+		Points: []Waypoint{{51.0, 10.0, "start"}, {51.004, 10.005, "Am Burgsteig end"}, {51.0, 10.010, "Ringstraße"}, {51.004, 10.010, "Weg B end"}}}
+	res := ix.PlaceOverride(o)
+	// Ringstraße 0.7 km, Am Burgsteig 0.45 km out and back, Weg B 0.45 km
+	if res.KM < 1.9 || res.KM > 2.2 {
+		t.Errorf("got %v km %q: the named arm was cut", res.KM, res.Reason)
 	}
 }
 
