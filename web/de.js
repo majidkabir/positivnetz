@@ -50,6 +50,8 @@ const DE_NOTES = [
   [/^the text gives only one end; start taken where the street meets the next placed Positivnetz section$/, "der Text nennt nur ein Ende; Anfang dort, wo die Straße auf den nächsten verorteten Abschnitt trifft"],
   [/^a road was found only far from the postcode, and the OSM route \((.+) km\) does not follow the named roads closely; not drawn$/, "eine Straße wurde nur weit entfernt von der Postleitzahl gefunden, und die OSM-Strecke ($1 km) folgt den genannten Straßen nicht genau; daher nicht gezeichnet"],
   [/^the text names a single point, not a stretch of road; nothing to draw$/, "der Text nennt einen einzelnen Punkt, keinen Straßenabschnitt; nichts zu zeichnen"],
+  [/^AI review: the drawn line was judged wrong \((\w+)\); not drawn$/, "KI-Prüfung: die gezeichnete Linie ist falsch ($1); daher nicht gezeichnet"],
+  [/^AI review: partly right \((\w+)\)$/, "KI-Prüfung: nur teilweise richtig ($1)"],
   [/^spelled "(.+)" in OSM$/, "in OSM „$1“ geschrieben"],
   [/^a street name is spelled differently in OSM$/, "ein Name ist in OSM anders geschrieben"],
   [/^drawn between the two places where the road meets the road named at both ends$/, "zwischen den beiden Stellen gezeichnet, an denen die Straße auf die an beiden Enden genannte Straße trifft"],
@@ -57,12 +59,32 @@ const DE_NOTES = [
   [/^no junction of that name in OSM; placed where the slip road signed "(.+)" meets the road$/, "kein Knoten dieses Namens in OSM; dort gesetzt, wo die mit „$1“ beschilderte Rampe die Straße erreicht"],
 ];
 
+// problems found by the independent review
+const PROBLEM = {
+  end_wrong_place: "ein Ende liegt an der falschen Stelle",
+  stops_early: "endet zu früh",
+  off_named_roads: "verläuft teils auf nicht genannten Straßen",
+  wrong_street_same_name: "gleichnamige, aber andere Straße",
+  wrong_town: "im falschen Ort",
+  gap: "Lücke im Verlauf",
+  names_not_in_osm: "Namen aus dem Text nicht in OSM",
+  other: "sonstiger Fehler",
+};
+const VERDICT = { correct: "richtig", partly: "teilweise richtig", wrong: "falsch", unclear: "nicht entscheidbar" };
+
+// one line about the independent review of a section, or ""
+function reviewText(r) {
+  if (typeof r === "string") r = JSON.parse(r);
+  if (!r || !r.verdict) return "";
+  return `KI-Prüfung: ${VERDICT[r.verdict] || r.verdict}${r.problem ? ` – ${PROBLEM[r.problem] || r.problem}` : ""}`;
+}
+
 function de(s) {
   if (!s) return s;
   const m = s.match(/^endpoint not found: "(.+)" \((.*)\)$/);
   if (m) return `Ende nicht gefunden: „${m[1]}“ (${de(m[2])})`;
   const one = (x) => {
-    for (const [re, t] of DE_NOTES) if (re.test(x)) return dec(x.replace(re, t));
+    for (const [re, t] of DE_NOTES) if (re.test(x)) return dec(x.replace(re, t)).replace(/\b[a-z]+(?:_[a-z]+)+\b|\bother\b|\bgap\b/g, (m) => PROBLEM[m] || m);
     return null;
   };
   const whole = one(s);

@@ -5,6 +5,7 @@ const el = (tag, text, cls) => { const e = document.createElement(tag); if (text
 
 // why a section is not placed, in a few groups (from the matcher's reason)
 const GROUNDS = [
+  ["Von der KI-Prüfung als falsch bewertet", /AI review: the drawn line was judged wrong/],
   ["Verordnungstext nennt nur ein Ende", /only one end/],
   ["Anfang und Ende fallen zusammen", /same point/],
   ["Name in OSM nicht gefunden", /places found|street not found|not found in OSM|no OSM junction|endpoint not found|no OSM motorway/],
@@ -57,6 +58,8 @@ Promise.all(["autobahn", "bundesstrasse", "laender"].map((k) =>
       st.append(el("strong", STATUS[s.status]));
       const w = why(s);
       if (w) st.append(el("div", w, "muted"));
+      const rv = reviewText(s.review);
+      if (rv) st.append(el("div", rv, "muted"));
       tr.append(st);
       tb.append(tr);
     }
