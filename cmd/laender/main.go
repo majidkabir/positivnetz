@@ -25,6 +25,7 @@ func main() {
 	oplPath := flag.String("opl", "", "OPL extract of that Land (comma-separated files allowed)")
 	annexPath := flag.String("annex", "data/annex/2026-I-345.json", "parsed annex")
 	out := flag.String("out", "data/network/laender", "output folder")
+	ovDir := flag.String("overrides", "data/overrides", "folder with individual placements (overrides.json): sections placed from researched points")
 	evid := flag.Bool("evidence", false, "also write <land>-evidence.json: each drawn line described in OSM terms, for an independent check")
 	federal := flag.String("federal", "", "folder with autobahn/bundesstrasse-sections.json: retry their street-level sections in this Land")
 	flag.Parse()
@@ -51,6 +52,7 @@ func main() {
 	d, err := osm.Read(rs...)
 	must(err)
 	ix := local.NewIndex(d)
+	overrides := loadOverrides(*ovDir)
 	ix.Land = *land
 	bounds := ix.Bounds()
 	log.Printf("%s: %d ways, %d addresses, %d postcodes, %d places", *land, len(d.Ways), len(d.Addresses), len(d.Postcodes), len(d.Places))
@@ -68,6 +70,7 @@ func main() {
 		KM       float64               `json:"km,omitempty"`
 		OneWay   bool                  `json:"one_way,omitempty"`
 		Elements []local.ElementResult `json:"elements"`
+		Sources  []string              `json:"sources,omitempty"`
 	}
 	type feature struct {
 		Type       string         `json:"type"`
@@ -97,9 +100,17 @@ func main() {
 			}
 			for si, rt := range local.ParseRow(road, house, text) {
 				res := ix.Place(rt, bounds)
+				id := fmt.Sprintf("%s/t%d/r%d/s%d", version, t.N, r.N, si+1)
+				if o, ok := overrides[id]; ok {
+					if r2 := ix.PlaceOverride(o); r2.Status != "unmatched" {
+						res = r2
+					} else {
+						log.Printf("override %s not placed: %s", id, r2.Reason)
+					}
+				}
 				it := item{ID: fmt.Sprintf("%s/t%d/r%d/s%d", version, t.N, r.N, si+1), Land: *land, Table: t.N, Row: r.N,
 					Section: si + 1, Road: road, Text: rt.Text, Status: res.Status, Reason: res.Reason, KM: res.KM,
-					OneWay: rt.OneWay, Elements: res.Elements}
+					OneWay: rt.OneWay, Elements: res.Elements, Sources: res.Sources}
 				placed = append(placed, placedRow{it, rt, res})
 			}
 		}
@@ -141,7 +152,7 @@ func main() {
 			}
 			if res := ix.Place(p.rt, bounds); res.Status != "unmatched" {
 				placed[i].res = res
-				placed[i].it.Status, placed[i].it.Reason, placed[i].it.KM, placed[i].it.Elements = res.Status, res.Reason, res.KM, res.Elements
+				placed[i].it.Status, placed[i].it.Reason, placed[i].it.KM, placed[i].it.Elements, placed[i].it.Sources = res.Status, res.Reason, res.KM, res.Elements, res.Sources
 				ix.AddNet(res.Lines)
 				changed = true
 			}
@@ -159,7 +170,7 @@ func main() {
 		}
 	}
 	if *federal != "" {
-		retryFederal(ix, *federal, *out, *land, a.Fundstelle)
+		retryFederal(ix, *federal, *out, *land, a.Fundstelle, overrides, bounds)
 	}
 	// Autohöfe and Rastplätze of this Land: points
 	var stops []map[string]any
@@ -207,6 +218,25 @@ func main() {
 		writeEvidence(d, *out, slug, rows)
 	}
 	log.Printf("%s: %v", *land, counts)
+}
+
+// loadOverrides reads the individual placements, by section id.
+func loadOverrides(dir string) map[string]local.Override {
+	out := map[string]local.Override{}
+	files, _ := filepath.Glob(filepath.Join(dir, "*.json"))
+	for _, f := range files {
+		b, err := os.ReadFile(f)
+		must(err)
+		var os_ []local.Override
+		must(json.Unmarshal(b, &os_))
+		for _, o := range os_ {
+			out[o.ID] = o
+		}
+	}
+	if len(out) > 0 {
+		log.Printf("%d individual placements", len(out))
+	}
+	return out
 }
 
 type evRow struct {
@@ -327,7 +357,7 @@ func must(err error) {
 // retryFederal places federal sections that ended at a street address, if
 // their postcodes lie in this Land. It writes federal-<land>.geojson with
 // the same properties the federal files use.
-func retryFederal(ix *local.Index, dir, out, land, source string) {
+func retryFederal(ix *local.Index, dir, out, land, source string, overrides map[string]local.Override, bounds local.Box) {
 	type section struct {
 		ID     string `json:"id"`
 		Road   string `json:"road"`
@@ -347,6 +377,18 @@ func retryFederal(ix *local.Index, dir, out, land, source string) {
 		var ss []section
 		must(json.Unmarshal(b, &ss))
 		for _, s := range ss {
+			if o, ok := overrides[s.ID]; ok && ix.InBounds(o, bounds) {
+				// placed from researched points: replaces the federal result
+				res := ix.PlaceOverride(o)
+				it := map[string]any{"id": s.ID, "road": s.Road, "table": s.Table, "row": s.Row, "text": s.Text,
+					"status": res.Status, "reason": res.Reason, "km": res.KM, "kind": kind, "elements": res.Elements,
+					"source": source, "placed_by": "street network of " + land, "override": true, "sources": res.Sources}
+				items = append(items, it)
+				if g := geometry(res.Lines); g != nil {
+					feats = append(feats, map[string]any{"type": "Feature", "geometry": g, "properties": it})
+				}
+				continue
+			}
 			if s.Status != "unmatched" || !(strings.Contains(s.Reason, "street-level") || strings.Contains(s.Reason, "no OSM junction or crossing")) {
 				continue
 			}

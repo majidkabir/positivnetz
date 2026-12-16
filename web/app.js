@@ -4,7 +4,7 @@
 const KINDS = { autobahn: "Bundesautobahnen", bundesstrasse: "Bundesstraßen", laender: "Nachgeordnetes Netz der Länder" };
 const TABLE = { autobahn: "Tabelle Bundesautobahnen", bundesstrasse: "Tabelle Bundesstraßen" };
 const FOUND = { street: "Straße gefunden", junction: "Anschlussstelle gefunden", address: "Hausnummer gefunden",
-  border: "Landesgrenze gefunden", place: "Ortsangabe", skipped: "in OSM nicht gefunden, ausgelassen" };
+  border: "Landesgrenze gefunden", place: "Ortsangabe", point: "recherchierter Punkt", skipped: "in OSM nicht gefunden, ausgelassen" };
 const LAW = "https://www.gesetze-im-internet.de/lkw_berlstvausnv/anlage.html";
 const METHOD = {
   junction: "Anschlussstelle/Knoten nach Name",
@@ -245,6 +245,13 @@ function showLand(f) {
   if (p.reason) d.append(el("p", "Hinweis: " + de(p.reason), { class: "note" }));
   const rv = reviewText(p.review);
   d.append(el("p", rv ? `${rv} (getrennte KI-Sitzung anhand von OpenStreetMap, nicht von Menschen geprüft)` : "Noch nicht unabhängig geprüft.", { class: "muted" }));
+  const srcs = typeof p.sources === "string" ? JSON.parse(p.sources) : p.sources || [];
+  if (srcs.length) {
+    const q = el("p", "Quellen der Einzelzuordnung: ", { class: "muted" });
+    srcs.forEach((u, i) => q.append(i ? ", " : "", el("a", new URL(u).hostname, { href: u, rel: "noopener" })));
+    d.append(q);
+  }
+
   if (p.status !== "matched") d.append(el("p", "Nicht alle Orte des Textes wurden gefunden. Bitte mit dem Verordnungstext abgleichen.", { class: "note" }));
   map.getSource("sel").setData({ type: "FeatureCollection", features: [f] });
   d.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -291,6 +298,13 @@ function show(kind, hit) {
   if (p.note) d.append(el("p", "Hinweis: " + de(p.note), { class: "note" }));
   const rv = reviewText(p.review);
   d.append(el("p", rv ? `${rv} (getrennte KI-Sitzung anhand von OpenStreetMap, nicht von Menschen geprüft)` : "Noch nicht unabhängig geprüft.", { class: "muted" }));
+  const srcs = typeof p.sources === "string" ? JSON.parse(p.sources) : p.sources || [];
+  if (srcs.length) {
+    const q = el("p", "Quellen der Einzelzuordnung: ", { class: "muted" });
+    srcs.forEach((u, i) => q.append(i ? ", " : "", el("a", new URL(u).hostname, { href: u, rel: "noopener" })));
+    d.append(q);
+  }
+
   if (p.status !== "matched") d.append(el("p", "Mindestens ein Ende wurde nach einer Regel gesetzt. Bitte mit dem Verordnungstext abgleichen.", { class: "note" }));
   map.getSource("sel").setData({ type: "FeatureCollection", features: [f] });
   d.scrollIntoView({ behavior: "smooth", block: "nearest" });
