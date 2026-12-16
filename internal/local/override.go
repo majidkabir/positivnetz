@@ -225,7 +225,7 @@ func (ix *Index) PlaceOverride(o Override) Result {
 	// stub off, and count the length again
 	trimmed := 0.0
 	for i, path := range lines {
-		t := trimSpikes(path)
+		t := ix.trimSpikes(path, pref)
 		trimmed += ix.pathLen(path) - ix.pathLen(t)
 		lines[i] = t
 	}
@@ -302,21 +302,75 @@ func segDist(la, lo, la1, lo1, la2, lo2 float64) float64 {
 	return math.Hypot(x-(x1+t*dx), y-(y1+t*dy))
 }
 
-// trimSpikes removes stretches where a path runs back over the same nodes
-// it just came along (a b c b a → a), wherever they are.
-func trimSpikes(path []int64) []int64 {
-	out := make([]int64, 0, len(path))
-	for _, n := range path {
-		if k := len(out); k > 0 && out[k-1] == n {
-			continue
+// trimSpikes removes stretches where a path runs out and back over the
+// same nodes because a point lies past the turn the section takes: the stub
+// runs along a road the rest of the line also uses, or along a road the
+// text does not name. A stub along a named road that the rest of the line
+// does not use is an arm the text names (several streets of an estate),
+// and stays.
+func (ix *Index) trimSpikes(path []int64, named map[int]bool) []int64 {
+	wayOf := func(u, v int64) int {
+		for _, e := range ix.adj[u] {
+			if e.to == v {
+				return int(e.way)
+			}
 		}
-		if k := len(out); k >= 2 && out[k-2] == n {
-			out = out[:k-1]
-			continue
-		}
-		out = append(out, n)
+		return -1
 	}
-	return out
+	key := func(w int) string {
+		if w < 0 {
+			return ""
+		}
+		x := ix.D.Ways[w]
+		return strings.Join(x.Ref, ";") + "|" + x.Name
+	}
+	kept := map[int]bool{} // tips already judged to be arms
+	for {
+		changed := false
+		for t := 1; t+1 < len(path); t++ {
+			if kept[t] || path[t-1] != path[t+1] {
+				continue
+			}
+			k := 1
+			for t-k-1 >= 0 && t+k+1 < len(path) && path[t-k-1] == path[t+k+1] {
+				k++
+			}
+			// spike: path[t-k .. t] out, path[t .. t+k] back
+			spike := map[string]bool{}
+			arm := false
+			for i := t - k; i < t; i++ {
+				w := wayOf(path[i], path[i+1])
+				if w >= 0 && named[w] {
+					spike[key(w)] = true
+				}
+			}
+			rest := map[string]bool{}
+			for i := 0; i+1 < len(path); i++ {
+				if i >= t-k && i < t+k {
+					continue
+				}
+				if w := wayOf(path[i], path[i+1]); w >= 0 {
+					rest[key(w)] = true
+				}
+			}
+			for kk := range spike {
+				if !rest[kk] {
+					arm = true
+				}
+			}
+			if arm {
+				kept[t] = true
+				continue
+			}
+			path = append(append([]int64{}, path[:t-k+1]...), path[t+k+1:]...)
+			changed = true
+			break
+		}
+		if !changed {
+			return path
+		}
+		kept = map[int]bool{} // indices moved: judge again
+	}
 }
 
 // pathLen is the length of a node path in metres.
