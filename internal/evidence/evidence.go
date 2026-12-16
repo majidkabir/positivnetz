@@ -41,14 +41,14 @@ type Named struct {
 
 // Item is the evidence for one drawn section.
 type Item struct {
-	ID       string   `json:"id"`
-	Road     string   `json:"road_cell,omitempty"`
-	Text     string   `json:"text"`
-	KM       float64  `json:"km"`
-	Parts    int      `json:"line_parts"`
+	ID    string  `json:"id"`
+	Road  string  `json:"road_cell,omitempty"`
+	Text  string  `json:"text"`
+	KM    float64 `json:"km"`
+	Parts int     `json:"line_parts"`
 	// Pieces counts the parts that do not touch each other (an end within
 	// 30 m of another part): a whole street that branches is one piece.
-	Pieces int `json:"separate_pieces"`
+	Pieces   int      `json:"separate_pieces"`
 	Runs     []Run    `json:"runs"`
 	OffKM    float64  `json:"km_not_on_any_road,omitempty"`
 	Start    End      `json:"start"`
