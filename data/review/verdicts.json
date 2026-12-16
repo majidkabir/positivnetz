@@ -989,9 +989,9 @@
 {
 "id": "2026-I-345/t11/r101/s1",
 "geom": "ef35ffba90547ea4",
-"verdict": "unclear",
-"problem": "other",
-"why": "0.3 km B 49 link ending where it meets L 3283, with no length on L 3283; locate the 'Mittelbiel' roundabout in Solms-Oberbiel to decide."
+"verdict": "correct",
+"problem": "",
+"why": "Nominatim: L 3283 runs north from the drawn end to 50.5540,8.4115, where the street Mittelbiel (Gewerbegebiet Mittelbiel, Solms) begins, so the Mittelbiel roundabout is ~180 m from the end, within tolerance. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t11/r104/s1",
@@ -1465,9 +1465,9 @@
 {
 "id": "2026-I-345/t11/r70/s1",
 "geom": "d4e6a2e264fdaaee",
-"verdict": "unclear",
-"problem": "names_not_in_osm",
-"why": "0.3 km ramp from A 44 to L 3312 at Niederelsungen; Otto-Hahn-Straße is not in the evidence, so check whether the L 3312 roundabout at the ramp end is where Otto-Hahn-Straße (Breuna) joins."
+"verdict": "partly",
+"problem": "stops_early",
+"why": "Nominatim: Otto-Hahn-Straße (Gewerbe- und Logistikpark A44) starts about 51.4035,9.1868, ~330-360 m N of the ramp end on L 3312 Warburger Straße (across A 44); the line stops at the ramp and does not reach the Otto-Hahn-Straße junction. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t11/r72/s1",
@@ -1486,9 +1486,9 @@
 {
 "id": "2026-I-345/t11/r74/s1",
 "geom": "2810a88d474f966a",
-"verdict": "unclear",
-"problem": "other",
-"why": "Line is only the 0.4 km A 49 ramp to L 3236 and never reaches Crumbacher Straße (227 m); check where Am Fieseler Werk joins L 3236."
+"verdict": "partly",
+"problem": "end_wrong_place",
+"why": "Nominatim: Am Fieseler Werk (Ochshausen, Lohfelden) begins at 51.2850,9.5248 next to L 3236 Crumbacher Straße, ~500 m east of the ramp end; the drawn ramp leads west to L 3236 Marie-Curie-Straße instead, with no Crumbacher Straße drawn. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t11/r75/s1",
@@ -1563,9 +1563,9 @@
 {
 "id": "2026-I-345/t11/r84/s1",
 "geom": "b50833e9bdf6b77d",
-"verdict": "unclear",
+"verdict": "partly",
 "problem": "other",
-"why": "A 0.6 km loop on An der Kreuzlache that starts and ends at Dörrwiese; need the position of An der Kreuzlache 2 to know how much of it belongs."
+"why": "Nominatim: An der Kreuzlache is one ~300 m way from Dörrwiese to 49.9802,8.3795, and No. 2 is ~95 m from Dörrwiese; the 0.6 km line runs to the far end of the street and back, so about 0.5 km lies beyond house no. 2. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t11/r85/s1",
@@ -1682,9 +1682,9 @@
 {
 "id": "2026-I-345/t12/r103/s1",
 "geom": "f61105de2ec87af9",
-"verdict": "unclear",
-"problem": "names_not_in_osm",
-"why": "0.1 km on Sacktannen, but LUP 66 is not in OSM nearby; check where the district road LUP 66 meets Sacktannen in Schwerin."
+"verdict": "partly",
+"problem": "stops_early",
+"why": "Nominatim: the Sacktannen way runs from the drawn end (8 m) SE to 53.6275,11.3501, where it meets the district road K 66 (=LUP 66); that junction is ~0.85 km from the 0.1 km line. Sacktannen 4 itself is not in OSM. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t12/r104/s1",
@@ -1857,9 +1857,9 @@
 {
 "id": "2026-I-345/t12/r21/s1",
 "geom": "22b2e8cb1b27dfaf",
-"verdict": "unclear",
-"problem": "names_not_in_osm",
-"why": "Only a 0.1 km B 106 link ending at L 042, nothing along L 042; locate where L 042 meets LUP 66 to see how far the line should run."
+"verdict": "correct",
+"problem": "",
+"why": "Nominatim: the district road (OSM ref K 66, Wittenförden, Landkreis Ludwigslust-Parchim = LUP 66) leaves L 042 Neumühler Straße at 53.6241,11.3593, 138 m from the drawn end, within tolerance. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t12/r22/s1",
@@ -2508,9 +2508,9 @@
 {
 "id": "2026-I-345/t13/r119/s1",
 "geom": "65632520de9b7a04",
-"verdict": "unclear",
-"problem": "other",
-"why": "A 7 ramp and K 211 Zum Mannstal are right and it ends at the Graseweg junction, but nothing is drawn along Graseweg; whether that is enough depends on where the Aldi depot entrance on Graseweg is."
+"verdict": "correct",
+"problem": "",
+"why": "Nominatim: the 'Aldi Logistik Zentrum' building on Graseweg, Hedemünden, is 96 m from the drawn end at the K 211/Graseweg junction, so the depot access is within tolerance. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t13/r12/s1",
@@ -2550,9 +2550,9 @@
 {
 "id": "2026-I-345/t13/r124/s1",
 "geom": "d6573b10a4046039",
-"verdict": "unclear",
-"problem": "names_not_in_osm",
-"why": "A 7 Rhüden then B 82 to the B 6 junction near Gut Riechenberg; Bassgeige is not in the evidence. Decide by checking whether that junction is Bassgeige, Goslar."
+"verdict": "correct",
+"problem": "",
+"why": "Nominatim reverse: the end point is on B 6 inside the Goslar district Baßgeige (boundary 33 m away), so A 7 Rhüden - B 82 - B 6 at Baßgeige matches. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t13/r125/s1",
@@ -3124,9 +3124,9 @@
 {
 "id": "2026-I-345/t13/r203/s1",
 "geom": "e3ee4795779dc4c4",
-"verdict": "unclear",
-"problem": "other",
-"why": "A 29, Oldenburger Straße, Erwin-Hilbrink-Straße to Aeropark are right, but it starts on a ramp at B 437 with no B 437 drawn and B 212 is not in the evidence; check where the B 437/B 212 crossing is."
+"verdict": "partly",
+"problem": "end_wrong_place",
+"why": "Nominatim: B 212 runs N-S at about 8.445 E (Esenshamm/Havendorf, Stadland), so the B 437/B 212 crossing is ~23 km east of the drawn start, which is at the A 29 Varel/Bockhorn junction node (127 m); the long B 437 stretch is not drawn, the rest (A 29, Oldenburger Straße, Erwin-Hilbrink-Straße, Aeropark) fits. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t13/r204/s1",
@@ -4013,9 +4013,9 @@
 {
 "id": "2026-I-345/t13/r46/s1",
 "geom": "4586d342ff45281a",
-"verdict": "unclear",
-"problem": "names_not_in_osm",
-"why": "A 1, B 3 and the end at Walther-Blohm-Straße fit, but 3.1 km is on Otto-Lilienthal-Straße and an unnamed road; Dangerser Weg is not in OSM. Decide by checking whether km 2.1–4.1 is Dangerser Weg."
+"verdict": "partly",
+"problem": "off_named_roads",
+"why": "Nominatim: Dangerser Weg exists in OSM only near Wennerstorf village (9.776-9.783), 1.5 km W of the end; the drawn line goes B 3 -> Otto-Lilienthal-Straße -> 2 km unnamed loop -> Otto-Lilienthal-Straße, so ends fit (Walther-Blohm-Straße, Wenzendorf) but 44% is on unnamed roads not in the named order. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t13/r47/s1",
@@ -5329,9 +5329,9 @@
 {
 "id": "2026-I-345/t14/r226/s1",
 "geom": "69c196848e11d4d6",
-"verdict": "unclear",
-"problem": "other",
-"why": "On B 224 Braukstraße/Gladbecker Straße from L 641, but A 42 is not in the evidence near the end. Decide by checking whether the end is at AK Essen-Nord."
+"verdict": "correct",
+"problem": "",
+"why": "Nominatim: the drawn end coincides exactly with the motorway_junction node 'Essen-Nord' on B 224 Gladbecker Straße (n25269692), the exit to A 42 at AK Essen-Nord. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t14/r227/s1",
@@ -5357,9 +5357,9 @@
 {
 "id": "2026-I-345/t14/r23/s1",
 "geom": "490787e8d4287ccd",
-"verdict": "unclear",
-"problem": "names_not_in_osm",
-"why": "The whole 0.5 km is an unnamed motorway link by A 59, touching L 84 only at the end; Kennedystraße is not in OSM nearby. Check whether this link is the L 84 Kennedystraße between the airport junction and AK Flughafen."
+"verdict": "partly",
+"problem": "stops_early",
+"why": "Nominatim: the start is the A 59 junction node 'Flughafen' (AK Flughafen), and the link is its ramp; L 84 Kennedystraße (motorway/trunk) runs from ~50.8853,7.0985 east to the airport (~50.881,7.111+), so the Kennedystraße stretch to AS Flughafen is not drawn. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t14/r230/s1",
@@ -5980,9 +5980,9 @@
 {
 "id": "2026-I-345/t14/r318/s1",
 "geom": "dd3f7c0e0e7e99a3",
-"verdict": "unclear",
-"problem": "other",
-"why": "Only the 0.3 km A 30 ramp is drawn, ending on L 546 Osnabrücker Straße; whether the NRW/Niedersachsen border is right there decides it (check where the border crosses L 546 in Bruchmühlen)."
+"verdict": "partly",
+"problem": "stops_early",
+"why": "Nominatim: L 546 runs west from the ramp end to 52.2006,8.4562, where reverse geocoding switches to Meller Straße, Bruchmühlen (Melle), Lower Saxony; the border is ~0.8 km from the drawn end and no L 546 is drawn. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t14/r319/s1",
@@ -6113,9 +6113,9 @@
 {
 "id": "2026-I-345/t14/r336/s1",
 "geom": "807f0517995f3e32",
-"verdict": "unclear",
-"problem": "other",
-"why": "Only 0.1 km of L 756 Schnatweg plus the A 33 ramp; check where the two roundabouts on L 756 are, to see if the start should be further back."
+"verdict": "correct",
+"problem": "",
+"why": "Nominatim reverse: the two roundabouts are the AS Künsebeck dumbbell roundabouts on either side of A 33 (52.0226,8.3840 and 52.0218,8.3830), 70-140 m from the drawn start, so the short L 756 piece plus ramp to A 33 fits. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t14/r34/s1",
@@ -6729,16 +6729,16 @@
 {
 "id": "2026-I-345/t14/r426/s1",
 "geom": "a20f6fb14c8b754e",
-"verdict": "unclear",
-"problem": "off_named_roads",
-"why": "All 0.8 km is an unnamed motorway link from A 1 Köln-Niehl ending at Industriestraße/Edsel-Ford-Straße; check whether this link is Industriestraße itself."
+"verdict": "partly",
+"problem": "stops_early",
+"why": "Nominatim: the link is the AS Köln-Niehl exit ramp (starts on junction node n160508) and ends where Industriestraße begins, so no Industriestraße is drawn; no exit link is at the end, and the Industriestraße->Edsel-Ford-Straße exit that row r427 starts from (51.0265,6.9286) is ~0.8 km further west. Medium confidence. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t14/r427/s1",
 "geom": "e0ec88cf851ff2cb",
 "verdict": "unclear",
-"problem": "other",
-"why": "0.1 km unnamed link at the Edsel-Ford-Straße/Industriestraße junction; locate Ford Tor 51 to see if it is that close."
+"problem": "names_not_in_osm",
+"why": "Nominatim: 'Ford Tor 51' is not in OSM (searched Tor 51, Gate 51, Pforte, Gate); the end is 25 m from the Ford-Werke boundary next to a Ford employee car park, and only Gate 54 (Spessartstraße, 51.0273,6.9399) was found. Deciding needs Tor 51's position on Edsel-Ford-Straße. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t14/r428/s1",
@@ -6939,9 +6939,9 @@
 {
 "id": "2026-I-345/t14/r456/s1",
 "geom": "fdc56ae00ab85d88",
-"verdict": "unclear",
-"problem": "names_not_in_osm",
-"why": "0.2 km trunk link from L 874 to B 54; check whether the Schmitz Cargobull Tor 2 roundabout is at the start point."
+"verdict": "partly",
+"problem": "end_wrong_place",
+"why": "Nominatim: Schmitz Cargobull Werk Altenberge and its parking on L 874 are at 52.031-52.033,7.451, and L 874 runs continuously from there NE to the B 54 junction; the Tor 2 roundabout is ~1.1-1.3 km SW of the drawn start, so only the last 0.2 km link at B 54 is drawn. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t14/r457/s1",
@@ -7184,9 +7184,9 @@
 {
 "id": "2026-I-345/t14/r49/s1",
 "geom": "c51c0d0ae1d48f43",
-"verdict": "unclear",
-"problem": "other",
-"why": "Starts at L 137/Stresemannallee and ends on B 1, but A 57 is neither within 60 m of the end nor in names_in_osm; 0.7 of 1.1 km is motorway_link. Decide by checking whether the end point lies at A 57 AS Neuss-Hafen."
+"verdict": "wrong",
+"problem": "end_wrong_place",
+"why": "Nominatim: A 57 AS Neuss-Hafen junction nodes are at 51.1765,6.702/6.711, 2.6-2.9 km SW; the drawn line runs east from L 137 to a B 1 exit also named Neuss-Hafen at Rheinpark-Center, the other direction, so the B 1 stretch to A 57 is not drawn. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t14/r490/s1",
@@ -8220,9 +8220,9 @@
 {
 "id": "2026-I-345/t14/r632/s1",
 "geom": "a185274df9683f7b",
-"verdict": "unclear",
-"problem": "other",
-"why": "The whole 1.1 km is an A 44 motorway link that only touches Anrather Straße at its end; need to locate Anrather Straße 660 relative to the Krefeld-Forstwald junction."
+"verdict": "correct",
+"problem": "",
+"why": "Nominatim: the start is the A 44 junction node Krefeld-Forstwald (0 m), the link is its exit ramp, and Anrather Straße 660 (Krefeld-Fischeln) is 163 m from the drawn end on Anrather Straße. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t14/r633/s1",
@@ -8773,9 +8773,9 @@
 {
 "id": "2026-I-345/t14/r712/s1",
 "geom": "0df4e987bb07fd97",
-"verdict": "unclear",
-"problem": "other",
-"why": "Tiny 0.2 km line at Bredelar half on B 7 Sauerlandstraße; the named Bredelarer Straße is 2.5 km away near Obermarsberg. Check where L 870 leaves B 7 Bredelarer Straße and where Am Meilenstein is."
+"verdict": "correct",
+"problem": "",
+"why": "Nominatim: L 870 (named Am Meilenstein) starts at B 7 exactly at the drawn start in Bredelar, and the local street Am Meilenstein (house no. 1, 76 m away) leaves B 7 at the drawn end; the named Bredelarer Straße is just B 7's name nearer Marsberg. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t14/r713/s1",
@@ -8976,9 +8976,9 @@
 {
 "id": "2026-I-345/t14/r740/s1",
 "geom": "51e5ef18725e3aec",
-"verdict": "unclear",
-"problem": "other",
-"why": "B 221 from A 46 Heinsberg to the K 5 Geilenkirchener Straße junction, but Karl-Arnold-Straße is 1.9 km from the line; check whether K 5 at this junction is the Karl-Arnold-Straße meant."
+"verdict": "partly",
+"problem": "stops_early",
+"why": "Nominatim (namedetails): K 5 is Geilenkirchener Straße at the drawn end (Schleiden), but the K 5 named Karl-Arnold-Straße (Genoth-Grebben) meets B 221 at about 51.061,6.119, ~1.7-2 km further north along B 221, which is not drawn. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t14/r741/s1",
@@ -9529,9 +9529,9 @@
 {
 "id": "2026-I-345/t15/r19/s1",
 "geom": "cba7ea365be797d9",
-"verdict": "unclear",
-"problem": "names_not_in_osm",
-"why": "L 267 from Helferskirchen (junction with L 303, no L 305 in OSM) to L 307 at Selters; check whether L 305 meets L 267 at Helferskirchen and whether this L 307 junction is the Vielbach one."
+"verdict": "wrong",
+"problem": "end_wrong_place",
+"why": "Nominatim: no L 305 in OSM nearby; the start is L 303 in Helferskirchen (56244, VG Wirges), not Selters. The only L 307 junction is the drawn end, and Selters town (where L 304 meets L 267, 0.9 km NW) lies on the other side, so the 4.6 km drawn east to Helferskirchen is likely the wrong stretch. Medium confidence. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t15/r2/s1",
@@ -9578,9 +9578,9 @@
 {
 "id": "2026-I-345/t15/r27/s1",
 "geom": "17b6ad135c6beff1",
-"verdict": "unclear",
-"problem": "other",
-"why": "Only the 0.4 km A 6 ramp, ending at L 355; decide by checking whether the RLP/Saarland border is at that ramp end."
+"verdict": "partly",
+"problem": "stops_early",
+"why": "Nominatim: L 355 continues SE from the ramp end to about 49.3660,7.3786, where the road becomes L 223 in Saarland (reverse 49.365,7.38 = Homburg, Saarland); the border is ~770 m beyond the drawn end and no L 355 is drawn. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t15/r28/s1",
@@ -9809,9 +9809,9 @@
 {
 "id": "2026-I-345/t15/r6/s1",
 "geom": "e735f229469ed566",
-"verdict": "unclear",
-"problem": "other",
-"why": "2.5 km on L 70 from L 10 at Ahütte, ending 1.9 km from Üxheim with only L 70 nearby; check whether that end point is at the RP/NRW border."
+"verdict": "partly",
+"problem": "stops_early",
+"why": "Nominatim: L 70 continues north to 50.3594,6.7752, where reverse geocoding switches to L 65, Ahrdorf/Blankenheim (NRW); the RLP/NRW border is ~400 m beyond the drawn end, which is still in Üxheim (RLP). (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t15/r61/s1",
@@ -10656,9 +10656,9 @@
 {
 "id": "2026-I-345/t17/r44/s1",
 "geom": "2081cd9319063b5c",
-"verdict": "unclear",
-"problem": "other",
-"why": "Only the A 4 exit and ramp (0.3 km) are drawn, ending where the ramp meets S 34; check whether the Edeka logistics centre access is at that point or further along S 34 towards Roßwein."
+"verdict": "partly",
+"problem": "stops_early",
+"why": "Nominatim: Edeka Zentrallager Berbersdorf (EDEKA-Straße 1) is 420 m from the ramp end (building edge) and EDEKA-Straße ~780 m, both north along S 34 towards Roßwein (Schmalbach); no S 34 is drawn. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t17/r45/s1",
@@ -11664,9 +11664,9 @@
 {
 "id": "2026-I-345/t2/r50/s1",
 "geom": "d0d5c762492ba247",
-"verdict": "unclear",
-"problem": "names_not_in_osm",
-"why": "Only the A 24 ramp to B 103 is drawn; Rapshagener Straße is not in OSM, so the end cannot be checked (look up where Rapshagener Straße leaves B 103 in Falkenhagen)."
+"verdict": "partly",
+"problem": "stops_early",
+"why": "Nominatim: Rapshagener Straße (Falkenhagen, Pritzwalk) leaves B 103 at about 53.2113,12.2092 (reverse = B 103 Falkenhagen), ~2.4 km south of the drawn end; only the A 24 ramp is drawn, not the B 103 stretch. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t2/r51/s1",
@@ -11846,9 +11846,9 @@
 {
 "id": "2026-I-345/t2/r69/s1",
 "geom": "d56e7ff1d97bfe1c",
-"verdict": "unclear",
-"problem": "other",
-"why": "Row road is B 254 but the line is entirely on B 323 from an A 7 Autohof at Remsfeld to B 254 at Caßdorf; decide by checking whether B 254 runs together with B 323 there and whether Autohof Marburger Straße 13 (Lützelwig) is that Autohof."
+"verdict": "wrong",
+"problem": "off_named_roads",
+"why": "Nominatim: Autohof Marburger Straße 13 (Shell, Lützelwig) is at 51.0067,9.3684, 1.44 km SW of the drawn end on B 254 Marburger Straße; the row is B 254 from the B 323 junction to that Autohof, but the line is 8 km of B 323 from the A 7 Autohof Remsfeld and draws none of B 254. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t2/r69/s2",
@@ -11958,9 +11958,9 @@
 {
 "id": "2026-I-345/t2/r8/s2",
 "geom": "4f5216d4a911ce9f",
-"verdict": "unclear",
+"verdict": "partly",
 "problem": "end_wrong_place",
-"why": "2 km on B 9 from a K 1 (Oppauer Straße) exit to the L 523 ramp; check whether that K 1 exit is the Bobenheim-Roxheim one, as 2 km looks short for Bobenheim-Roxheim to Ludwigshafen."
+"why": "Nominatim: the start is the B 9 exit to K 1 Oppauer Straße in Ludwigshafen-Edigheim; the Bobenheim-Roxheim K 1 crosses B 9 near Roxheim/Mörsch about 3.5-4 km further north, so only the last ~2 km of B 9 to the L 523 junction (Frankenthal-Strandbad, correct end) is drawn. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t2/r8/s3",
@@ -11995,7 +11995,7 @@
 "geom": "f345f934e4c8aa11",
 "verdict": "unclear",
 "problem": "other",
-"why": "Only A 9 and the ramp are drawn, ending on B 281 with no B 281 length; locate the Oberpöllnitz roundabout on B 281 to see if it is at the ramp end."
+"why": "Nominatim: no roundabout found on B 281 from Döblitz to Mittelpöllnitz (reverse lookups along B 281 and ref searches show plain trunk ways, no junction=roundabout); the ramp end has none either. Deciding needs a map view of where the Oberpöllnitz roundabout on B 281 is. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t2/r81/s1",
@@ -12476,9 +12476,9 @@
 {
 "id": "2026-I-345/t3/r119/s1",
 "geom": "8b31c0e19a77c61a",
-"verdict": "unclear",
-"problem": "names_not_in_osm",
-"why": "0.3 km link from L 1152 to B 10 at Bünzwangen; decide by checking whether Stuttgarter Straße (Uhingen) meets L 1152 at that start."
+"verdict": "partly",
+"problem": "end_wrong_place",
+"why": "Nominatim: Stuttgarter Straße (Uhingen, secondary) ends at 48.7167,9.5581, where L 1152 becomes Nassachtalstraße, ~300 m N of the drawn start; the line starts at the B 10 interchange and draws none of L 1152 from that crossing. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t3/r12/s1",
@@ -12903,9 +12903,9 @@
 {
 "id": "2026-I-345/t3/r176/s1",
 "geom": "68b0814e6c8e9010",
-"verdict": "unclear",
-"problem": "other",
-"why": "A 6 ramp, B 27, Karl-Wüst-Straße across Austraße are right and it ends at Salzstraße, but nothing is drawn along Salzstraße; check where Salzstraße 174 is relative to the junction."
+"verdict": "correct",
+"problem": "",
+"why": "Nominatim: Salzstraße 174 (building) is at 49.1672,9.2167, ~230-250 m south along Salzstraße from the drawn end at the Karl-Wüst-Straße/Salzstraße junction; that is within the ~300 m end tolerance. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t3/r177/s1",
@@ -13540,9 +13540,9 @@
 {
 "id": "2026-I-345/t3/r260/s1",
 "geom": "ed53586102fa81cf",
-"verdict": "unclear",
-"problem": "other",
-"why": "0.1 km unnamed tertiary piece beside Kellmünzer Straße/L 264 at Kleinkellmünz; check that Kellmünzer Straße 61 and the Bavarian border (Iller) are both at this spot."
+"verdict": "partly",
+"problem": "stops_early",
+"why": "Nominatim: Kellmünzer Straße 61 is 34 m from the start (correct), but L 264 continues NE to 48.1204,10.1211, where reverse geocoding switches to Kellmünz, Bavaria; the border is ~800 m beyond the 0.1 km drawn piece. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t3/r261/s1",
@@ -14296,9 +14296,9 @@
 {
 "id": "2026-I-345/t4/r116/s1",
 "geom": "a2c1d0be1646f174",
-"verdict": "unclear",
-"problem": "names_not_in_osm",
-"why": "B 85 and Industriestraße are right and it ends at Oskar-von-Miller-Straße, but 8.7 km (55%) is on SAD 18 and unnamed roads; check whether these are Altenschwander Straße."
+"verdict": "partly",
+"problem": "off_named_roads",
+"why": "Nominatim: Industriestraße (Rauberweiherhaus) meets Oskar-von-Miller-Straße directly at about 49.3256,12.2176. The line instead detours 8.7 km (55%) via SAD 18 at Altenschwand/Hofenstetten (Neunburg area) and back. Altenschwander Straße is not in OSM; the ends and the other named roads fit. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t4/r118/s1",
@@ -14457,9 +14457,9 @@
 {
 "id": "2026-I-345/t4/r14/s1",
 "geom": "50bfe2858c93870a",
-"verdict": "unclear",
-"problem": "other",
-"why": "A 3 ramp and 0.1 km of B 8 end at the St 2315 junction; whether that is km 30.350 of St 2315 needs the St 2315 km-post location."
+"verdict": "correct",
+"problem": "",
+"why": "Nominatim: St 2315 runs Reistenhausen-Faulbach-Kreuzwertheim-Unterwittbach-Oberwittbach-Marktheidenfeld-Lohr; summing its OSM ways from the west end to the B 8 crossing at Oberwittbach gives about 30.6 km, so km 30.350 is at or within a few hundred m of the drawn end (St 2315 way 37 m away). (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t4/r140/s1",
@@ -14709,9 +14709,9 @@
 {
 "id": "2026-I-345/t4/r179/s1",
 "geom": "d578c43df521da9b",
-"verdict": "unclear",
-"problem": "end_wrong_place",
-"why": "A 7, St 2031, Memminger Straße and Illertalstraße are used, but with motorway-link pieces mid-way and an end on St 1299 Illertalstraße 475 m from Kellmünz; check whether Illertalstraße 2 (89281 Altenstadt) is at that end."
+"verdict": "wrong",
+"problem": "wrong_street_same_name",
+"why": "Nominatim: Illertalstraße 2 in 89281 Altenstadt is at 48.1495,10.1167, about 0.5 km from AS Altenstadt and 3.1 km from the drawn end; the line ends at Illertalstraße 2 in Kellmünz (89293), 3.5 km further south on St 2031. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t4/r18/s1",
@@ -15430,9 +15430,9 @@
 {
 "id": "2026-I-345/t4/r279/s1",
 "geom": "d1d6a4d33aa60da4",
-"verdict": "unclear",
-"problem": "names_not_in_osm",
-"why": "Starts at A 8 Neusäß and ends on Nürnberger Straße, but 1.4 km between is unnamed secondary/tertiary road; check that this road is Hirblinger Straße."
+"verdict": "wrong",
+"problem": "off_named_roads",
+"why": "Nominatim: Hirblinger Straße (secondary, Hirblingen-Gersthofen) runs east from 48.4204,10.8379, ~330 m N of the start, and Nürnberger Straße 4 (Hellmann/Honold, GVZ) is at 48.4144,10.856, ~850 m E of the end; the line uses an unnamed road instead and only touches the west end of Nürnberger Straße. (checked with Nominatim)"
 },
 {
 "id": "2026-I-345/t4/r28/s1",
