@@ -564,4 +564,16 @@ w2 Thighway=residential,name=Werkstraße Nn1,n4,n3
 	if res := ix.PlaceOverride(o); res.Status != "matched" {
 		t.Errorf("B 1: %s %q", res.Status, res.Reason)
 	}
+	// two separate pieces stay two lines, with no link between them
+	o = Override{ID: "y", Roads: []string{"B 1", "Werkstraße"}, Points: []Waypoint{
+		{53.0001, 8.0001, "a"}, {53.0001, 8.0101, "b"}, {53.0101, 8.0001, "c"}, {53.0101, 8.0101, "d"}},
+		Parts: [][2]int{{0, 1}, {2, 3}}}
+	res = ix.PlaceOverride(o)
+	if res.Status != "matched" || len(res.Lines) != 2 || res.KM < 1.3 || res.KM > 1.5 {
+		t.Errorf("parts: %s %v %d lines %q", res.Status, res.KM, len(res.Lines), res.Reason)
+	}
+	o.Parts = [][2]int{{0, 5}}
+	if res := ix.PlaceOverride(o); res.Status != "unmatched" {
+		t.Errorf("bad piece placed: %s", res.Status)
+	}
 }

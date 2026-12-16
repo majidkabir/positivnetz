@@ -15,6 +15,9 @@ type Override struct {
 	Roads   []string   `json:"roads,omitempty"`
 	Sources []string   `json:"sources,omitempty"`
 	Note    string     `json:"note,omitempty"`
+	// Parts splits the points into separate pieces that must not be
+	// joined: each entry is an inclusive [first, last] point index range.
+	Parts [][2]int `json:"parts,omitempty"`
 }
 
 // Waypoint is a point the section passes, with what it is.
@@ -83,47 +86,67 @@ func (ix *Index) PlaceOverride(o Override) Result {
 		}
 		return any, bestA
 	}
-	var path []int64
+	pieces := o.Parts
+	if len(pieces) == 0 {
+		pieces = [][2]int{{0, len(o.Points) - 1}}
+	}
+	for _, pc := range pieces {
+		if pc[0] < 0 || pc[1] >= len(o.Points) || pc[0] >= pc[1] {
+			res.Reason = fmt.Sprintf("individual placement: bad piece %v", pc)
+			return res
+		}
+	}
+	var lines [][]int64
 	var total, onNamed, worst float64
-	var cur []int64
-	for i, p := range o.Points {
-		ns, d := snap(p)
-		er := ElementResult{Text: p.Label, Found: "point"}
-		if ns == nil {
-			er.Found, er.Note = "skipped", "no road within 150 m of this point"
+	for _, pc := range pieces {
+		var path, cur []int64
+		for i := pc[0]; i <= pc[1]; i++ {
+			p := o.Points[i]
+			ns, d := snap(p)
+			er := ElementResult{Text: p.Label, Found: "point"}
+			if ns == nil {
+				er.Found, er.Note = "skipped", "no road within 150 m of this point"
+				res.Elements = append(res.Elements, er)
+				res.Reason = fmt.Sprintf("individual placement: no road near point %q", p.Label)
+				return res
+			}
 			res.Elements = append(res.Elements, er)
-			res.Reason = fmt.Sprintf("individual placement: no road near point %q", p.Label)
-			return res
+			worst = math.Max(worst, d)
+			if i == pc[0] {
+				cur = ns
+				continue
+			}
+			q, l, ln := ix.route(cur, ns, pref, area, true)
+			if q == nil {
+				res.Reason = fmt.Sprintf("individual placement: no OSM route from %q to %q", o.Points[i-1].Label, p.Label)
+				return res
+			}
+			if len(path) > 0 && len(q) > 0 && path[len(path)-1] == q[0] {
+				q = q[1:]
+			}
+			path = append(path, q...)
+			total += l
+			onNamed += ln
+			if len(path) > 0 {
+				cur = []int64{path[len(path)-1]}
+			}
 		}
-		res.Elements = append(res.Elements, er)
-		worst = math.Max(worst, d)
-		if i == 0 {
-			cur = ns
-			continue
+		if len(path) > 1 {
+			lines = append(lines, path)
 		}
-		q, l, ln := ix.route(cur, ns, pref, area, true)
-		if q == nil {
-			res.Reason = fmt.Sprintf("individual placement: no OSM route from %q to %q", o.Points[i-1].Label, p.Label)
-			return res
-		}
-		if len(path) > 0 && len(q) > 0 && path[len(path)-1] == q[0] {
-			q = q[1:]
-		}
-		path = append(path, q...)
-		total += l
-		onNamed += ln
-		cur = []int64{path[len(path)-1]}
 	}
 	if total < 50 {
 		res.Reason = "individual placement: the points are on the same spot; nothing to draw"
 		return res
 	}
-	var line [][2]float64
-	for _, n := range path {
-		la, lo, _ := ix.D.Coord(n)
-		line = append(line, [2]float64{lo, la})
+	for _, path := range lines {
+		var line [][2]float64
+		for _, n := range path {
+			la, lo, _ := ix.D.Coord(n)
+			line = append(line, [2]float64{lo, la})
+		}
+		res.Lines = append(res.Lines, line)
 	}
-	res.Lines = [][][2]float64{line}
 	res.KM = math.Round(total/100) / 10
 	res.Status = "matched"
 	res.Reason = "placed individually from points found by research (AI, not checked by a person)"
