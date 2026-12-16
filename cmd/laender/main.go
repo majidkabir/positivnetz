@@ -222,17 +222,8 @@ func main() {
 
 // loadOverrides reads the individual placements, by section id.
 func loadOverrides(dir string) map[string]local.Override {
-	out := map[string]local.Override{}
-	files, _ := filepath.Glob(filepath.Join(dir, "*.json"))
-	for _, f := range files {
-		b, err := os.ReadFile(f)
-		must(err)
-		var os_ []local.Override
-		must(json.Unmarshal(b, &os_))
-		for _, o := range os_ {
-			out[o.ID] = o
-		}
-	}
+	out, err := local.LoadOverrides(dir)
+	must(err)
 	if len(out) > 0 {
 		log.Printf("%d individual placements", len(out))
 	}
