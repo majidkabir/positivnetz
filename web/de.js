@@ -56,7 +56,7 @@ const DE_NOTES = [
   [/^AI review: partly right \((\w+)\)$/, "KI-Prüfung: nur teilweise richtig ($1)"],
   [/^the text gives the start and the street; drawn to the end of the street$/, "der Text nennt den Anfang und die Straße; bis zum Ende der Straße gezeichnet"],
   [/^placed individually from points found by research \(AI, not checked by a person\)$/, "einzeln zugeordnet anhand recherchierter Punkte (KI, nicht von Menschen geprüft)"],
-  [/^left a gap where OSM has no way along the named roads: (.+)$/, "Lücke gelassen, wo OSM keinen Weg entlang der genannten Straßen hat: $1"],
+  [/^left a gap where OSM has no way along the named roads: ("(?:[^"\\]|\\.)*" – "(?:[^"\\]|\\.)*"(?:; "(?:[^"\\]|\\.)*" – "(?:[^"\\]|\\.)*")*)$/, "Lücke gelassen, wo OSM keinen Weg entlang der genannten Straßen hat: $1"],
   [/^only (\d+)% on the named roads$/, "nur $1 % auf den genannten Straßen"],
   [/^a point is (\d+) m from the nearest road$/, "ein Punkt liegt $1 m von der nächsten Straße entfernt"],
   [/^individual placement: no road near point "(.+)"$/, "Einzelzuordnung: keine Straße nahe am Punkt „$1“"],
