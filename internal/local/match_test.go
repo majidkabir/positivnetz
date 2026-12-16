@@ -577,3 +577,35 @@ w2 Thighway=residential,name=Werkstraße Nn1,n4,n3
 		t.Errorf("bad piece placed: %s", res.Status)
 	}
 }
+
+func TestPlaceOverrideSnap(t *testing.T) {
+	// a point read off a map 300 m beside a named road still lands on it;
+	// a point 300 m from any unnamed road does not
+	const opl = `n1 x8.000 y53.000
+n2 x8.000 y53.005
+n3 x8.000 y53.010
+n4 x8.020 y53.000
+n5 x8.020 y53.010
+w1 Thighway=secondary,ref=L%20%1 Nn1,n2,n3
+w2 Thighway=service Nn4,n5
+`
+	d, err := osm.Read(strings.NewReader(opl))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ix := NewIndex(d)
+	o := Override{ID: "x", Roads: []string{"L 1"}, Points: []Waypoint{{53.0, 8.0, "start"}, {53.005, 8.0044, "L 1, 300 m off"}, {53.01, 8.0, "end"}}}
+	res := ix.PlaceOverride(o)
+	if res.Status != "approx" || res.KM < 1.0 || res.KM > 1.2 {
+		t.Errorf("named 300 m: %s %v %q", res.Status, res.KM, res.Reason)
+	}
+	o = Override{ID: "y", Points: []Waypoint{{53.0, 8.0244, "300 m off"}, {53.01, 8.02, "end"}}}
+	if res := ix.PlaceOverride(o); res.Status != "unmatched" {
+		t.Errorf("unnamed 300 m placed: %s", res.Status)
+	}
+	// a short arc through a roundabout is still drawn
+	o = Override{ID: "z", Roads: []string{"L 1"}, Points: []Waypoint{{53.0, 8.0, "a"}, {53.005, 8.0, "b"}}}
+	if res := ix.PlaceOverride(o); res.Status != "matched" {
+		t.Errorf("short: %s %q", res.Status, res.Reason)
+	}
+}

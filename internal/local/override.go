@@ -50,12 +50,16 @@ func (ix *Index) PlaceOverride(o Override) Result {
 			pref[wi] = true
 		}
 	}
-	// snap each point to routable nodes near it, on the named roads if any
+	// snap each point to a routable node near it. Research points are
+	// sometimes a little off the road (read from a map, or the address of a
+	// building), so a named road may be up to 400 m away; any other road
+	// must be within 150 m, and within 60 m to win over a named road that
+	// is further than 150 m.
 	snap := func(p Waypoint) ([]int64, float64) {
 		pb := emptyBox()
 		pb.add(p.Lat, p.Lon)
-		pb = pb.grow(150)
-		var named, any []int64
+		pb = pb.grow(400)
+		var named, any int64
 		bestN, bestA := math.Inf(1), math.Inf(1)
 		for wi := range ix.D.Ways {
 			if !pb.meets(ix.wayBox[wi]) {
@@ -70,21 +74,25 @@ func (ix *Index) PlaceOverride(o Override) Result {
 					continue
 				}
 				d := hav(p.Lat, p.Lon, la, lo)
-				if d > 150 {
-					continue
-				}
 				if pref[wi] && d < bestN {
-					bestN, named = d, []int64{n}
+					bestN, named = d, n
 				}
 				if d < bestA {
-					bestA, any = d, []int64{n}
+					bestA, any = d, n
 				}
 			}
 		}
-		if named != nil {
-			return named, bestN
+		switch {
+		case bestN <= 150:
+			return []int64{named}, bestN
+		case bestA <= 60:
+			return []int64{any}, bestA
+		case bestN <= 400:
+			return []int64{named}, bestN
+		case bestA <= 150:
+			return []int64{any}, bestA
 		}
-		return any, bestA
+		return nil, 0
 	}
 	pieces := o.Parts
 	if len(pieces) == 0 {
@@ -105,7 +113,7 @@ func (ix *Index) PlaceOverride(o Override) Result {
 			ns, d := snap(p)
 			er := ElementResult{Text: p.Label, Found: "point"}
 			if ns == nil {
-				er.Found, er.Note = "skipped", "no road within 150 m of this point"
+				er.Found, er.Note = "skipped", "no road within 150 m of this point (400 m for a named road)"
 				res.Elements = append(res.Elements, er)
 				res.Reason = fmt.Sprintf("individual placement: no road near point %q", p.Label)
 				return res
@@ -135,7 +143,7 @@ func (ix *Index) PlaceOverride(o Override) Result {
 			lines = append(lines, path)
 		}
 	}
-	if total < 50 {
+	if total < 10 {
 		res.Reason = "individual placement: the points are on the same spot; nothing to draw"
 		return res
 	}
