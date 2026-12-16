@@ -243,6 +243,8 @@ function showLand(f) {
   row("Orte", ul);
   d.append(dl);
   if (p.reason) d.append(el("p", "Hinweis: " + de(p.reason), { class: "note" }));
+  const rv = reviewText(p.review);
+  d.append(el("p", rv ? `${rv} (getrennte KI-Sitzung anhand von OpenStreetMap, nicht von Menschen geprüft)` : "Noch nicht unabhängig geprüft.", { class: "muted" }));
   if (p.status !== "matched") d.append(el("p", "Nicht alle Orte des Textes wurden gefunden. Bitte mit dem Verordnungstext abgleichen.", { class: "note" }));
   map.getSource("sel").setData({ type: "FeatureCollection", features: [f] });
   d.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -287,6 +289,8 @@ function show(kind, hit) {
     d.append(w);
   }
   if (p.note) d.append(el("p", "Hinweis: " + de(p.note), { class: "note" }));
+  const rv = reviewText(p.review);
+  d.append(el("p", rv ? `${rv} (getrennte KI-Sitzung anhand von OpenStreetMap, nicht von Menschen geprüft)` : "Noch nicht unabhängig geprüft.", { class: "muted" }));
   if (p.status !== "matched") d.append(el("p", "Mindestens ein Ende wurde nach einer Regel gesetzt. Bitte mit dem Verordnungstext abgleichen.", { class: "note" }));
   map.getSource("sel").setData({ type: "FeatureCollection", features: [f] });
   d.scrollIntoView({ behavior: "smooth", block: "nearest" });
