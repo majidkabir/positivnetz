@@ -428,6 +428,42 @@ func (ix *Index) place(rt Route, land box) Result {
 		}
 		fs[i].nodes = ix.borderNodes(fs[i].border, next)
 		if len(fs[i].nodes) == 0 {
+			// the border is often outside the postcode area: follow the
+			// neighbouring road number through the whole Land to it
+			for _, j := range []int{i + 1, i - 1} {
+				if j < 0 || j >= len(fs) || len(fs[i].nodes) > 0 {
+					continue
+				}
+				wide := map[int]bool{}
+				for _, nm := range fs[j].el.Names {
+					if reRefL.MatchString(nm) {
+						for _, wi := range ix.waysNamed(nm, land) {
+							wide[wi] = true
+						}
+					}
+				}
+				if ns := ix.borderNodes(fs[i].border, wide); len(ns) > 0 {
+					fs[i].nodes = ns
+					// the road from the area to the border counts as named
+					reach := area
+					for _, n := range ns {
+						if la, lo, ok := ix.D.Coord(n); ok {
+							p := emptyBox()
+							p.add(la, lo)
+							reach = reach.union(p)
+						}
+					}
+					reach = reach.grow(2000)
+					for wi := range wide {
+						if reach.meets(ix.wayBox[wi]) {
+							fs[j].ways[wi] = true
+							named[wi] = true
+						}
+					}
+				}
+			}
+		}
+		if len(fs[i].nodes) == 0 {
 			for k := range res.Elements {
 				if res.Elements[k].Text == fs[i].el.Text && res.Elements[k].Found == "border" {
 					res.Elements[k].Found, res.Elements[k].Note = "skipped", "Land border not found on the named road"
@@ -465,11 +501,20 @@ func (ix *Index) place(rt Route, land box) Result {
 			return res
 		}
 		var total float64
+		ws := make([]int, 0, len(fs[0].ways))
 		for wi := range fs[0].ways {
+			ws = append(ws, wi)
+		}
+		sort.Ints(ws)
+		var lines [][][2]float64
+		for _, wi := range ws {
 			line, l := ix.wayLine(wi)
-			res.Lines = append(res.Lines, line)
+			lines = append(lines, line)
 			total += l
 		}
+		// the street's ways joined end to end: one line per stretch, not
+		// one per OSM way
+		res.Lines = chainLines(lines)
 		res.KM = math.Round(total/100) / 10
 		res.Status = "matched"
 		if total < 50 {
@@ -590,6 +635,36 @@ func (ix *Index) place(rt Route, land box) Result {
 		for wi := range fs[i].ways {
 			pref[wi] = true
 		}
+		if i == 1 && last && len(rt.Elements) == 2 && fs[0].el.Role == "from" && fs[1].el.Text != "" &&
+			strings.HasPrefix(strings.TrimSpace(rt.Text), fs[1].el.Text+" von ") &&
+			len(fs[0].nodes) == 0 && len(fs[1].nodes) == 0 && fs[1].el.HouseNo == "" {
+			// "Dieselstraße von Borsigstraße bis Ausbauende": the street from
+			// where the first road meets it to its end
+			own := map[int]bool{}
+			for wi := range fs[1].ways {
+				if !fs[0].ways[wi] {
+					own[wi] = true
+				}
+			}
+			var best []int64
+			var bestL float64
+			found := 0
+			for _, m := range intersect(cur, nodesOf(fs[1], nil)) {
+				if p, l := ix.farEnd(m, own); l >= 50 {
+					found++
+					best, bestL = p, l
+				}
+			}
+			if found == 1 {
+				// farEnd runs from the far end to m: turn it round
+				for a, b := 0, len(best)-1; a < b; a, b = a+1, b-1 {
+					best[a], best[b] = best[b], best[a]
+				}
+				path, total, onNamed = best, bestL, bestL
+				oneEnd = "the text gives the start and the street; drawn to the end of the street"
+				break
+			}
+		}
 		if i == 1 && last && len(fs[0].nodes) == 0 && fs[0].el.HouseNo == "" && len(fs[i].nodes) == 0 && fs[i].el.HouseNo == "" {
 			// "Krieger Straße bis Abzweig Waldstraße": a street and where it
 			// ends. If they meet, the start is not given: use the street's far
@@ -635,7 +710,21 @@ func (ix *Index) place(rt Route, land box) Result {
 				break
 			}
 		}
-		p, l, ln := ix.route(cur, targets, pref, searchArea, false)
+		var p []int64
+		var l, ln float64
+		if i >= 2 && fs[i-1].el.Role == "along" && len(fs[i-1].nodes) == 0 && len(fs[i-1].ways) > 0 {
+			// "Merianstraße von Edsel-Ford-Straße bis Industriestraße": the
+			// section is the named street itself, so stay on it to where the
+			// next road meets it, if it gets there
+			if meetNext := intersect(nodesOf(fs[i-1], nil), targets); len(meetNext) > 0 {
+				if q, ql := ix.routeOnly(cur, meetNext, fs[i-1].ways); q != nil && ql > 0 {
+					p, l, ln = q, ql, ql
+				}
+			}
+		}
+		if p == nil {
+			p, l, ln = ix.route(cur, targets, pref, searchArea, false)
+		}
 		if p == nil {
 			p, l, ln = ix.route(cur, targets, pref, searchArea, true)
 		}
@@ -865,6 +954,100 @@ func (ix *Index) walkTo(m int64, own map[int]bool, set map[[2]int64]bool) ([]int
 	return hits[0], hitLen, true
 }
 
+// routeOnly finds the shortest path from src to dst using only the given
+// ways (nil if there is none, or only a zero-length one).
+func (ix *Index) routeOnly(src, dst []int64, ways map[int]bool) ([]int64, float64) {
+	want := map[int64]bool{}
+	for _, n := range dst {
+		want[n] = true
+	}
+	dist := map[int64]float64{}
+	prev := map[int64]int64{}
+	h := &pq{}
+	for _, n := range src {
+		dist[n] = 0
+		heap.Push(h, item{n, 0})
+	}
+	for h.Len() > 0 {
+		it := heap.Pop(h).(item)
+		if it.d > dist[it.n] {
+			continue
+		}
+		if want[it.n] && it.d > 0 {
+			var p []int64
+			for n := it.n; ; {
+				p = append(p, n)
+				q, ok := prev[n]
+				if !ok {
+					break
+				}
+				n = q
+			}
+			for a, b := 0, len(p)-1; a < b; a, b = a+1, b-1 {
+				p[a], p[b] = p[b], p[a]
+			}
+			return p, it.d
+		}
+		for _, e := range ix.adj[it.n] {
+			if !ways[int(e.way)] {
+				continue
+			}
+			nd := it.d + e.len
+			if d, ok := dist[e.to]; !ok || nd < d {
+				dist[e.to] = nd
+				prev[e.to] = it.n
+				heap.Push(h, item{e.to, nd})
+			}
+		}
+	}
+	return nil, 0
+}
+
+// chainLines joins lines that meet end to end (in either direction) into
+// longer lines.
+func chainLines(lines [][][2]float64) [][][2]float64 {
+	var out [][][2]float64
+	used := make([]bool, len(lines))
+	rev := func(l [][2]float64) [][2]float64 {
+		r := make([][2]float64, len(l))
+		for i := range l {
+			r[i] = l[len(l)-1-i]
+		}
+		return r
+	}
+	for i := range lines {
+		if used[i] || len(lines[i]) == 0 {
+			continue
+		}
+		used[i] = true
+		cur := append([][2]float64(nil), lines[i]...)
+		for grown := true; grown; {
+			grown = false
+			for j := range lines {
+				if used[j] || len(lines[j]) == 0 {
+					continue
+				}
+				l := lines[j]
+				switch {
+				case l[0] == cur[len(cur)-1]:
+					cur = append(cur, l[1:]...)
+				case l[len(l)-1] == cur[len(cur)-1]:
+					cur = append(cur, rev(l)[1:]...)
+				case l[len(l)-1] == cur[0]:
+					cur = append(append([][2]float64(nil), l...), cur[1:]...)
+				case l[0] == cur[0]:
+					cur = append(rev(l), cur[1:]...)
+				default:
+					continue
+				}
+				used[j], grown = true, true
+			}
+		}
+		out = append(out, cur)
+	}
+	return out
+}
+
 func sameWays(a, b map[int]bool) bool {
 	if len(a) != len(b) {
 		return false
@@ -1063,7 +1246,21 @@ func (ix *Index) junction(e Element, near box) []int64 {
 	return ix.junctionOne(e, near)
 }
 
+// city codes the annex uses in exit names ("AS D-Flughafen", "AK S-Zuffenhausen")
+var cityCode = map[string]string{"D": "Düsseldorf", "K": "Köln", "E": "Essen", "DO": "Dortmund", "DU": "Duisburg",
+	"BO": "Bochum", "S": "Stuttgart", "M": "München", "F": "Frankfurt", "H": "Hannover", "B": "Berlin", "HH": "Hamburg",
+	"N": "Nürnberg", "HB": "Bremen", "KR": "Krefeld", "W": "Wuppertal", "GE": "Gelsenkirchen", "OB": "Oberhausen"}
+
+var reCityCode = regexp.MustCompile(`^([A-Z]{1,2})-(\pL.*)$`)
+
 func (ix *Index) junctionOne(e Element, near box) []int64 {
+	if m := reCityCode.FindStringSubmatch(e.Junction); m != nil && cityCode[m[1]] != "" {
+		e2 := e
+		e2.Junction = cityCode[m[1]] + "-" + m[2]
+		if out := ix.junctionOne(e2, near); len(out) > 0 {
+			return out
+		}
+	}
 	var out []int64
 	for _, n := range ix.jByName[match.NormName(e.Junction)] {
 		la, lo, _ := ix.D.Coord(n)
@@ -1373,12 +1570,18 @@ func (ix *Index) borderNodes(text string, ways map[int]bool) []int64 {
 			t = strings.Replace(t, l, "", 1)
 		}
 	}
-	if len(other) == 0 || len(ways) == 0 {
+	national := len(other) == 0 && (strings.HasPrefix(strings.TrimSpace(text), "BG") || strings.Contains(text, "Deutschland/"))
+	if (len(other) == 0 && !national) || len(ways) == 0 {
 		return nil
 	}
 	mine := map[int64]bool{}
 	for _, w := range ix.D.Boundaries[ix.Land] {
 		mine[w] = true
+	}
+	if national {
+		// "BG Deutschland/Niederlande": the national border, where it is
+		// also this Land's border
+		other = []string{"Deutschland"}
 	}
 	type pt struct{ la, lo float64 }
 	var border []pt

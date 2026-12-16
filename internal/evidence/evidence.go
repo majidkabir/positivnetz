@@ -46,6 +46,9 @@ type Item struct {
 	Text     string   `json:"text"`
 	KM       float64  `json:"km"`
 	Parts    int      `json:"line_parts"`
+	// Pieces counts the parts that do not touch each other (an end within
+	// 30 m of another part): a whole street that branches is one piece.
+	Pieces int `json:"separate_pieces"`
 	Runs     []Run    `json:"runs"`
 	OffKM    float64  `json:"km_not_on_any_road,omitempty"`
 	Start    End      `json:"start"`
@@ -282,7 +285,7 @@ func candidates(texts []string) []string {
 // Describe builds the evidence for one drawn section. lines are GeoJSON
 // (lon, lat); texts are the regulation's wording (row and first cell).
 func (ix *Index) Describe(id, road, text string, km float64, lines [][][2]float64) Item {
-	it := Item{ID: id, Road: road, Text: text, KM: km, Parts: len(lines)}
+	it := Item{ID: id, Road: road, Text: text, KM: km, Parts: len(lines), Pieces: pieces(lines)}
 	pts, kms, total := sample(lines)
 	if len(pts) == 0 {
 		return it
@@ -360,6 +363,44 @@ func (ix *Index) Describe(id, road, text string, km float64, lines [][][2]float6
 		it.Named = append(it.Named, Named{c, int(bd), pl})
 	}
 	return it
+}
+
+func pieces(lines [][][2]float64) int {
+	parent := make([]int, len(lines))
+	for i := range parent {
+		parent[i] = i
+	}
+	var find func(int) int
+	find = func(i int) int {
+		for parent[i] != i {
+			i = parent[i]
+		}
+		return i
+	}
+	touch := func(a, b [][2]float64) bool {
+		for _, e := range [][2]float64{a[0], a[len(a)-1]} {
+			for _, p := range b {
+				if dist([2]float64{e[1], e[0]}, [2]float64{p[1], p[0]}) <= 30 {
+					return true
+				}
+			}
+		}
+		return false
+	}
+	for i := range lines {
+		for j := i + 1; j < len(lines); j++ {
+			if len(lines[i]) > 0 && len(lines[j]) > 0 && (touch(lines[i], lines[j]) || touch(lines[j], lines[i])) {
+				parent[find(i)] = find(j)
+			}
+		}
+	}
+	n := 0
+	for i := range lines {
+		if find(i) == i {
+			n++
+		}
+	}
+	return n
 }
 
 func round(km float64) float64 { return math.Round(km/100) / 10 }

@@ -466,6 +466,10 @@ func elem(s, role string) Element {
 		e.Border = strings.TrimSpace(strings.TrimPrefix(x, "LG "))
 		return e
 	}
+	if strings.HasPrefix(x, "BG ") || strings.HasPrefix(x, "Grenzübergang D/") {
+		e.Border = "BG " + strings.TrimSpace(strings.TrimPrefix(strings.TrimPrefix(x, "BG "), "Grenzübergang "))
+		return e
+	}
 	if m := reAS.FindStringSubmatch(x + ","); m != nil && !reRefL.MatchString(strings.TrimSpace(m[2])) {
 		e.Junction = strings.TrimSpace(strings.TrimRight(m[2], " ,"))
 		if m[1] != "" {
