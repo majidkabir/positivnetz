@@ -2869,6 +2869,46 @@
   "note": "In OSM the B 62 itself is also named Jossastraße; the Gemeindestraße is the parallel unclassified Jossastraße (way 170750217) west of B 62, which leaves B 62 by a short link at ~50.7807,9.5905 and north of ~50.7859,9.5926 continues as the unclassified Schlitzer Straße (way 171917774). About 0.65 km; fairly sure. The B 62 junction point was placed from the OSM map view (±15 m)."
  },
  {
+  "id": "2026-I-345/t11/r88/s1",
+  "points": [
+   {
+    "lat": 50.785861,
+    "lon": 9.592619,
+    "label": "Start: Übergang Jossastraße / Schlitzer Straße"
+   },
+   {
+    "lat": 50.787188,
+    "lon": 9.593362,
+    "label": "Schlitzer Straße"
+   },
+   {
+    "lat": 50.788946,
+    "lon": 9.593986,
+    "label": "Schlitzer Straße"
+   },
+   {
+    "lat": 50.789195,
+    "lon": 9.594302,
+    "label": "Schlitzer Straße at no. 50 (Internationales Postzentrum)"
+   },
+   {
+    "lat": 50.791439,
+    "lon": 9.595581,
+    "label": "End: Schlitzer Straße north end, nos. 54/56"
+   }
+  ],
+  "roads": [
+   "Jossastraße",
+   "Schlitzer Straße"
+  ],
+  "sources": [
+   "https://nominatim.openstreetmap.org/search?q=Schlitzer+Straße,+Niederaula&polygon_geojson=1&format=jsonv2",
+   "https://nominatim.openstreetmap.org/search?q=Schlitzer+Straße+50,+Niederaula&format=jsonv2",
+   "https://nominatim.openstreetmap.org/lookup?osm_ids=W170750217&polygon_geojson=1&format=jsonv2"
+  ],
+  "note": "Jossastraße (way 170750217) ends where the minor Schlitzer Straße (ways 171917774, 110764251) begins; it runs ~650 m north past no. 50 (Internationales Postzentrum, way 171043985) to the main Schlitzer Straße. Nos. 54 and 56 are not mapped; numbering rises northward from Jossastraße, so the end is put at the street's north end (inference, at most ~100 m too far)."
+ },
+ {
   "id": "2026-I-345/t11/r89/s1",
   "points": [
    {
@@ -4123,6 +4163,35 @@
   "note": "Mühlenring (way 40895945) leaves L 05 Hagenower Chaussee at 53.50091,11.08896. The nearest L 04 junction on L 05 is the roundabout south-east of town by the A 24 exit, about 0.45 km away. Reaching Mühlenring from the northern L 04 junction would mean going through the old town on roads not tagged L 05, so I chose the southern stretch. That choice is my reading of the layout."
  },
  {
+  "id": "2026-I-345/t12/r60/s1",
+  "points": [
+   {
+    "lat": 53.89945,
+    "lon": 12.28811,
+    "label": "Start: B 103 junction east of Weitendorf (Laage)"
+   },
+   {
+    "lat": 53.90091,
+    "lon": 12.28695,
+    "label": "Bypass road east of Weitendorf (unnamed in OSM, way 35879402)"
+   },
+   {
+    "lat": 53.90258,
+    "lon": 12.28365,
+    "label": "End: L 13 Flughafenstraße roundabout"
+   }
+  ],
+  "roads": [
+   "Umgehungsstraße"
+  ],
+  "sources": [
+   "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=53.9008&lon=12.2862&zoom=17",
+   "https://nominatim.openstreetmap.org/lookup?format=jsonv2&polygon_geojson=1&osm_ids=W35879402",
+   "https://www.openstreetmap.org/#map=16/53.8990/12.2860"
+  ],
+  "note": "The earlier search missed that the L 13 (Flughafenstraße/Parkstraße) runs through Weitendorf, an Ortsteil of Laage (18299). The only municipal road there that links B 103 directly to L 13 is the unnamed 0.5 km road (OSM way 35879402) that bypasses Weitendorf from the B 103 to the L 13 roundabout at the airport road. Taking it as the 'Umgehungsstraße' is my own inference from the road layout; no document names it, so medium confidence."
+ },
+ {
   "id": "2026-I-345/t12/r62/s1",
   "points": [
    {
@@ -4369,6 +4438,34 @@
    "https://www.openstreetmap.org/way/572402583"
   ],
   "note": "Am Neuen Friedhof (OSM way 572402583) lies south of B 104; its east end joins the B 104 slip road (way 572407816) and its west end meets Gerichtsberg, which is the southward continuation of the residential Sponholzer Straße (way 35465568, ends ~185 m away). The street has no other ends, so the whole street is the section; that the 'Sponholzer Straße' end means this west end is my inference. The old line ran on B 104 and an unnamed road north of it instead. Moderately sure."
+ },
+ {
+  "id": "2026-I-345/t12/r79/s1",
+  "points": [
+   {
+    "lat": 53.429375,
+    "lon": 11.841008,
+    "label": "Start: St. Marien-Straße at Auf dem Brook, Parchim"
+   },
+   {
+    "lat": 53.429045,
+    "lon": 11.840702,
+    "label": "St. Marien-Straße"
+   },
+   {
+    "lat": 53.428715,
+    "lon": 11.840395,
+    "label": "End: St. Marien-Straße at Lange Straße"
+   }
+  ],
+  "roads": [
+   "St. Marien-Straße"
+  ],
+  "sources": [
+   "https://nominatim.openstreetmap.org/reverse?format=jsonv2&namedetails=1&polygon_geojson=1&zoom=17&lat=53.42906&lon=11.8407",
+   "https://www.openstreetmap.org/#map=18/53.4288/11.8400"
+  ],
+  "note": "The north block of St. Marien-Straße (OSM way 173303157, one-way SW) runs ~85 m from Auf dem Brook to Lange Straße; the old line ran along the other two streets instead. Sure."
  },
  {
   "id": "2026-I-345/t12/r8/s1",
@@ -4887,6 +4984,68 @@
    "https://nominatim.openstreetmap.org/search?format=jsonv2&q=Alte Ricklinger Straße, Garbsen"
   ],
   "note": "Heinrich-Nordhoff-Ring runs from Dieselstraße (east, 52.4477,9.5934) to Koppelknechtsdamm (west, 52.4470,9.5882); Philipp-Reis-Straße ends at Koppelknechtsdamm/Dieselstraße, so a 150 m Dieselstraße link is needed to reach the ring. End is where the ring meets Koppelknechtsdamm. Sure about the route from Gutenbergstraße on."
+ },
+ {
+  "id": "2026-I-345/t13/r101/s1",
+  "points": [
+   {
+    "lat": 52.423446,
+    "lon": 9.579534,
+    "label": "Start: A 2 AS Garbsen"
+   },
+   {
+    "lat": 52.426234,
+    "lon": 9.572467,
+    "label": "L 390 Gutenbergstraße"
+   },
+   {
+    "lat": 52.431654,
+    "lon": 9.574606,
+    "label": "L 390 Gutenbergstraße"
+   },
+   {
+    "lat": 52.434549,
+    "lon": 9.584503,
+    "label": "L 390 Gutenbergstraße"
+   },
+   {
+    "lat": 52.439174,
+    "lon": 9.589878,
+    "label": "Philipp-Reis-Straße"
+   },
+   {
+    "lat": 52.44176,
+    "lon": 9.59071,
+    "label": "Philipp-Reis-Straße"
+   },
+   {
+    "lat": 52.445232,
+    "lon": 9.592731,
+    "label": "Philipp-Reis-Straße"
+   },
+   {
+    "lat": 52.446492,
+    "lon": 9.5955,
+    "label": "Im Rehwinkel"
+   },
+   {
+    "lat": 52.44664,
+    "lon": 9.6011,
+    "label": "End: Im Rehwinkel in front of no. 15-17 (Krug Transporte)"
+   }
+  ],
+  "roads": [
+   "A 2",
+   "Gutenbergstraße",
+   "Im Rehwinkel",
+   "L 390",
+   "Philipp-Reis-Straße"
+  ],
+  "sources": [
+   "https://nominatim.openstreetmap.org/search?q=Im+Rehwinkel+15,+Garbsen&polygon_geojson=1&format=jsonv2",
+   "https://nominatim.openstreetmap.org/search?q=Philipp-Reis-Straße,+Garbsen&polygon_geojson=1&format=jsonv2"
+  ],
+  "note": "Philipp-Reis-Straße runs north from Gutenbergstraße to 'Im Rehwinkel'; no. 15-17 there is Krug Transporte (way 220623580), ~500 m east. Sure about the route."
  },
  {
   "id": "2026-I-345/t13/r106/s1",
@@ -6927,6 +7086,82 @@
    "https://nominatim.openstreetmap.org/search?format=jsonv2&q=Aeropark%203,%2026316%20Varel"
   ],
   "note": "Adds the missing 24 km of B 437 from its B 212 interchange west through Varel to A 29 AS Varel-Bockhorn; from there A 29 to Obenstrohe, Oldenburger Straße south, Erwin-Hilbrink-Straße to Aeropark as already drawn (end kept on the Aeropark road, 3 not mapped as an address). Fairly sure."
+ },
+ {
+  "id": "2026-I-345/t13/r206/s1",
+  "points": [
+   {
+    "lat": 53.206823,
+    "lon": 8.227071,
+    "label": "Start: A 29 at AK Oldenburg-Nord"
+   },
+   {
+    "lat": 53.221578,
+    "lon": 8.24027,
+    "label": "Anschluss B 211"
+   },
+   {
+    "lat": 53.227933,
+    "lon": 8.260246,
+    "label": "B 211 Braker Chaussee"
+   },
+   {
+    "lat": 53.249011,
+    "lon": 8.297491,
+    "label": "B 211"
+   },
+   {
+    "lat": 53.266664,
+    "lon": 8.336168,
+    "label": "B 211"
+   },
+   {
+    "lat": 53.285915,
+    "lon": 8.376376,
+    "label": "B 211"
+   },
+   {
+    "lat": 53.311096,
+    "lon": 8.398762,
+    "label": "B 211"
+   },
+   {
+    "lat": 53.326685,
+    "lon": 8.440263,
+    "label": "B 211"
+   },
+   {
+    "lat": 53.331168,
+    "lon": 8.456847,
+    "label": "B 211 / B 212, Brake"
+   },
+   {
+    "lat": 53.356308,
+    "lon": 8.447119,
+    "label": "B 212"
+   },
+   {
+    "lat": 53.382479,
+    "lon": 8.44127,
+    "label": "B 212"
+   },
+   {
+    "lat": 53.40534,
+    "lon": 8.438638,
+    "label": "End: B 212 at junction with B 437"
+   }
+  ],
+  "roads": [
+   "A 29",
+   "A 293",
+   "B 211",
+   "B 212"
+  ],
+  "sources": [
+   "https://nominatim.openstreetmap.org/reverse?lat=53.4053&lon=8.4386&zoom=17&format=jsonv2",
+   "https://nominatim.openstreetmap.org/reverse?lat=53.3311&lon=8.4568&zoom=17&format=jsonv2"
+  ],
+  "note": "The old line was right to Brake; B 212 continues ~8.6 km north to where B 437 (from Schwei/Varel) joins it at 53.4053,8.4386 and the two run together towards the Wesertunnel; that junction is the end. 'und zurück' = same roads both ways."
  },
  {
   "id": "2026-I-345/t13/r208/s1",
@@ -9100,6 +9335,51 @@
   "note": "K 188 Lange Straße leaves B 212 at Blexen (53.5257,8.5256) and becomes Martin-Pauls-Straße south-west of 53.5219. Werftstraße branches off it at 53.5142,8.5069. So the route follows B 212 north to Blexen, then K 188 back south, in the text's order. Confident."
  },
  {
+  "id": "2026-I-345/t13/r303/s1",
+  "points": [
+   {
+    "lat": 52.398929,
+    "lon": 8.708014,
+    "label": "Start: K 22 Lübbecker Straße at LG Nordrhein-Westfalen/Niedersachsen"
+   },
+   {
+    "lat": 52.399234,
+    "lon": 8.708284,
+    "label": "K 22"
+   },
+   {
+    "lat": 52.404082,
+    "lon": 8.715399,
+    "label": "K 22 Lübbecker Straße"
+   },
+   {
+    "lat": 52.411671,
+    "lon": 8.717029,
+    "label": "K 22 at Grüner Weg"
+   },
+   {
+    "lat": 52.412835,
+    "lon": 8.715794,
+    "label": "Grüner Weg"
+   },
+   {
+    "lat": 52.4137,
+    "lon": 8.71496,
+    "label": "End: Grüner Weg in front of no. 4 (Lindner Kartonagen)"
+   }
+  ],
+  "roads": [
+   "Grüner Weg",
+   "K 22"
+  ],
+  "sources": [
+   "https://nominatim.openstreetmap.org/search?q=Grüner+Weg+4,+Diepenau&polygon_geojson=1&format=jsonv2",
+   "https://nominatim.openstreetmap.org/reverse?lat=52.3987&lon=8.7077&zoom=10&format=jsonv2",
+   "https://nominatim.openstreetmap.org/reverse?lat=52.398929&lon=8.708014&zoom=10&format=jsonv2"
+  ],
+  "note": "Reverse geocoding puts the NRW (Rahden)/Niedersachsen (Diepenau) border at the south end of K 22 (52.3989,8.7080); K 22 Lübbecker Straße runs ~1.6 km north to Grüner Weg, and no. 4 (Lindner Kartonagen, way 536494573) is ~250 m along it. Sure."
+ },
+ {
   "id": "2026-I-345/t13/r304/s1",
   "points": [
    {
@@ -9713,6 +9993,131 @@
    "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=52.4049&lon=8.06287&zoom=17"
   ],
   "note": "A 1 AS Bramsche connects only to B 218. L 78 Vördener Straße meets B 218 1.5 km east of the motorway, so the route has to use B 218 Bramscher Allee first. Heywinkelstraße 1 (Heytex/Heyform) is at its west end next to L 78. The current line is right in substance. Confident."
+ },
+ {
+  "id": "2026-I-345/t13/r50/s1",
+  "points": [
+   {
+    "lat": 52.812218,
+    "lon": 8.210581,
+    "label": "Start: A 1 AS Cloppenburg"
+   },
+   {
+    "lat": 52.810093,
+    "lon": 8.227094,
+    "label": "B 69 Emsteker Straße"
+   },
+   {
+    "lat": 52.812398,
+    "lon": 8.241311,
+    "label": "L 873 at Abzweigung Schneiderkrug"
+   },
+   {
+    "lat": 52.819751,
+    "lon": 8.267141,
+    "label": "L 873 Schneiderkruger Straße"
+   },
+   {
+    "lat": 52.826601,
+    "lon": 8.28644,
+    "label": "L 873 (Hagstedt-Erlte)"
+   },
+   {
+    "lat": 52.831673,
+    "lon": 8.297011,
+    "label": "Umgehungsstraße, Erlte"
+   },
+   {
+    "lat": 52.82836,
+    "lon": 8.304408,
+    "label": "Umgehungsstraße"
+   },
+   {
+    "lat": 52.825699,
+    "lon": 8.310942,
+    "label": "Umgehungsstraße"
+   },
+   {
+    "lat": 52.824386,
+    "lon": 8.316283,
+    "label": "Umgehungsstraße"
+   },
+   {
+    "lat": 52.828003,
+    "lon": 8.325095,
+    "label": "Umgehungsstraße"
+   },
+   {
+    "lat": 52.839244,
+    "lon": 8.33484,
+    "label": "Umgehungsstraße"
+   },
+   {
+    "lat": 52.846094,
+    "lon": 8.333211,
+    "label": "Umgehungsstraße"
+   },
+   {
+    "lat": 52.852696,
+    "lon": 8.336451,
+    "label": "Umgehungsstraße"
+   },
+   {
+    "lat": 52.855605,
+    "lon": 8.33632,
+    "label": "Umgehungsstraße"
+   },
+   {
+    "lat": 52.857283,
+    "lon": 8.335746,
+    "label": "Kreisverkehr (L 873)"
+   },
+   {
+    "lat": 52.85562,
+    "lon": 8.331194,
+    "label": "L 873 toward Wildeshauser Straße"
+   },
+   {
+    "lat": 52.852422,
+    "lon": 8.324828,
+    "label": "L 873 Wildeshauser Straße"
+   },
+   {
+    "lat": 52.862982,
+    "lon": 8.319145,
+    "label": "Varnhorn"
+   },
+   {
+    "lat": 52.861585,
+    "lon": 8.316125,
+    "label": "Varnhorn"
+   },
+   {
+    "lat": 52.860679,
+    "lon": 8.311957,
+    "label": "Varnhorn"
+   },
+   {
+    "lat": 52.85645,
+    "lon": 8.31318,
+    "label": "End: Siedenbögen in front of no. 17 (Contrail Transport)"
+   }
+  ],
+  "roads": [
+   "A 1",
+   "B 69",
+   "L 873",
+   "Siedenbögen",
+   "Umgehungsstraße",
+   "Varnhorn",
+   "Wildeshauser Straße"
+  ],
+  "sources": [
+   "https://www.google.com/maps/search/Siegeb%C3%B6gen+17,+49429+Visbek",
+   "https://nominatim.openstreetmap.org/search?q=Umgehungsstraße,+Visbek&polygon_geojson=1&format=jsonv2",
+   "https://nominatim.openstreetmap.org/lookup?osm_ids=W122256212,W775127647&polygon_geojson=1&format=jsonv2"
+  ],
+  "note": "Google Maps resolves the address to Contrail Transport, Siedenbögen 17, Visbek (52.8569,8.3136), on OSM way Siedenbögen 775127647. Route: B 69, L 873 via Erlte, the Visbek Umgehungsstraße round the south and east to the L 873 roundabout, L 873 back SW (Wildeshauser Straße), then the road Varnhorn (way 122256212) west to Siedenbögen. The links L 873→Varnhorn and Varnhorn→Siedenbögen are left to the router (unnamed/unknown in my sources)."
  },
  {
   "id": "2026-I-345/t13/r52/s1",
@@ -11437,6 +11842,57 @@
   "note": "Neuenhaus 1 (Gummersbach-Lieberhausen) lies on L 173 at 51.0813,7.6974; L 173 runs ~2.5 km north-west via Darmche to Scherl (Meinerzhagen), where the L 306 (Zum Schnüffel) joins at about 51.1003,7.6730. The Bezirk border is not separately verified but the address fixes the start. Fairly sure."
  },
  {
+  "id": "2026-I-345/t14/r144/s1",
+  "points": [
+   {
+    "lat": 51.492386,
+    "lon": 6.996498,
+    "label": "Start: L 64 Vogelheimer Straße at B 224 Gladbecker Straße, Essen"
+   },
+   {
+    "lat": 51.491692,
+    "lon": 6.993678,
+    "label": "L 64 Vogelheimer Straße"
+   },
+   {
+    "lat": 51.490755,
+    "lon": 6.989719,
+    "label": "L 64 Vogelheimer Straße"
+   },
+   {
+    "lat": 51.490009,
+    "lon": 6.98656,
+    "label": "L 64 Vogelheimer Straße"
+   },
+   {
+    "lat": 51.48917,
+    "lon": 6.983189,
+    "label": "L 64 Vogelheimer Straße"
+   },
+   {
+    "lat": 51.488955,
+    "lon": 6.98214,
+    "label": "L 64 Vogelheimer Straße"
+   },
+   {
+    "lat": 51.488933,
+    "lon": 6.980508,
+    "label": "End: L 64 Vogelheimer Straße at Abzweig Hafenstraße"
+   }
+  ],
+  "roads": [
+   "L 64",
+   "Vogelheimer Straße"
+  ],
+  "sources": [
+   "https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=de&polygon_geojson=1&q=Vogelheimer%20Stra%C3%9Fe%2C%20Essen",
+   "https://nominatim.openstreetmap.org/reverse?format=jsonv2&namedetails=1&polygon_geojson=1&zoom=17&lat=51.49257&lon=6.99629",
+   "https://nominatim.openstreetmap.org/reverse?format=jsonv2&namedetails=1&polygon_geojson=1&zoom=17&lat=51.4889&lon=6.9806",
+   "https://www.openstreetmap.org/#map=15/51.4895/6.9920"
+  ],
+  "note": "L 64 Vogelheimer Straße runs ~1.2 km SW from B 224 Gladbecker Straße (~51.4927,6.9974) to Hafenstraße (51.4889,6.9805), where L 64 turns south. The old line was on the L 64 stretch south of Hafenstraße. Sure."
+ },
+ {
   "id": "2026-I-345/t14/r145/s1",
   "points": [
    {
@@ -12131,6 +12587,67 @@
   "note": "Ossenbruch is a single OSM way (W36377818, ~0.45 km): west from its east end at Beiersdorfstraße, then north to Dechant-Sprünken-Straße (W36377819) at 51.8420,6.2681. The points follow its geometry so the line runs on Ossenbruch itself. Confident."
  },
  {
+  "id": "2026-I-345/t14/r22/s1",
+  "points": [
+   {
+    "lat": 50.87442,
+    "lon": 7.12266,
+    "label": "Start: Heinrich-Steinmann-Straße at entry to the cargo area (Frachtzentrum)"
+   },
+   {
+    "lat": 50.87514,
+    "lon": 7.12023,
+    "label": "Heinrich-Steinmann-Straße"
+   },
+   {
+    "lat": 50.87629,
+    "lon": 7.1176,
+    "label": "Heinrich-Steinmann-Straße"
+   },
+   {
+    "lat": 50.87792,
+    "lon": 7.11636,
+    "label": "Airport access road (unnamed in OSM) north-west of the roundabout"
+   },
+   {
+    "lat": 50.87923,
+    "lon": 7.11437,
+    "label": "Airport access road (unnamed in OSM)"
+   },
+   {
+    "lat": 50.880365,
+    "lon": 7.113479,
+    "label": "Airport access road towards Kennedystraße"
+   },
+   {
+    "lat": 50.881143,
+    "lon": 7.111952,
+    "label": "Airport access road towards Kennedystraße"
+   },
+   {
+    "lat": 50.882238,
+    "lon": 7.109349,
+    "label": "Airport access road towards Kennedystraße"
+   },
+   {
+    "lat": 50.882599,
+    "lon": 7.108411,
+    "label": "End: start of L 84 Kennedystraße (AS Flughafen)"
+   }
+  ],
+  "roads": [
+   "Heinrich-Steinmann-Straße",
+   "L 84"
+  ],
+  "sources": [
+   "https://nominatim.openstreetmap.org/lookup?format=jsonv2&polygon_geojson=1&osm_ids=W363234058,W83717301,W199675068",
+   "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=50.8766&lon=7.1178&zoom=17",
+   "https://nominatim.openstreetmap.org/details?osmtype=W&osmid=199675068&format=json",
+   "https://www.google.com/maps/search/Frachtzentrum+Flughafen+Köln/Bonn"
+  ],
+  "note": "Heinrich-Steinmann-Straße is the airport's own access road (the airport and station are addressed 'Heinrich-Steinmann-Straße 12'); in OSM it is named from the roundabout at 50.8775,7.1170 south-east (ways 458469504, 83717301) and continues as the private cargo road past DHL/UPS/FedEx, while its north-west part to where the L 84 Kennedystraße begins (50.8826,7.1084) is unnamed. Start at the entry to the cargo area (50.8744,7.1227) is my inference; the middle through the terminal interchange is only moderately sure."
+ },
+ {
   "id": "2026-I-345/t14/r220/s1",
   "points": [
    {
@@ -12532,6 +13049,43 @@
    "https://www.openstreetmap.org/way/293534484"
   ],
   "note": "B 65 crosses B 239 Berliner Straße only once, in Lübbecke at 52.3097,8.6222; there B 65 is named Bohlenstraße, and Lindenstraße is the B 65 further east (8.639–8.655) without contact with B 239. So the line now starts on B 239 at that crossing instead of in the town streets, and follows B 239 south ~15 km to the A 30 AS Kirchlengern end, which the check found right."
+ },
+ {
+  "id": "2026-I-345/t14/r249/s1",
+  "points": [
+   {
+    "lat": 50.644771,
+    "lon": 6.824658,
+    "label": "Start: K 24 at Zur Tomberger Mühle"
+   },
+   {
+    "lat": 50.644415,
+    "lon": 6.826921,
+    "label": "K 24 Roitzheimer Straße"
+   },
+   {
+    "lat": 50.643111,
+    "lon": 6.835476,
+    "label": "K 24"
+   },
+   {
+    "lat": 50.642461,
+    "lon": 6.839831,
+    "label": "K 24"
+   },
+   {
+    "lat": 50.64272,
+    "lon": 6.84054,
+    "label": "End: Abzweig L 210"
+   }
+  ],
+  "roads": [
+   "K 24"
+  ],
+  "sources": [
+   "https://nominatim.openstreetmap.org/search?q=Zur+Tomberger+Mühle,+Euskirchen&polygon_geojson=1&format=jsonv2"
+  ],
+  "note": "Zur Tomberger Mühle (ways 25706712/25487969) crosses K 24 at the shared node 50.644771,6.824658; the line now starts there and follows K 24 east to L 210 (~1.2 km). Sure."
  },
  {
   "id": "2026-I-345/t14/r25/s1",
@@ -14790,6 +15344,35 @@
   "note": "No. 131 is at 51.4445,6.9200 (Google). From there Freiherr-vom-Stein-Straße runs north, then north-west to its end at 51.44788,6.91140, which lies on the line of Aktienstraße (L 445) between 51.4441,6.9045 and 51.4499,6.9162. Medium-high confidence."
  },
  {
+  "id": "2026-I-345/t14/r422/s1",
+  "points": [
+   {
+    "lat": 51.387463,
+    "lon": 6.237156,
+    "label": "Start: Niederdorfer Straße leaves L 2 (coming from Heronger Feld)"
+   },
+   {
+    "lat": 51.38722,
+    "lon": 6.23577,
+    "label": "Niederdorfer Straße"
+   },
+   {
+    "lat": 51.38684,
+    "lon": 6.2336,
+    "label": "End: Abzweig Veilingstraße"
+   }
+  ],
+  "roads": [
+   "Niederdorfer Straße"
+  ],
+  "sources": [
+   "https://nominatim.openstreetmap.org/search?format=jsonv2&polygon_geojson=1&q=Veilingstraße, Straelen",
+   "https://nominatim.openstreetmap.org/lookup?format=jsonv2&polygon_geojson=1&osm_ids=W42345254",
+   "https://www.openstreetmap.org/#map=17/51.3860/6.2360"
+  ],
+  "note": "'Feilingstraße' is the Veilingstraße (access road of the Veiling Rhein-Maas flower auction). It branches south off Niederdorfer Straße about 300 m west of the point where Niederdorfer Straße leaves the L 2 (which comes up from Heronger Feld), at about 51.3868,6.2336 (OSM map). High confidence."
+ },
+ {
   "id": "2026-I-345/t14/r423/s1",
   "points": [
    {
@@ -15761,6 +16344,47 @@
   "note": "From L 889 the street runs SW to K 23, but OSM names only the first 0.5 km Schmalkalder Straße; the last 0.57 km to K 23 is Blitzkuhlenstraße. The NE branch of Schmalkalder Straße goes to Suderwich and never reaches K 23, so SW is the only reading. Kept the Blitzkuhlenstraße piece. Fairly sure."
  },
  {
+  "id": "2026-I-345/t14/r518/s1",
+  "points": [
+   {
+    "lat": 51.594742,
+    "lon": 7.234381,
+    "label": "Start: K 23 Alte Grenzstraße at Blitzkuhlenstraße (continues east as Schmalkalder Straße)"
+   },
+   {
+    "lat": 51.593469,
+    "lon": 7.234316,
+    "label": "K 23 Alte Grenzstraße"
+   },
+   {
+    "lat": 51.592188,
+    "lon": 7.234468,
+    "label": "K 23 Alte Grenzstraße"
+   },
+   {
+    "lat": 51.59037,
+    "lon": 7.234773,
+    "label": "K 23 Alte Grenzstraße"
+   },
+   {
+    "lat": 51.588673,
+    "lon": 7.235038,
+    "label": "End: K 23 Alte Grenzstraße at Abzweig Auerstraße"
+   }
+  ],
+  "roads": [
+   "Alte Grenzstraße",
+   "K 23"
+  ],
+  "sources": [
+   "https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=de&polygon_geojson=1&q=Alte%20Grenzstra%C3%9Fe%2C%20Recklinghausen",
+   "https://nominatim.openstreetmap.org/reverse?format=jsonv2&namedetails=1&polygon_geojson=1&zoom=17&lat=51.59493&lon=7.23742",
+   "https://nominatim.openstreetmap.org/reverse?format=jsonv2&namedetails=1&polygon_geojson=1&zoom=17&lat=51.5962&lon=7.243",
+   "https://www.openstreetmap.org/#map=16/51.5950/7.2400"
+  ],
+  "note": "Schmalkalder Straße does not reach Alte Grenzstraße: ~0.5 km west of the A 2 it becomes Blitzkuhlenstraße, which meets K 23 at 51.5948,7.2344. Because the row is K 23 (Alte Grenzstraße) only, I start at that junction and run ~700 m south to Auerstraße (51.5887,7.2350). The Blitzkuhlenstraße link is left out. Fairly sure."
+ },
+ {
   "id": "2026-I-345/t14/r520/s1",
   "points": [
    {
@@ -16284,6 +16908,62 @@
    "https://www.openstreetmap.org/way/43302748"
   ],
   "note": "At the L 712n interchange L 778 runs north between two small roundabouts. Altenhagener Straße becomes Elverdisser Straße at 52.06051,8.64353, and Röntgenstraße (way 194224378) starts at the northern roundabout (52.06093,8.64396). The section is the ~0.15 km of L 778 itself, not the Ostwestfalenstraße ramp. Short; sure."
+ },
+ {
+  "id": "2026-I-345/t14/r580/s1",
+  "points": [
+   {
+    "lat": 52.105788,
+    "lon": 8.650817,
+    "label": "Start: B 61 Bielefelder Straße at B 239 Ringstraße crossing"
+   },
+   {
+    "lat": 52.10636,
+    "lon": 8.65213,
+    "label": "B 61 Bielefelder Straße"
+   },
+   {
+    "lat": 52.10665,
+    "lon": 8.65268,
+    "label": "End: fork of B 61 link to the ring / start of municipal Bielefelder Straße"
+   }
+  ],
+  "roads": [
+   "B 61",
+   "Bielefelder Straße"
+  ],
+  "sources": [
+   "https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=de&polygon_geojson=1&viewbox=8.645,52.112,8.66,52.103&bounded=1&q=Bielefelder Straße",
+   "https://nominatim.openstreetmap.org/search?format=jsonv2&q=Westring 143, 32051 Herford"
+  ],
+  "note": "Own inference from the neighbouring rows: the B 239 row ends at Bielefelder Straße and the next row runs Bielefelder Straße (Gemeindestraße) from B 239/B 61 to Westring 143 (52.1104,8.6559), so the B 61 crossing-area piece is the ~200 m of B 61-tagged Bielefelder Straße (ways 234944084, 13262680) from the B 239 Ringstraße carriageways to where the B 61 link to the ring branches off (52.10665,8.65268). The NWSIB extent of Abschnitte 77.1/77.2/78 itself was not found in any source, so the exact ends are moderately sure."
+ },
+ {
+  "id": "2026-I-345/t14/r596/s1",
+  "points": [
+   {
+    "lat": 50.897244,
+    "lon": 7.699117,
+    "label": "Start: Nordstraße at L 324 junction (Morsbach-Lichtenberg)"
+   },
+   {
+    "lat": 50.89781,
+    "lon": 7.69857,
+    "label": "Nordstraße"
+   },
+   {
+    "lat": 50.89831,
+    "lon": 7.69809,
+    "label": "End: Nordstraße 2 (west end of Nordstraße)"
+   }
+  ],
+  "roads": [
+   "Nordstraße"
+  ],
+  "sources": [
+   "https://nominatim.openstreetmap.org/search?format=jsonv2&q=Nordstraße, 51597 Morsbach&countrycodes=de&polygon_geojson=1"
+  ],
+  "note": "Contrary to the first try, OSM way 25949326 Nordstraße (50.89724,7.69911 to 50.89831,7.69809) starts directly on the L 324, whose node 50.897244,7.699117 it shares; it runs ~140 m north-west to its dead end at no. 2. The L 324 here is unnamed in OSM and carries the name Odenspieler Straße further north, so the bracket is read as the road's name; fairly sure."
  },
  {
   "id": "2026-I-345/t14/r597/s1",
@@ -16892,6 +17572,44 @@
    "https://www.openstreetmap.org/way/25557276"
   ],
   "note": "Franz-Greiß-Straße (OSM w25557276) leaves Geestemünder Straße at 51.00262,6.93919 and runs 0.48 km north-east to its dead end at 51.00550,6.94389. The current line wrongly runs along Geestemünder Straße. High confidence."
+ },
+ {
+  "id": "2026-I-345/t14/r672/s1",
+  "points": [
+   {
+    "lat": 51.58195,
+    "lon": 8.094876,
+    "label": "Start: L 670 Hammer Landstraße at K 10 Bergenring"
+   },
+   {
+    "lat": 51.583065,
+    "lon": 8.094679,
+    "label": "L 670 Hammer Landstraße"
+   },
+   {
+    "lat": 51.583536,
+    "lon": 8.094476,
+    "label": "L 670 Hammer Landstraße"
+   },
+   {
+    "lat": 51.584973,
+    "lon": 8.093113,
+    "label": "L 670 Hammer Landstraße"
+   },
+   {
+    "lat": 51.585734,
+    "lon": 8.091834,
+    "label": "End: L 670 at the municipal Hammer Landstraße"
+   }
+  ],
+  "roads": [
+   "Hammer Landstraße",
+   "L 670"
+  ],
+  "sources": [
+   "https://nominatim.openstreetmap.org/search?q=Hammer+Landstraße,+59494+Soest&polygon_geojson=1&format=jsonv2"
+  ],
+  "note": "K 10 Bergenring meets L 670 at 51.58195,8.09488; besides L 670, OSM has a separate unclassified (municipal) 'Hammer Landstraße' (way 91951710) whose east end joins L 670 ~450 m north at 51.5857,8.0918 — the end. Fairly sure."
  },
  {
   "id": "2026-I-345/t14/r673/s1",
@@ -17611,6 +18329,59 @@
    "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=51.29110&lon=7.04920&zoom=17"
   ],
   "note": "There is no Kurppstraße in Wülfrath; Kruppstraße (ways 29382526, 890257244, 25304999) runs from the Dieselstraße loop south-west ~0.9 km to where Tönisheider Straße (way 29087661) branches off at 51.28747,7.04326. Sure."
+ },
+ {
+  "id": "2026-I-345/t14/r738/s1",
+  "points": [
+   {
+    "lat": 51.023456,
+    "lon": 6.112468,
+    "label": "Start: A 46 AS Heinsberg [4], start of B 56"
+   },
+   {
+    "lat": 51.023351,
+    "lon": 6.091652,
+    "label": "B 56"
+   },
+   {
+    "lat": 51.017414,
+    "lon": 6.05041,
+    "label": "B 56"
+   },
+   {
+    "lat": 51.011906,
+    "lon": 6.011454,
+    "label": "B 56"
+   },
+   {
+    "lat": 51.014203,
+    "lon": 5.968285,
+    "label": "B 56"
+   },
+   {
+    "lat": 51.015154,
+    "lon": 5.926663,
+    "label": "B 56"
+   },
+   {
+    "lat": 51.030241,
+    "lon": 5.892479,
+    "label": "B 56"
+   },
+   {
+    "lat": 51.031581,
+    "lon": 5.876883,
+    "label": "End: B 56 at border D/NL, Selfkant"
+   }
+  ],
+  "roads": [
+   "B 56"
+  ],
+  "sources": [
+   "https://de.wikipedia.org/wiki/Bundesautobahn_46",
+   "https://nominatim.openstreetmap.org/reverse?lat=51.031581&lon=5.876883&zoom=10&format=jsonv2"
+  ],
+  "note": "Wikipedia: A 46 begins at AS (4) Heinsberg, continuing west towards Sittard; in OSM the motorway ends at 51.0235,6.1125 and B 56 (trunk) runs ~17.6 km west to the Dutch border at Selfkant (the road continues as Dutch 'Gelders Eind'). Sure."
  },
  {
   "id": "2026-I-345/t14/r739/s1",
@@ -21502,6 +22273,62 @@
   "note": "'Pöhsig, Gewerbegebiet 3' matches the address Zum Gewerbegebiet 3, 04668 Grimma-Pöhsig (OSM building 116992201). Route: A 14 ramp, S 38 west ~2.4 km to Pöhsig, then Zum Gewerbegebiet (branches off S 38) to No. 3. Confident."
  },
  {
+  "id": "2026-I-345/t17/r53/s1",
+  "points": [
+   {
+    "lat": 51.161491,
+    "lon": 13.963316,
+    "label": "Start: A 4 AS Pulsnitz, north ramps at S 177 (tagged S 95 in OSM)"
+   },
+   {
+    "lat": 51.16159,
+    "lon": 13.966512,
+    "label": "S 177 new road (OSM ref S 95)"
+   },
+   {
+    "lat": 51.160278,
+    "lon": 13.970849,
+    "label": "S 177 new road (OSM ref S 95)"
+   },
+   {
+    "lat": 51.15998,
+    "lon": 13.97416,
+    "label": "S 177 roundabout near Leppersdorf"
+   },
+   {
+    "lat": 51.159187,
+    "lon": 13.974436,
+    "label": "Pulsnitzer Straße"
+   },
+   {
+    "lat": 51.15749,
+    "lon": 13.97211,
+    "label": "Pulsnitzer Straße / old S 95 over the A 4 (unnamed in OSM)"
+   },
+   {
+    "lat": 51.15627,
+    "lon": 13.97003,
+    "label": "Pulsnitzer Straße"
+   },
+   {
+    "lat": 51.156177,
+    "lon": 13.969867,
+    "label": "End: Pulsnitzer Straße at An den Breiten (Sachsenmilch)"
+   }
+  ],
+  "roads": [
+   "Pulsnitzer Straße",
+   "S 177"
+  ],
+  "sources": [
+   "https://www.l-iz.de/melder/verkehrsmelder/2022/11/freie-fahrt-auf-der-s-177-zwischen-radeberg-und-a-4-483051",
+   "https://nominatim.openstreetmap.org/search?format=jsonv2&q=An den Breiten, Leppersdorf&polygon_geojson=1",
+   "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=51.1600&lon=13.9745&zoom=17",
+   "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=51.1575&lon=13.9721&zoom=17"
+  ],
+  "note": "The Saxon ministry release (Nov 2022) says the new S 177 runs from Radeberg to the new A 4 AS Pulsnitz and on to a new roundabout near Leppersdorf; OSM still tags this new road S 95. From that roundabout (51.1600,13.9745) Pulsnitzer Straße (its middle piece over the A 4 is the unnamed old S 95 in OSM) leads south-west to An den Breiten at 51.15618,13.96987, ~1.6 km in all. Fairly sure; the OSM S 95 = S 177 identification is my reading of the release."
+ },
+ {
   "id": "2026-I-345/t17/r54/s1",
   "points": [
    {
@@ -22638,6 +23465,39 @@
    "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=51.4381&lon=12.1336&zoom=17"
   ],
   "note": "The row means Gröbers (Kabelsketal), not Halle: L 169 is Delitzscher Straße from AS Gröbers west into Gröbers, and Südstraße branches off it into Gewerbegebiet Schwoitsch, where Industriestraße begins at Südstraße. The text gives no house number, so ending where Industriestraße begins is my own inference."
+ },
+ {
+  "id": "2026-I-345/t19/r1/s1",
+  "points": [
+   {
+    "lat": 54.772833,
+    "lon": 9.348327,
+    "label": "Start: A 7 AS Flensburg-Harrislee, start of B 199"
+   },
+   {
+    "lat": 54.775202,
+    "lon": 9.362109,
+    "label": "B 199"
+   },
+   {
+    "lat": 54.77778,
+    "lon": 9.373787,
+    "label": "B 199"
+   },
+   {
+    "lat": 54.77793,
+    "lon": 9.377643,
+    "label": "End: B 199 junction Flensburg-Gewerbegebiet West (Ochsenweg)"
+   }
+  ],
+  "roads": [
+   "B 199"
+  ],
+  "sources": [
+   "https://de.wikipedia.org/wiki/Bundesstra%C3%9Fe_199",
+   "https://www.openstreetmap.org/#map=15/54.7760/9.3700"
+  ],
+  "note": "Wikipedia's B 199 junction list gives, after A 7 Handewitt, the junction 'K 19 Flensburg-Gewerbegebiet West' and then Flensburg-Friedenshügel. In OSM the only B 199 junction between the A 7 and Friedenshügel is the grade-separated Ochsenweg junction (OSM ref K 27, junction nodes at 54.77793,9.37764 and 54.77804,9.37992), so the section ends there after about 2.1 km of B 199. High confidence."
  },
  {
   "id": "2026-I-345/t19/r12/s1",
@@ -24097,6 +24957,138 @@
   "note": "Land border found by Nominatim reverse geocoding along B 469 (Hesse -> Bavaria between two points 70 m apart, north of the A 3). B 469 then runs ~30 km south; the southern Trennfurt connection is the B 469 junction just south of the Trennfurt village sign (OSM n529821218) at 49.778,9.165 (exit node n74023451), the northern one being at 49.794-49.800. High confidence."
  },
  {
+  "id": "2026-I-345/t2/r11/s1",
+  "points": [
+   {
+    "lat": 48.797556,
+    "lon": 9.210521,
+    "label": "Start: B 10/Neckartalstraße at Leuzetunnel, where B 14 joins"
+   },
+   {
+    "lat": 48.794466,
+    "lon": 9.215668,
+    "label": "B 10/B 14 Uferstraße"
+   },
+   {
+    "lat": 48.785761,
+    "lon": 9.228639,
+    "label": "B 14 leaves B 10"
+   },
+   {
+    "lat": 48.789256,
+    "lon": 9.238895,
+    "label": "B 14"
+   },
+   {
+    "lat": 48.798767,
+    "lon": 9.263311,
+    "label": "B 14 before Kappelbergtunnel"
+   },
+   {
+    "lat": 48.800696,
+    "lon": 9.279793,
+    "label": "B 14 Kappelbergtunnel"
+   },
+   {
+    "lat": 48.815194,
+    "lon": 9.303295,
+    "label": "B 14"
+   },
+   {
+    "lat": 48.827236,
+    "lon": 9.333423,
+    "label": "B 14"
+   },
+   {
+    "lat": 48.85053,
+    "lon": 9.348955,
+    "label": "B 14"
+   },
+   {
+    "lat": 48.870448,
+    "lon": 9.375592,
+    "label": "B 14"
+   },
+   {
+    "lat": 48.887826,
+    "lon": 9.401103,
+    "label": "B 14"
+   },
+   {
+    "lat": 48.901179,
+    "lon": 9.419571,
+    "label": "End: B 14 AS Nellmersbach"
+   }
+  ],
+  "roads": [
+   "B 10",
+   "B 14"
+  ],
+  "sources": [
+   "https://nominatim.openstreetmap.org/reverse?lat=48.7992&lon=9.2096&zoom=17&format=jsonv2",
+   "https://nominatim.openstreetmap.org/reverse?lat=48.7976&lon=9.2105&zoom=17&format=jsonv2"
+  ],
+  "note": "B 10 is named Neckartalstraße from 48.799,9.2096 northwards; B 14 joins B 10 at the Leuzetunnel (48.7976,9.2105) just south of it, runs with B 10 along Uferstraße and leaves it at 48.7858,9.2286 towards the Kappelbergtunnel. The start is moved ~0.7 km back to that B 10/Neckartalstraße junction; the rest is the old (right) B 14 line."
+ },
+ {
+  "id": "2026-I-345/t2/r12/s1",
+  "points": [
+   {
+    "lat": 48.889066,
+    "lon": 12.07757,
+    "label": "Start: B 15n at AD Saalhaupt (A 93)"
+   },
+   {
+    "lat": 48.858988,
+    "lon": 12.102888,
+    "label": "B 15n (OSM ref B 15)"
+   },
+   {
+    "lat": 48.828106,
+    "lon": 12.126199,
+    "label": "B 15n"
+   },
+   {
+    "lat": 48.797322,
+    "lon": 12.146865,
+    "label": "B 15n"
+   },
+   {
+    "lat": 48.764746,
+    "lon": 12.132906,
+    "label": "B 15n"
+   },
+   {
+    "lat": 48.734906,
+    "lon": 12.157346,
+    "label": "B 15n"
+   },
+   {
+    "lat": 48.701911,
+    "lon": 12.178259,
+    "label": "B 15n"
+   },
+   {
+    "lat": 48.684668,
+    "lon": 12.186131,
+    "label": "B 15n Dörnbachtalbrücke"
+   },
+   {
+    "lat": 48.670925,
+    "lon": 12.191043,
+    "label": "End: B 15n at AS Ergoldsbach (LA 9)"
+   }
+  ],
+  "roads": [
+   "B 15n"
+  ],
+  "sources": [
+   "https://nominatim.openstreetmap.org/reverse?lat=48.6708&lon=12.1910&zoom=17&format=jsonv2",
+   "https://nominatim.openstreetmap.org/reverse?lat=48.8890&lon=12.0776&zoom=17&format=jsonv2"
+  ],
+  "note": "The four-lane B 15n from the A 93 (AD Saalhaupt) to the LA 9 interchange at Ergoldsbach (ramps signed Ergoldsbach/Hohenthann) is mostly tagged ref 'B 15' in OSM, only short pieces 'B 15n' — which is why the old check failed. Points follow the trunk (~29 km) every ~4 km, listed north to south. Sure."
+ },
+ {
   "id": "2026-I-345/t2/r13/s1",
   "points": [
    {
@@ -24699,6 +25691,57 @@
   ]
  },
  {
+  "id": "2026-I-345/t2/r28/s2",
+  "points": [
+   {
+    "lat": 50.032693,
+    "lon": 8.482645,
+    "label": "Start: B 43 roundabout Mönchhofgelände at Mönchhofallee"
+   },
+   {
+    "lat": 50.029829,
+    "lon": 8.479414,
+    "label": "B 43 SW-bound carriageway"
+   },
+   {
+    "lat": 50.027487,
+    "lon": 8.477125,
+    "label": "B 43 SW-bound carriageway at AS Raunheim (A 3)"
+   },
+   {
+    "lat": 50.025743,
+    "lon": 8.475136,
+    "label": "B 43 SW-bound carriageway"
+   },
+   {
+    "lat": 50.022839,
+    "lon": 8.471627,
+    "label": "B 43 SW-bound carriageway"
+   },
+   {
+    "lat": 50.022305,
+    "lon": 8.470729,
+    "label": "B 43"
+   },
+   {
+    "lat": 50.02041,
+    "lon": 8.46586,
+    "label": "End: B 43 at Abzweig Kelsterbacher Straße"
+   }
+  ],
+  "roads": [
+   "B 43"
+  ],
+  "sources": [
+   "https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=de&polygon_geojson=1&q=B%2043%2C%20Raunheim",
+   "https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=de&polygon_geojson=1&q=M%C3%B6nchhofallee%2C%20Raunheim",
+   "https://nominatim.openstreetmap.org/reverse?format=jsonv2&namedetails=1&extratags=1&polygon_geojson=1&zoom=17&lat=50.02829&lon=8.47757",
+   "https://nominatim.openstreetmap.org/reverse?format=jsonv2&namedetails=1&extratags=1&polygon_geojson=1&zoom=17&lat=50.02443&lon=8.472",
+   "https://www.openstreetmap.org/#map=15/50.0265/8.4750"
+  ],
+  "note": "B 43 is a dual carriageway here. All middle points are on the SW-bound carriageway (OSM ways 1508068483 and 149532800, both one-way SW), so the line runs through the A 3 Raunheim junction on the B 43 itself rather than its ramps. It goes from the Mönchhof roundabout at Mönchhofallee to the Kelsterbacher Straße junction (end kept from the old line). Sure of the route; the last ~400 m to the Kelsterbacher Straße ramp is as before."
+ },
+ {
   "id": "2026-I-345/t2/r41/s1",
   "points": [
    {
@@ -24762,6 +25805,70 @@
    "https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&lat=50.31338&lon=11.13642"
   ],
   "note": "B 4 crosses the Bavaria/Thuringia border between 50.3133,11.1278 (Neustadt b. Coburg, BY) and 50.3134,11.1364 (Föritztal, TH); the start is put between them (±400 m). B 4 runs NE to the B 89 junction at about 50.327,11.165, B 89 north to Unterlind, west on An der Müß, and An der Lehmgrube to No. 11 (Schumacher Packaging, OSM way 130457867; house node 6299700362). Fairly sure of the course; the border point is approximate."
+ },
+ {
+  "id": "2026-I-345/t2/r46/s1",
+  "points": [
+   {
+    "lat": 53.559227,
+    "lon": 13.266652,
+    "label": "Start: end of L 35 Demminer Straße at Friedrich-Engels-Ring / Woldegker Straße"
+   },
+   {
+    "lat": 53.558299,
+    "lon": 13.272306,
+    "label": "Woldegker Straße (B 104, with B 96)"
+   },
+   {
+    "lat": 53.55755,
+    "lon": 13.283086,
+    "label": "B 96 bypass junction at Woldegker Straße"
+   },
+   {
+    "lat": 53.544524,
+    "lon": 13.274012,
+    "label": "B 96 Ortsumgehung"
+   },
+   {
+    "lat": 53.524344,
+    "lon": 13.261345,
+    "label": "B 96 Neustrelitzer Straße"
+   },
+   {
+    "lat": 53.463297,
+    "lon": 13.200857,
+    "label": "B 96"
+   },
+   {
+    "lat": 53.408364,
+    "lon": 13.120812,
+    "label": "B 96"
+   },
+   {
+    "lat": 53.351157,
+    "lon": 13.098742,
+    "label": "B 96"
+   },
+   {
+    "lat": 53.283922,
+    "lon": 13.110484,
+    "label": "B 96"
+   },
+   {
+    "lat": 53.239601,
+    "lon": 13.111689,
+    "label": "End: B 96 at LG Mecklenburg-Vorpommern/Brandenburg"
+   }
+  ],
+  "roads": [
+   "B 96",
+   "Woldegker Straße"
+  ],
+  "sources": [
+   "https://de.wikipedia.org/wiki/Bundesstraße_96",
+   "https://de.wikipedia.org/wiki/Friedland_(Mecklenburg)"
+  ],
+  "note": "The L 35 is the down-graded old B 96 to Greifswald and ends at the Friedrich-Engels-Ring where Woldegker Straße leaves; Wikipedia says that east of Neubrandenburg the B 96 runs together with the B 104, so the section starts at the L 35 end and follows Woldegker Straße ~1.1 km east to the B 96 bypass, then the B 96 (as drawn before) to the Brandenburg border. The Woldegker Straße link is my inference from Wikipedia and the regulation's own L 35 row; fairly sure."
  },
  {
   "id": "2026-I-345/t2/r47/s1",
@@ -29951,6 +31058,51 @@
   "note": "The current line is essentially right. B 465 ends at the A 96 junction, and the road 'Richtung Leutkirch' is Wurzacher Straße, which is L 308 (Regierungspräsidium Tübingen calls it 'L 308 Wurzacher Straße'). Auf der Heid branches off it. Confident."
  },
  {
+  "id": "2026-I-345/t3/r219/s1",
+  "points": [
+   {
+    "lat": 48.83865,
+    "lon": 8.255728,
+    "label": "Start: Mercedesstraße (Mercedes-Benz plant, Kuppenheim) at L 67"
+   },
+   {
+    "lat": 48.847332,
+    "lon": 8.260615,
+    "label": "L 67"
+   },
+   {
+    "lat": 48.853289,
+    "lon": 8.267457,
+    "label": "L 67 to B 462"
+   },
+   {
+    "lat": 48.859073,
+    "lon": 8.258234,
+    "label": "B 462 toward Rastatt"
+   },
+   {
+    "lat": 48.862548,
+    "lon": 8.24563,
+    "label": "B 462"
+   },
+   {
+    "lat": 48.862944,
+    "lon": 8.244367,
+    "label": "End: B 462 at A 5 AS 49 Rastatt-Nord"
+   }
+  ],
+  "roads": [
+   "B 462",
+   "L 67",
+   "Mercedesstraße"
+  ],
+  "sources": [
+   "https://nominatim.openstreetmap.org/search?q=Mercedesstraße+1,+Kuppenheim&polygon_geojson=1&format=jsonv2",
+   "https://nominatim.openstreetmap.org/search?q=Mercedesstraße,+Kuppenheim&polygon_geojson=1&format=jsonv2"
+  ],
+  "note": "Mercedesstraße 1 is the Mercedes-Benz Gaggenau plant's Kuppenheim site (Presswerk 1, way 192507373); its internal Mercedesstraße meets L 67 at 48.83865,8.25573, the start. L 67 runs north to B 462, which leads west to the A 5 ramps signed Rastatt-Nord. Sure."
+ },
+ {
   "id": "2026-I-345/t3/r222/s1",
   "points": [
    {
@@ -30179,6 +31331,80 @@
    "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=49.522100&lon=8.557200&zoom=8"
   ],
   "note": "Nominatim puts Chemnitzer Straße 11 at 49.5118,8.5531. Magdeburger Straße (K 9751) runs north to the B 38 junction, and B 38 runs north-east. Reverse geocoding gives Mannheim at 49.52108,8.55383, where B 38 becomes A 659, and Kreis Bergstraße (Hessen) at 49.5221,8.5572. So the border is within about 270 m of the end. Confident."
+ },
+ {
+  "id": "2026-I-345/t3/r226/s1",
+  "points": [
+   {
+    "lat": 48.959191,
+    "lon": 9.21884,
+    "label": "Start: L 1125 at A 81 AS 14 Pleidelsheim"
+   },
+   {
+    "lat": 48.95884,
+    "lon": 9.223256,
+    "label": "L 1125 towards Murr"
+   },
+   {
+    "lat": 48.95823,
+    "lon": 9.23097,
+    "label": "L 1125"
+   },
+   {
+    "lat": 48.95684,
+    "lon": 9.244082,
+    "label": "L 1125 at Robert-Bosch-Straße"
+   },
+   {
+    "lat": 48.956447,
+    "lon": 9.244424,
+    "label": "Robert-Bosch-Straße (right turn)"
+   },
+   {
+    "lat": 48.955487,
+    "lon": 9.244514,
+    "label": "Robert-Bosch-Straße"
+   },
+   {
+    "lat": 48.954433,
+    "lon": 9.244773,
+    "label": "Robert-Bosch-Straße"
+   },
+   {
+    "lat": 48.954588,
+    "lon": 9.245517,
+    "label": "Carl-Benz-Straße (left turn)"
+   },
+   {
+    "lat": 48.954728,
+    "lon": 9.246104,
+    "label": "Carl-Benz-Straße"
+   },
+   {
+    "lat": 48.954859,
+    "lon": 9.24674,
+    "label": "Ferdinand-Porsche-Straße (left turn)"
+   },
+   {
+    "lat": 48.95539,
+    "lon": 9.246809,
+    "label": "End: Ferdinand-Porsche-Straße in front of No. 6 (HTL Logistik)"
+   }
+  ],
+  "roads": [
+   "Carl-Benz-Straße",
+   "Ferdinand-Porsche-Straße",
+   "L 1125",
+   "Robert-Bosch-Straße"
+  ],
+  "sources": [
+   "https://nominatim.openstreetmap.org/reverse?format=jsonv2&namedetails=1&polygon_geojson=1&zoom=17&lat=48.9595&lon=9.2195",
+   "https://nominatim.openstreetmap.org/reverse?format=jsonv2&namedetails=1&polygon_geojson=1&zoom=17&lat=48.95655&lon=9.24438",
+   "https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=de&polygon_geojson=1&q=Carl-Benz-Stra%C3%9Fe%2C%2071711%20Murr",
+   "https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=de&polygon_geojson=1&q=Ferdinand-Porsche-Stra%C3%9Fe%206%2C%2071711%20Murr",
+   "https://www.openstreetmap.org/#map=17/48.9555/9.2465"
+  ],
+  "note": "From A 81 exit 14 Pleidelsheim the L 1125 runs east to Industriegebiet Murr (~2.5 km). Then right into Robert-Bosch-Straße, left into Carl-Benz-Straße, left into Ferdinand-Porsche-Straße to No. 6 (HTL Logistik), exactly the turn order the text gives. OSM puts no street names on L 1125. That the text's 'Marbacher Straße'/'Bietigheimer Straße' are local names for this L 1125 is my inference. OSM's Bietigheimer Straße (K 1609) is the road going north from the Murr roundabout, which does not lead to the estate."
  },
  {
   "id": "2026-I-345/t3/r232/s1",
@@ -33007,6 +34233,76 @@
    "https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=de&q=Boschstraße 7, 63843 Niedernberg"
   ],
   "note": "St 2313 Großostheimer Straße runs east from the B 469 junction to the roundabout with MIL 38, then north on MIL 38 to Boschstraße. Boschstraße runs north-east and ends on Nordring at 49.91714,9.12813. No. 7 (Nominatim building at 49.91770,9.12736) is at that east end, so the end point is on Boschstraße just before Nordring. Sure."
+ },
+ {
+  "id": "2026-I-345/t4/r116/s1",
+  "points": [
+   {
+    "lat": 49.311466,
+    "lon": 12.153634,
+    "label": "Start: A 93 AS Schwandorf-Mitte, ramp to B 85"
+   },
+   {
+    "lat": 49.309814,
+    "lon": 12.168833,
+    "label": "B 85"
+   },
+   {
+    "lat": 49.301745,
+    "lon": 12.177289,
+    "label": "B 85 exit onto Industriestraße"
+   },
+   {
+    "lat": 49.309849,
+    "lon": 12.179595,
+    "label": "Industriestraße"
+   },
+   {
+    "lat": 49.321654,
+    "lon": 12.204173,
+    "label": "Industriestraße"
+   },
+   {
+    "lat": 49.325199,
+    "lon": 12.218083,
+    "label": "Roundabout Industriestraße / Altenschwander Straße / Oskar-von-Miller-Straße"
+   },
+   {
+    "lat": 49.321264,
+    "lon": 12.22102,
+    "label": "Altenschwander Straße (unnamed tertiary in OSM)"
+   },
+   {
+    "lat": 49.31595,
+    "lon": 12.228295,
+    "label": "Altenschwander Straße / Oskar-von-Miller-Straße (south junction)"
+   },
+   {
+    "lat": 49.317531,
+    "lon": 12.230204,
+    "label": "Oskar-von-Miller-Straße"
+   },
+   {
+    "lat": 49.318958,
+    "lon": 12.23161,
+    "label": "End: Oskar-von-Miller-Straße 9 (road point)"
+   }
+  ],
+  "roads": [
+   "A 93",
+   "Altenschwander Straße",
+   "B 85",
+   "Industriestraße",
+   "Oskar-von-Miller-Straße"
+  ],
+  "sources": [
+   "https://onlinestreet.de/strassen/Oskar-Von-Miller-Stra%C3%9Fe.Wackersdorf.1050852.html",
+   "https://www.google.com/maps/search/Oskar-von-Miller-Stra%C3%9Fe+9,+92442+Wackersdorf",
+   "https://www.bing.com/maps?q=Oskar-von-Miller-Stra%C3%9Fe+9%2C+92442+Wackersdorf",
+   "https://nominatim.openstreetmap.org/search?format=jsonv2&q=Oskar-von-Miller-Straße 21, 92442 Wackersdorf",
+   "https://nominatim.openstreetmap.org/lookup?format=jsonv2&polygon_geojson=1&osm_ids=W268231828,W425404159,W306807534"
+  ],
+  "note": "The unnamed tertiary road leaving the Industriestraße roundabout southwards is Altenschwander Straße (a post box there is named 'Altenschwander Str./Industriestr.', onlinestreet.de); Oskar-von-Miller-Straße (OSM ways 268231828/306807534) loops east of it and meets it again at its south end (49.31595,12.228295), which fits the text's order. No. 9 is not in OSM; Google Maps (49.318557,12.231162, marked not precise) and Bing (49.318861,12.234169) both place it at the south-east part next to BMW no. 21, so the end is taken on the road at 49.318958,12.231610 – end position medium confidence, route high."
  },
  {
   "id": "2026-I-345/t4/r117/s1",
@@ -36470,6 +37766,80 @@
   "note": "The exit called AS Erding is on the A 92, not the A 9; from its ramps the road north to Gaden is tagged St 2580 in OSM, and Oberfeld (a 50 m service road) leaves it at 48.4015,11.8617. ED 19 (Eittinger Straße) only starts 0.4 km further north-east, past Oberfeld, so the line uses St 2580 (about 0.6 km). Sure about the ends; the ED 19 label does not match OSM."
  },
  {
+  "id": "2026-I-345/t4/r264/s1",
+  "points": [
+   {
+    "lat": 48.050723,
+    "lon": 10.841349,
+    "label": "Start: A 96 AS Landsberg am Lech-West (exit ramp)"
+   },
+   {
+    "lat": 48.048742,
+    "lon": 10.83978,
+    "label": "AS Landsberg-West junction road (B 17 stub)"
+   },
+   {
+    "lat": 48.047454,
+    "lon": 10.840732,
+    "label": "Buchloer Straße"
+   },
+   {
+    "lat": 48.050075,
+    "lon": 10.841305,
+    "label": "Buchloer Straße (LL 9)"
+   },
+   {
+    "lat": 48.051162,
+    "lon": 10.838449,
+    "label": "LL 9 Buchloer Straße / Stadtwaldstraße"
+   },
+   {
+    "lat": 48.052768,
+    "lon": 10.842093,
+    "label": "Stadtwaldstraße"
+   },
+   {
+    "lat": 48.056073,
+    "lon": 10.845049,
+    "label": "Stadtwaldstraße"
+   },
+   {
+    "lat": 48.05998,
+    "lon": 10.84601,
+    "label": "Stadtwaldstraße at roundabout with Siegfried-Meister-Straße"
+   },
+   {
+    "lat": 48.06179,
+    "lon": 10.84095,
+    "label": "Siegfried-Meister-Straße (old name Iglinger Straße)"
+   },
+   {
+    "lat": 48.06154,
+    "lon": 10.83675,
+    "label": "Siegfried-Meister-Straße (old name Iglinger Straße)"
+   },
+   {
+    "lat": 48.06122,
+    "lon": 10.83179,
+    "label": "End: junction with Franz-Kollmann-Straße"
+   }
+  ],
+  "roads": [
+   "A 96",
+   "Buchloer Straße",
+   "LL 9",
+   "Siegfried-Meister-Straße",
+   "Stadtwaldstraße"
+  ],
+  "sources": [
+   "https://nominatim.openstreetmap.org/lookup?format=jsonv2&namedetails=1&osm_ids=W76809617,W623348339",
+   "https://nominatim.openstreetmap.org/search?format=jsonv2&q=Stadtwaldstraße, Landsberg am Lech",
+   "https://nominatim.openstreetmap.org/lookup?format=jsonv2&polygon_geojson=1&osm_ids=W707901394,W707901392",
+   "https://www.openstreetmap.org/#map=16/48.0630/10.8380"
+  ],
+  "note": "Solved: 'Stadtwaldhof Straße' is the Stadtwaldstraße (it leads towards the hamlet Stadtwaldhof), and 'Iglinger Straße' is the old name of today's Siegfried-Meister-Straße (OSM old_name=Iglinger Straße), the road from the Stadtwaldstraße roundabout west to Franz-Kollmann-Straße. The route leaves the A 96 over the short B 17 stub of the junction onto Buchloer Straße/LL 9, then Stadtwaldstraße and Siegfried-Meister-Straße to where Franz-Kollmann-Straße begins (48.06122,10.83179). High confidence."
+ },
+ {
   "id": "2026-I-345/t4/r265/s1",
   "points": [
    {
@@ -39762,6 +41132,92 @@
    "https://www.google.com/maps/place/Mercedes+Benz+Werk+Tor+8/@53.0653724,8.9130793,17z"
   ],
   "note": "OSM spells the street \"Oyterdamm\" (L 168), which meets the A 27 Sebaldsbrück ramps at 53.058,8.969; from there west (towards the city centre) a few hundred metres of Oyterdamm, Osterholzer Heerstraße to the plant, north on Hermann-Koenen-Straße to Tor 8, which Google Maps places at 53.0654,8.9131 just west of the street. Sure."
+ },
+ {
+  "id": "2026-I-345/t7/r8/s1",
+  "points": [
+   {
+    "lat": 53.03343,
+    "lon": 8.898209,
+    "label": "Start: Bordeaux-Straße / Europaallee"
+   },
+   {
+    "lat": 53.034245,
+    "lon": 8.891965,
+    "label": "Europaallee"
+   },
+   {
+    "lat": 53.034604,
+    "lon": 8.886309,
+    "label": "Europaallee"
+   },
+   {
+    "lat": 53.036859,
+    "lon": 8.884758,
+    "label": "Walther-Jacobs-Straße"
+   },
+   {
+    "lat": 53.037627,
+    "lon": 8.884559,
+    "label": "Walther-Jacobs-Straße north end"
+   },
+   {
+    "lat": 53.057092,
+    "lon": 8.87814,
+    "label": "Allerkai"
+   },
+   {
+    "lat": 53.057318,
+    "lon": 8.879753,
+    "label": "Allerkai"
+   },
+   {
+    "lat": 53.057041,
+    "lon": 8.880394,
+    "label": "Zum Allerhafen"
+   },
+   {
+    "lat": 53.056926,
+    "lon": 8.881574,
+    "label": "Zum Allerhafen"
+   },
+   {
+    "lat": 53.058273,
+    "lon": 8.888525,
+    "label": "Hemelinger Tunnel"
+   },
+   {
+    "lat": 53.059469,
+    "lon": 8.902369,
+    "label": "Sebaldsbrücker Heerstraße"
+   },
+   {
+    "lat": 53.059517,
+    "lon": 8.909731,
+    "label": "Sebaldsbrücker Heerstraße"
+   },
+   {
+    "lat": 53.059804,
+    "lon": 8.914214,
+    "label": "End: Hermann-Koenen-Straße, Mercedes-Benz Tor 8"
+   }
+  ],
+  "roads": [
+   "Allerkai",
+   "Bordeaux-Straße",
+   "Europaallee",
+   "Hemelinger Tunnel",
+   "Hermann-Koenen-Straße",
+   "Sebaldsbrücker Heerstraße",
+   "Walther-Jacobs-Straße",
+   "Zum Allerhafen"
+  ],
+  "sources": [
+   "https://nominatim.openstreetmap.org/search?q=Allerkai,+Bremen&polygon_geojson=1&format=jsonv2",
+   "https://nominatim.openstreetmap.org/search?q=Zum+Allerhafen,+Bremen&polygon_geojson=1&format=jsonv2",
+   "https://nominatim.openstreetmap.org/search?q=Walther-Jacobs-Straße,+Bremen&polygon_geojson=1&format=jsonv2"
+  ],
+  "note": "Allerkai in OSM is only the ~130 m link (ways 27655203, 217602499/500) between Hemelinger Hafendamm and Zum Allerhafen; points now force the line over it instead of the Autobahnzubringer. Between the north end of Walther-Jacobs-Straße and Allerkai the only link is Hemelinger Hafendamm (not named in the text, left to the router). End kept where the old line ended (judged right); Tor 8 itself is not mapped."
  },
  {
   "id": "2026-I-345/t7/r9/s1",
