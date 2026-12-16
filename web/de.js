@@ -81,9 +81,11 @@ function reviewText(r) {
 
 function de(s) {
   if (!s) return s;
-  const m = s.match(/^endpoint not found: "(.+)" \((.*)\)$/);
+  const m = s.match(/^endpoint not found: "([^"]+)" \(((?:[^()]|\([^()]*\))*)\)$/);
   if (m) return `Ende nicht gefunden: „${m[1]}“ (${de(m[2])})`;
   const one = (x) => {
+    const em = x.match(/^endpoint not found: "([^"]+)" \(((?:[^()]|\([^()]*\))*)\)$/);
+    if (em) return `Ende nicht gefunden: „${em[1]}“ (${de(em[2])})`;
     for (const [re, t] of DE_NOTES) if (re.test(x)) return dec(x.replace(re, t)).replace(/\b[a-z]+(?:_[a-z]+)+\b|\bother\b|\bgap\b/g, (m) => PROBLEM[m] || m);
     return null;
   };
