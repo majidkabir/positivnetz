@@ -10,6 +10,7 @@ A JSON file with items. Each item:
 - `line_parts`: how many pieces the line has. More than 1 means it has gaps.
 - `runs`: the roads under the drawn line from start to end. Each run is `from_km`–`to_km` and the OSM road there (ref and/or name). `(Rampe)` and `(ohne Namen, motorway_link)` are ramps. `(ohne Namen, service)` and similar are unnamed roads. Bridge names like "A 1 Talbrücke X" are the same road.
 - `km_not_on_any_road`: drawn length more than 40 m from any OSM road.
+- `km_doubled_back`: how far the line runs back over itself (along a street and back the same way). The `runs` list does not show this. That stretch is drawn twice, so it is a stub, not part of a through route.
 - `start` / `end`: the line's end points, with the nearest village or suburb (`place`), the nearest town (`town`) and all roads within 60 m.
 - `names_in_osm`: streets and road numbers from the text, with how far the nearest OSM road of that name is from the drawn line (`nearest_m`) and near which place. 0–30 m means the line touches or follows it. Hundreds of metres or more means the line does not reach that street.
 - `names_not_in_osm_nearby`: names from the text with no OSM road of that name within 30 km. They may be missing from OSM, spelled differently, or be a company or area name rather than a street.
@@ -17,7 +18,7 @@ A JSON file with items. Each item:
 
 ## Verdict for each item
 - `correct`: the line runs on the roads the text names, in the order it names them, from where the text says it starts to where it says it ends (each end within about 300 m), with only short connecting pieces on other roads (ramps, roundabouts, junction links, a few hundred metres).
-- `partly`: mostly right, but one end is clearly in the wrong place, or the text says the line should reach a named road or place and it doesn't (it stops early), or more than about a fifth of the length is on roads the text does not name.
+- `partly`: mostly right, but one end is clearly in the wrong place, or `km_doubled_back` is 0.1 or more and the text does not name a dead-end spur there (tag `other`, say where), or the text says the line should reach a named road or place and it doesn't (it stops early), or more than about a fifth of the length is on roads the text does not name.
 - `wrong`: the line is mostly on other roads or in another place, or it misses most of the named roads.
 - `unclear`: the evidence cannot decide. For example, the street names are not in OSM and nothing else in the text can be checked. Say exactly what would decide it (a place or street to look up).
 

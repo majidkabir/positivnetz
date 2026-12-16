@@ -1,6 +1,7 @@
 package local
 
 import (
+	"fmt"
 	"strings"
 	"testing"
 
@@ -663,5 +664,41 @@ w3 Thighway=secondary Nn2,n5,n6,n3
 	res := ix.PlaceOverride(o)
 	if res.Status != "approx" || len(res.Lines) != 2 || res.KM > 1.5 || !strings.Contains(res.Reason, "left a gap") {
 		t.Errorf("got %s %v km, %d lines, %q", res.Status, res.KM, len(res.Lines), res.Reason)
+	}
+}
+
+func TestTrimSpikes(t *testing.T) {
+	got := trimSpikes([]int64{1, 2, 3, 4, 3, 2, 5, 6})
+	want := []int64{1, 2, 5, 6}
+	if fmt.Sprint(got) != fmt.Sprint(want) {
+		t.Errorf("got %v want %v", got, want)
+	}
+	// a line that ends at the tip keeps it
+	if got := trimSpikes([]int64{1, 2, 3}); len(got) != 3 {
+		t.Errorf("trimmed a plain path: %v", got)
+	}
+}
+
+func TestPlaceOverridePastTheTurn(t *testing.T) {
+	// Leipziger Straße runs south; the line turns east into Planstraße at n2.
+	// A research point on Leipziger Straße 400 m past the turn must not
+	// leave a stub along Leipziger Straße and back.
+	const opl = `n1 x12.5000 y51.1400
+n2 x12.5000 y51.1350
+n3 x12.5000 y51.1314
+n4 x12.5050 y51.1350
+w1 Thighway=primary,name=Leipziger%20%Straße Nn1,n2,n3
+w2 Thighway=residential,name=Planstraße Nn2,n4
+`
+	d, err := osm.Read(strings.NewReader(opl))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ix := NewIndex(d)
+	o := Override{ID: "x", Roads: []string{"Leipziger Straße", "Planstraße"},
+		Points: []Waypoint{{51.14, 12.5, "start"}, {51.1314, 12.5, "past the turn"}, {51.135, 12.505, "end"}}}
+	res := ix.PlaceOverride(o)
+	if res.KM < 0.8 || res.KM > 0.95 {
+		t.Errorf("got %v km %q, want about 0.9 (no stub)", res.KM, res.Reason)
 	}
 }

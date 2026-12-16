@@ -48,9 +48,12 @@ type Item struct {
 	Parts int     `json:"line_parts"`
 	// Pieces counts the parts that do not touch each other (an end within
 	// 30 m of another part): a whole street that branches is one piece.
-	Pieces   int      `json:"separate_pieces"`
-	Runs     []Run    `json:"runs"`
-	OffKM    float64  `json:"km_not_on_any_road,omitempty"`
+	Pieces int     `json:"separate_pieces"`
+	Runs   []Run   `json:"runs"`
+	OffKM  float64 `json:"km_not_on_any_road,omitempty"`
+	// BackKM is how far the line runs back over itself (out along a street
+	// and back the same way): drawn twice, so not a stretch of the section.
+	BackKM   float64  `json:"km_doubled_back,omitempty"`
 	Start    End      `json:"start"`
 	End      End      `json:"end"`
 	Named    []Named  `json:"names_in_osm,omitempty"`
@@ -285,7 +288,7 @@ func candidates(texts []string) []string {
 // Describe builds the evidence for one drawn section. lines are GeoJSON
 // (lon, lat); texts are the regulation's wording (row and first cell).
 func (ix *Index) Describe(id, road, text string, km float64, lines [][][2]float64) Item {
-	it := Item{ID: id, Road: road, Text: text, KM: km, Parts: len(lines), Pieces: pieces(lines)}
+	it := Item{ID: id, Road: road, Text: text, KM: km, Parts: len(lines), Pieces: pieces(lines), BackKM: doubledBack(lines)}
 	pts, kms, total := sample(lines)
 	if len(pts) == 0 {
 		return it
@@ -403,3 +406,62 @@ func pieces(lines [][][2]float64) int {
 }
 
 func round(km float64) float64 { return math.Round(km/100) / 10 }
+
+// doubledBack measures, in km, how much of each line part runs back over
+// itself: points every 20 m that lie within 12 m of a point of the same
+// part more than 120 m further along. Both legs count, so the sum is halved.
+func doubledBack(lines [][][2]float64) float64 {
+	const step, near, apart = 20.0, 12.0, 120.0
+	hits := 0
+	for _, l := range lines {
+		var pts [][2]float64 // lat, lon
+		var along []float64
+		at := 0.0
+		for i := range l {
+			p := [2]float64{l[i][1], l[i][0]}
+			if i == 0 {
+				pts, along = append(pts, p), append(along, 0)
+				continue
+			}
+			q := [2]float64{l[i-1][1], l[i-1][0]}
+			d := dist(q, p)
+			for n := 1; float64(n)*step < d; n++ {
+				f := float64(n) * step / d
+				pts = append(pts, [2]float64{q[0] + f*(p[0]-q[0]), q[1] + f*(p[1]-q[1])})
+				along = append(along, at+float64(n)*step)
+			}
+			at += d
+			pts, along = append(pts, p), append(along, at)
+		}
+		if at < apart {
+			continue
+		}
+		type cell struct{ a, b int }
+		key := func(p [2]float64) cell {
+			return cell{int(math.Floor(p[0] * 111320 / near)), int(math.Floor(p[1] * 111320 * math.Cos(p[0]*math.Pi/180) / near))}
+		}
+		grid := map[cell][]int{}
+		for i, p := range pts {
+			k := key(p)
+			grid[k] = append(grid[k], i)
+		}
+		for i, p := range pts {
+			k := key(p)
+			found := false
+			for da := -1; da <= 1 && !found; da++ {
+				for db := -1; db <= 1 && !found; db++ {
+					for _, j := range grid[cell{k.a + da, k.b + db}] {
+						if math.Abs(along[j]-along[i]) > apart && dist(p, pts[j]) < near {
+							found = true
+							break
+						}
+					}
+				}
+			}
+			if found {
+				hits++
+			}
+		}
+	}
+	return math.Round(float64(hits)*step/2/100) / 10
+}

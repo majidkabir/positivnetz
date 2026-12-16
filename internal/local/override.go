@@ -220,6 +220,22 @@ func (ix *Index) PlaceOverride(o Override) Result {
 			lines = append(lines, path)
 		}
 	}
+	// a point placed a little past the turn the line takes (or before it)
+	// makes the line run along a street and back the same way: cut that
+	// stub off, and count the length again
+	trimmed := 0.0
+	for i, path := range lines {
+		t := trimSpikes(path)
+		trimmed += ix.pathLen(path) - ix.pathLen(t)
+		lines[i] = t
+	}
+	if trimmed > 0 {
+		kept := math.Max(total-trimmed, 0)
+		if total > 0 {
+			onNamed *= kept / total
+		}
+		total = kept
+	}
 	if total < 10 {
 		res.Reason = "individual placement: the points are on the same spot; nothing to draw"
 		return res
@@ -284,4 +300,32 @@ func segDist(la, lo, la1, lo1, la2, lo2 float64) float64 {
 		t = math.Max(0, math.Min(1, ((x-x1)*dx+(y-y1)*dy)/l))
 	}
 	return math.Hypot(x-(x1+t*dx), y-(y1+t*dy))
+}
+
+// trimSpikes removes stretches where a path runs back over the same nodes
+// it just came along (a b c b a → a), wherever they are.
+func trimSpikes(path []int64) []int64 {
+	out := make([]int64, 0, len(path))
+	for _, n := range path {
+		if k := len(out); k > 0 && out[k-1] == n {
+			continue
+		}
+		if k := len(out); k >= 2 && out[k-2] == n {
+			out = out[:k-1]
+			continue
+		}
+		out = append(out, n)
+	}
+	return out
+}
+
+// pathLen is the length of a node path in metres.
+func (ix *Index) pathLen(path []int64) float64 {
+	var l float64
+	for i := 1; i < len(path); i++ {
+		a1, o1, _ := ix.D.Coord(path[i-1])
+		a2, o2, _ := ix.D.Coord(path[i])
+		l += hav(a1, o1, a2, o2)
+	}
+	return l
 }
