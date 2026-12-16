@@ -5,7 +5,8 @@
 const dec = (x) => String(x).replace(/(\d)\.(\d)/g, "$1,$2");
 
 const DE_NOTES = [
-  [/^no road within 150 m of this point \(400 m for a named road\)$/, "keine Straße innerhalb von 150 m um diesen Punkt (400 m bei einer genannten Straße)"],
+  [/^no road within (\d+) m of this point \((\d+) m for a named road\)$/, "keine Straße innerhalb von $1 m um diesen Punkt ($2 m bei einer genannten Straße)"],
+  [/^no road within (\d+) m of this point$/, "keine Straße innerhalb von $1 m um diesen Punkt"],
   [/^open road end at the German border, on the (.+) side$/, "offenes Straßenende an der Bundesgrenze, Seite $1"],
   [/^open road end nearest to junction (.+)$/, "offenes Straßenende nahe Knoten $1"],
   [/^open road end nearest to (.+)$/, "offenes Straßenende, das $1 am nächsten liegt"],
