@@ -143,7 +143,7 @@ jobs:
           for d in artifacts/laender-*; do cp -f "$d"/* data/network/laender/ 2>/dev/null || true; done
           # verdicts of the independent check, for lines that are unchanged
           go run ./cmd/review -data data
-          git add data/network/laender
+          git add data/network
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
