@@ -56,9 +56,8 @@ type Item struct {
 }
 
 type seg struct {
-	way    int
-	a, b   [2]float64 // lat, lon
-	lenDeg float64
+	way  int
+	a, b [2]float64 // lat, lon
 }
 
 // Index holds OSM roads and places for lookups.
