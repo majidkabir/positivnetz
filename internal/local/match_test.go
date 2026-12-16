@@ -609,3 +609,59 @@ w2 Thighway=service Nn4,n5
 		t.Errorf("short: %s %q", res.Status, res.Reason)
 	}
 }
+
+func TestPlaceOverrideDualCarriageway(t *testing.T) {
+	// two carriageways of A 9, 40 m apart, joined only by ramps at the ends;
+	// the middle point lies on the other carriageway: the line must not
+	// cross over through the ramps
+	const opl = `n1 x8.000 y53.0000
+n2 x8.010 y53.0000
+n3 x8.020 y53.0000
+n4 x8.000 y53.0004
+n5 x8.010 y53.0004
+n6 x8.020 y53.0004
+n7 x7.995 y53.0002
+n8 x8.025 y53.0002
+w1 Thighway=motorway,ref=A%20%9,oneway=yes Nn1,n2,n3
+w2 Thighway=motorway,ref=A%20%9,oneway=yes Nn6,n5,n4
+w3 Thighway=motorway_link Nn7,n1
+w4 Thighway=motorway_link Nn4,n7
+w5 Thighway=motorway_link Nn3,n8
+w6 Thighway=motorway_link Nn8,n6
+`
+	d, err := osm.Read(strings.NewReader(opl))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ix := NewIndex(d)
+	o := Override{ID: "x", Roads: []string{"A 9"}, Points: []Waypoint{{53.0, 8.0, "start"}, {53.0004, 8.010, "other side"}, {53.0, 8.020, "end"}}}
+	res := ix.PlaceOverride(o)
+	if res.Status != "matched" || res.KM < 1.3 || res.KM > 1.4 {
+		t.Errorf("got %s %v km %q", res.Status, res.KM, res.Reason)
+	}
+}
+
+func TestPlaceOverrideGapInsteadOfDetour(t *testing.T) {
+	// A 7 is cut between n2 and n3 (bridge closed in OSM: no way there);
+	// the only link is a long unnamed loop: draw two pieces, not the loop
+	const opl = `n1 x8.000 y53.000
+n2 x8.010 y53.000
+n3 x8.012 y53.000
+n4 x8.022 y53.000
+n5 x8.010 y53.020
+n6 x8.012 y53.020
+w1 Thighway=motorway,ref=A%20%7 Nn1,n2
+w2 Thighway=motorway,ref=A%20%7 Nn3,n4
+w3 Thighway=secondary Nn2,n5,n6,n3
+`
+	d, err := osm.Read(strings.NewReader(opl))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ix := NewIndex(d)
+	o := Override{ID: "x", Roads: []string{"A 7"}, Points: []Waypoint{{53.0, 8.0, "start"}, {53.0, 8.010, "before"}, {53.0, 8.012, "after"}, {53.0, 8.022, "end"}}}
+	res := ix.PlaceOverride(o)
+	if res.Status != "approx" || len(res.Lines) != 2 || res.KM > 1.5 || !strings.Contains(res.Reason, "left a gap") {
+		t.Errorf("got %s %v km, %d lines, %q", res.Status, res.KM, len(res.Lines), res.Reason)
+	}
+}

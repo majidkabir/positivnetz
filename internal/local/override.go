@@ -6,6 +6,8 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"sort"
+	"strings"
 )
 
 // Override places one section from waypoints that research found (a start,
@@ -58,42 +60,98 @@ func (ix *Index) PlaceOverride(o Override) Result {
 	// building), so a named road may be up to 400 m away; any other road
 	// must be within 150 m, and within 60 m to win over a named road that
 	// is further than 150 m.
+	// A dual carriageway has the point's road on both sides. When the
+	// nearest road is one-way, the nearest node of every other one-way way of
+	// the same kind within 60 m more is also a candidate, and the router
+	// picks the side that needs no turn through ramps. Elsewhere the point
+	// snaps to its nearest node.
+	oneway := func(wi int) bool {
+		w := ix.D.Ways[wi]
+		return w.Oneway == "yes" || w.Oneway == "1" || w.Oneway == "-1" || w.Highway == "motorway"
+	}
 	snap := func(p Waypoint) ([]int64, float64) {
 		pb := emptyBox()
 		pb.add(p.Lat, p.Lon)
 		pb = pb.grow(400)
-		var named, any int64
-		bestN, bestA := math.Inf(1), math.Inf(1)
+		type cand struct {
+			n   int64
+			d   float64 // to the nearest node of the way
+			seg float64 // to the way itself
+			wi  int
+		}
+		nearN := map[int]cand{} // nearest node per named way
+		nearA := map[int]cand{} // nearest node per way
 		for wi := range ix.D.Ways {
 			if !pb.meets(ix.wayBox[wi]) {
 				continue
 			}
-			for _, n := range ix.D.Ways[wi].Nodes {
-				if len(ix.adj[n]) == 0 {
-					continue
-				}
+			seg := math.Inf(1)
+			var pla, plo float64
+			for k, n := range ix.D.Ways[wi].Nodes {
 				la, lo, ok := ix.D.Coord(n)
 				if !ok {
 					continue
 				}
-				d := hav(p.Lat, p.Lon, la, lo)
-				if pref[wi] && d < bestN {
-					bestN, named = d, n
+				if k > 0 {
+					seg = math.Min(seg, segDist(p.Lat, p.Lon, pla, plo, la, lo))
 				}
-				if d < bestA {
-					bestA, any = d, n
+				pla, plo = la, lo
+				if len(ix.adj[n]) == 0 {
+					continue
+				}
+				d := hav(p.Lat, p.Lon, la, lo)
+				if d > 400 {
+					continue
+				}
+				if c, ok := nearA[wi]; !ok || d < c.d {
+					nearA[wi] = cand{n, d, 0, wi}
+				}
+			}
+			if c, ok := nearA[wi]; ok {
+				c.seg = math.Min(seg, c.d)
+				nearA[wi] = c
+				if pref[wi] {
+					nearN[wi] = c
 				}
 			}
 		}
+		pick := func(cs map[int]cand) ([]int64, float64) {
+			best := cand{d: math.Inf(1)}
+			for _, c := range cs {
+				if c.d < best.d || c.d == best.d && c.n < best.n {
+					best = c
+				}
+			}
+			out := []int64{best.n}
+			if oneway(best.wi) {
+				for _, c := range cs {
+					// the other carriageway: its line is close, even if
+					// its nearest node is further along the road
+					if c.n != best.n && oneway(c.wi) && c.seg <= best.d+60 {
+						out = append(out, c.n)
+					}
+				}
+				sort.Slice(out[1:], func(i, j int) bool { return out[1+i] < out[1+j] })
+			}
+			return out, best.d
+		}
+		bestOf := func(cs map[int]cand) float64 {
+			m := math.Inf(1)
+			for _, c := range cs {
+				m = math.Min(m, c.d)
+			}
+			return m
+		}
+		bestN, bestA := bestOf(nearN), bestOf(nearA)
 		switch {
 		case bestN <= 150:
-			return []int64{named}, bestN
+			return pick(nearN)
 		case bestA <= 60:
-			return []int64{any}, bestA
+			return pick(nearA)
 		case bestN <= 400:
-			return []int64{named}, bestN
+			return pick(nearN)
 		case bestA <= 150:
-			return []int64{any}, bestA
+			return pick(nearA)
 		}
 		return nil, 0
 	}
@@ -108,6 +166,7 @@ func (ix *Index) PlaceOverride(o Override) Result {
 		}
 	}
 	var lines [][]int64
+	var gaps []string
 	var total, onNamed, worst float64
 	for _, pc := range pieces {
 		var path, cur []int64
@@ -131,6 +190,21 @@ func (ix *Index) PlaceOverride(o Override) Result {
 			if q == nil {
 				res.Reason = fmt.Sprintf("individual placement: no OSM route from %q to %q", o.Points[i-1].Label, p.Label)
 				return res
+			}
+			if len(pref) > 0 && len(q) > 1 {
+				// a long way round on other roads means the named road is cut
+				// in OSM here (a closed bridge, a construction site): leave a
+				// gap instead of drawing the detour
+				la1, lo1, _ := ix.D.Coord(q[0])
+				la2, lo2, _ := ix.D.Coord(q[len(q)-1])
+				if straight := hav(la1, lo1, la2, lo2); l > 2.5*straight+1000 && ln < 0.5*l {
+					if len(path) > 1 {
+						lines = append(lines, path)
+					}
+					path, cur = nil, ns
+					gaps = append(gaps, fmt.Sprintf("%q – %q", o.Points[i-1].Label, p.Label))
+					continue
+				}
 			}
 			if len(path) > 0 && len(q) > 0 && path[len(path)-1] == q[0] {
 				q = q[1:]
@@ -165,6 +239,10 @@ func (ix *Index) PlaceOverride(o Override) Result {
 		res.Status = "approx"
 		res.Reason += fmt.Sprintf("; only %.0f%% on the named roads", 100*onNamed/total)
 	}
+	if len(gaps) > 0 {
+		res.Status = "approx"
+		res.Reason += fmt.Sprintf("; left a gap where OSM has no way along the named roads: %s", strings.Join(gaps, "; "))
+	}
 	if worst > 50 {
 		res.Status = "approx"
 		res.Reason += fmt.Sprintf("; a point is %.0f m from the nearest road", worst)
@@ -191,4 +269,19 @@ func LoadOverrides(dir string) (map[string]Override, error) {
 		}
 	}
 	return out, nil
+}
+
+// segDist is the distance in metres from a point to the segment a–b
+// (flat approximation, fine at these distances).
+func segDist(la, lo, la1, lo1, la2, lo2 float64) float64 {
+	k := math.Cos(la * math.Pi / 180)
+	x, y := lo*k*111320, la*111320
+	x1, y1 := lo1*k*111320, la1*111320
+	x2, y2 := lo2*k*111320, la2*111320
+	dx, dy := x2-x1, y2-y1
+	t := 0.0
+	if l := dx*dx + dy*dy; l > 0 {
+		t = math.Max(0, math.Min(1, ((x-x1)*dx+(y-y1)*dy)/l))
+	}
+	return math.Hypot(x-(x1+t*dx), y-(y1+t*dy))
 }
