@@ -52,6 +52,7 @@ const DE_NOTES = [
   [/^the text names a single point, not a stretch of road; nothing to draw$/, "der Text nennt einen einzelnen Punkt, keinen Straßenabschnitt; nichts zu zeichnen"],
   [/^AI review: the drawn line was judged wrong \((\w+)\); not drawn$/, "KI-Prüfung: die gezeichnete Linie ist falsch ($1); daher nicht gezeichnet"],
   [/^AI review: partly right \((\w+)\)$/, "KI-Prüfung: nur teilweise richtig ($1)"],
+  [/^the text gives the start and the street; drawn to the end of the street$/, "der Text nennt den Anfang und die Straße; bis zum Ende der Straße gezeichnet"],
   [/^spelled "(.+)" in OSM$/, "in OSM „$1“ geschrieben"],
   [/^a street name is spelled differently in OSM$/, "ein Name ist in OSM anders geschrieben"],
   [/^drawn between the two places where the road meets the road named at both ends$/, "zwischen den beiden Stellen gezeichnet, an denen die Straße auf die an beiden Enden genannte Straße trifft"],

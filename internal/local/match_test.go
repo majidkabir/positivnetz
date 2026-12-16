@@ -420,3 +420,123 @@ w1 Thighway=motorway_link Nn1,n2
 		t.Errorf("placed with nothing to draw: %+v", res)
 	}
 }
+
+func TestChainLines(t *testing.T) {
+	a := [][2]float64{{0, 0}, {1, 0}}
+	b := [][2]float64{{2, 0}, {1, 0}} // reversed
+	c := [][2]float64{{2, 0}, {3, 0}}
+	d := [][2]float64{{9, 9}, {9, 8}}
+	got := chainLines([][][2]float64{a, c, b, d})
+	if len(got) != 2 || len(got[0]) != 4 || got[0][0] != [2]float64{0, 0} || got[0][3] != [2]float64{3, 0} {
+		t.Errorf("got %v", got)
+	}
+}
+
+// A Land border 20 km outside the postcode area, reached along the road
+// named before it; and the national border.
+func TestBorderOutsideArea(t *testing.T) {
+	const opl = `n1 Thighway=motorway_junction,name=Bad%20%Eilsen x8.000 y53.000
+n2 x8.000 y53.010
+n3 x8.000 y53.200
+n4 x8.000 y53.210
+n10 x7.99 y52.99
+n11 x8.02 y52.99
+n12 x8.02 y53.01
+n20 x7.900 y53.200
+n21 x8.100 y53.200
+w1 Thighway=primary,ref=B%20%65 Nn1,n2
+w2 Thighway=primary,ref=B%20%65 Nn2,n3,n4
+w5 Tboundary=administrative Nn20,n3,n21
+w9 Tboundary=postal_code Nn10,n11,n12,n10
+r1 Tboundary=postal_code,postal_code=12345 Mw9@outer
+r2 Tboundary=administrative,admin_level=4,name=Niedersachsen Mw5@outer
+r3 Tboundary=administrative,admin_level=4,name=Nordrhein-Westfalen Mw5@outer
+r4 Tboundary=administrative,admin_level=2,name=Deutschland Mw5@outer
+`
+	d, err := osm.Read(strings.NewReader(opl))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ix := NewIndex(d)
+	ix.Land = "Niedersachsen"
+	res := ix.Place(ParseRow("", "", "von A 2 (AS Bad Eilsen) über B 65 bis LG Niedersachsen/Nordrhein-Westfalen, 12345 Bückeburg")[0], ix.Bounds())
+	if res.Status == "unmatched" || res.KM < 20 || res.Elements[2].Found != "border" {
+		t.Errorf("land border: %s %v %q %+v", res.Status, res.KM, res.Reason, res.Elements)
+	}
+	res = ix.Place(ParseRow("", "", "von A 2 (AS Bad Eilsen) über B 65 bis BG Deutschland/Niederlande, 12345 Bückeburg")[0], ix.Bounds())
+	if res.Status == "unmatched" || res.KM < 20 {
+		t.Errorf("national border: %s %v %q %+v", res.Status, res.KM, res.Reason, res.Elements)
+	}
+}
+
+func TestCityCodeExit(t *testing.T) {
+	const opl = `n1 Thighway=motorway_junction,name=Düsseldorf-Flughafen x8.000 y53.000
+n2 x8.010 y53.000
+w1 Thighway=residential,name=Kieshecker%20%Weg Nn1,n2
+`
+	d, err := osm.Read(strings.NewReader(opl))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ix := NewIndex(d)
+	if ns := ix.junction(Element{Junction: "D-Flughafen"}, emptyBox()); len(ns) != 1 {
+		t.Errorf("got %v", ns)
+	}
+}
+
+// "Merianstraße von Edsel-Ford-Straße bis Industriestraße": the line stays on
+// Merianstraße even if another street is shorter.
+func TestStayOnNamedStreet(t *testing.T) {
+	const opl = `n1 x8.000 y53.000
+n2 x8.005 y53.004
+n3 x8.010 y53.000
+n4 x7.995 y53.000
+n5 x8.015 y53.000
+n10 x7.99 y52.99
+n11 x8.02 y52.99
+n12 x8.02 y53.01
+w1 Thighway=residential,name=Edsel-Ford-Straße Nn4,n1
+w2 Thighway=residential,name=Merianstraße Nn1,n2,n3
+w3 Thighway=residential,name=Robert-Bosch-Straße Nn1,n3
+w4 Thighway=residential,name=Industriestraße Nn3,n5
+w9 Tboundary=postal_code Nn10,n11,n12,n10
+r1 Tboundary=postal_code,postal_code=12345 Mw9@outer
+`
+	d, err := osm.Read(strings.NewReader(opl))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ix := NewIndex(d)
+	res := ix.Place(ParseRow("Gemeindestraße", "", "Merianstraße, von Edsel-Ford-Straße bis Industriestraße, 12345 Köln")[0], ix.Bounds())
+	if res.Status != "matched" || res.KM < 0.9 {
+		t.Errorf("got %s %v %q", res.Status, res.KM, res.Reason)
+	}
+}
+
+// "Dieselstraße von Borsigstraße bis Ausbauende": Dieselstraße from
+// Borsigstraße to its end, not Borsigstraße.
+func TestToEndOfStreet(t *testing.T) {
+	const opl = `n1 x8.000 y53.000
+n2 x8.005 y53.000
+n3 x8.010 y53.000
+n4 x8.000 y52.995
+n5 x8.000 y53.005
+n10 x7.99 y52.99
+n11 x8.02 y52.99
+n12 x8.02 y53.01
+w1 Thighway=residential,name=Borsigstraße Nn4,n1,n5
+w2 Thighway=residential,name=Dieselstraße Nn1,n2,n3
+w9 Tboundary=postal_code Nn10,n11,n12,n10
+r1 Tboundary=postal_code,postal_code=12345 Mw9@outer
+`
+	d, err := osm.Read(strings.NewReader(opl))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ix := NewIndex(d)
+	rt := ParseRow("Gemeindestraße", "", "Dieselstraße von Borsigstraße bis Ausbauende, 12345 Steinhagen")[0]
+	res := ix.Place(rt, ix.Bounds())
+	if res.Status == "unmatched" || res.KM < 0.6 || res.KM > 0.7 || len(res.Lines) == 0 || res.Lines[0][0][0] != 8.0 {
+		t.Errorf("got %s %v %q %v", res.Status, res.KM, res.Reason, res.Lines)
+	}
+}
