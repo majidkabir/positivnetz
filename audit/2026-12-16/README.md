@@ -62,3 +62,29 @@ The check also turned up places where the regulation text itself looks wrong (po
 | not drawn, judged wrong | 140 |
 | not drawn, could not be placed | 227 |
 | **all sections** | **2,619** |
+
+## Third round: research of the open sections
+
+After the review, 783 sections were still open: 416 drawn but judged partly right, wrong or unclear, and 367 the program could not place at all. Each was looked up the way a person would, by separate AI sessions: Nominatim (one request every 6.5 s or more per session), Google Maps, Bing Maps, Wikipedia junction lists, town and road-authority pages and company addresses. The sessions did not solve CAPTCHAs; where a site showed one, they used another source. Brief: [research/BRIEF.md](research/BRIEF.md).
+
+For each section they wrote the points the road passes (start, roads in between, end) with sources. The map routes the line on OSM through those points (`data/overrides/overrides.json`). In the popup these sections say "einzeln zugeordnet" and list the sources.
+
+- 766 sections placed this way (733 in the first pass, 33 more in a second pass on the hard ones).
+- 17 could not be placed: gates, house numbers or names that no source has (for example "Tor 51" at Ford Köln, "Ebelingplatz" in Parchim).
+
+Then fresh sessions, which had not seen the research, judged every new line with the same brief as above (evidence only, no browser): 851 lines, 647 correct, 167 partly, 25 unclear, 12 wrong (not drawn).
+
+## What the map shows now
+
+| | Sections |
+|---|---:|
+| drawn, correct | 2,360 |
+| drawn, partly right | 196 |
+| drawn, unclear | 26 |
+| not drawn, judged wrong | 18 |
+| not drawn, could not be placed | 19 |
+| **all sections** | **2,619** |
+
+Some sections are judged only partly right because the regulation text itself is wrong or out of date (a misspelled street, a renamed road, a missing link road), so a correct line cannot follow the text to the letter. The research found 246 such hints; separate sessions checked each against a second source and confirmed 113 (93 errors, 7 gaps, 13 outdated entries): [../regulation-text-issues.md](../regulation-text-issues.md). Brief for that check: [research/VERIFY.md](research/VERIFY.md).
+
+All of this is AI work. A person has not checked it.
