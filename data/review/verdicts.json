@@ -442,10 +442,10 @@
 },
 {
 "id": "2026-I-345/t1/r46/s2",
-"geom": "d761aa972e52b907",
-"verdict": "correct",
-"problem": "",
-"why": "242 km of A 61 (incl. the shared A 1/A 61 stretch) to the A 6 junction."
+"geom": "12170e2c401f4ed7",
+"verdict": "partly",
+"problem": "stops_early",
+"why": "All on A 61 from the Jackerath ramp, but the end is at a B 39 junction with no A 6 within 60 m. It stops before the switch to the A 6, unless 'AS 65' means the Hockenheim B 39 exit; checking the A 61 junction number of Dreieck Hockenheim would decide it."
 },
 {
 "id": "2026-I-345/t1/r47/s1",
@@ -3277,10 +3277,10 @@
 },
 {
 "id": "2026-I-345/t13/r180/s1",
-"geom": "8ea9f6e71e1bd4e1",
-"verdict": "partly",
-"problem": "end_wrong_place",
-"why": "Middle part on B 69 via Vechta and B 214 is right, but it starts at Cloppenburg (A 28 is 29 km away, B 72 from Filsum missing) and ends at the B 239 junction in Rehden, not at the NRW border."
+"geom": "12b9fe161092a1cd",
+"verdict": "correct",
+"problem": "",
+"why": "One piece from Filsum (A 28 141 m) along B 72, then B 69 through Vechta (0 m), B 51/B 214 and B 214 to B 239. It ends where B 239 Rahdener Straße becomes Diepholzer Straße, which fits the NI/NRW state border."
 },
 {
 "id": "2026-I-345/t13/r181/s1",
@@ -12587,10 +12587,10 @@
 },
 {
 "id": "2026-I-345/t2/r35/s2",
-"geom": "1690a5be57eac09a",
+"geom": "975187dcfe713597",
 "verdict": "correct",
 "problem": "",
-"why": "B 50 from A 61 Rheinböllen ramp (81 m) to the B 50/B 327 junction."
+"why": "Starts at the A 61 Rheinböllen ramp (A 61 179 m away) and runs only on B 50 and B 50/B 327 to a junction near Hirschfeld (Bahnhof), the same end point as the B 327 row."
 },
 {
 "id": "2026-I-345/t2/r36/s1",
@@ -13175,10 +13175,10 @@
 },
 {
 "id": "2026-I-345/t2/r88/s2",
-"geom": "bed69a0df9ad5adb",
+"geom": "44f4da5151ac125c",
 "verdict": "correct",
 "problem": "",
-"why": "B 327 from Hans-Georg-Mettler-Straße in Morbach to the B 50 junction."
+"why": "Starts on B 327 beside Hans-Georg-Mettler-Straße in Morbach and ends at the same Hirschfeld junction as the B 50 row. The last 9.4 km are tagged B 50 but are still Hunsrückhöhenstraße. Low confidence: if the switch to B 50 at km 8.5 is the real 'Übergang', the line overshoots."
 },
 {
 "id": "2026-I-345/t2/r89/s1",
