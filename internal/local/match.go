@@ -266,9 +266,10 @@ func (ix *Index) TownOnRoad(towns []string, road string) bool {
 func (ix *Index) Place(rt Route, land box) Result {
 	ix.addrPick, ix.addrAlts = 0, 0
 	res := ix.place(rt, land)
-	// a house number OSM has more than once: if the first gives no line
-	// (both ends on one point), try the others in turn
-	if res.Status == "unmatched" && strings.Contains(res.Reason, "same point") {
+	// a house number OSM has more than once (a node and a building, or the
+	// same street in two villages): if the usual match gives no line, try
+	// the others in turn
+	if res.Status == "unmatched" && ix.addrAlts > 1 {
 		for k, n := 1, ix.addrAlts; k < n && k < 6; k++ {
 			ix.addrPick = k
 			if r2 := ix.place(rt, land); r2.Status != "unmatched" {
