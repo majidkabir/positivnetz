@@ -4,9 +4,9 @@ Regulation: BGBl. 2026 I Nr. 345, S. 3 – 105. OSM data: 2026-12-13.
 
 | status | segments |
 |---|---:|
-| matched (each end at a named junction, a road crossing, a state border or the national border) | 97 |
+| matched (each end at a named junction, a road crossing, a state border or the national border) | 98 |
 | approx (an end was placed by a rule, see notes) | 13 |
-| unmatched (not placed) | 27 |
+| unmatched (not placed) | 26 |
 
 Nothing here is guessed silently: every end says how it was placed. Check `approx` rows before relying on them.
 
@@ -40,7 +40,6 @@ This is the first step only, on the main road network. Rows whose end is a stree
 | B 270 (Z. 76) | Opelkreisel, 67663 Kaiserslautern bis L 367 (67661 Kaiserlautern-Siegelbach) | 0.0 | none: street-level place; tried again on the street network of the Land | crossing: where B 270 meets L 367 | endpoint not found: "Opelkreisel, 67663 Kaiserslautern" (street-level place; tried again on the street network of the Land) |
 | B 271 (Z. 77) | A 61 (AS Alzey) bis Karl-Heinz-Kipp-Straße, 55262 Alzey | 0.0 | crossing: where B 271 meets A 61 at AS Alzey | none: street-level place; tried again on the street network of the Land | endpoint not found: "Karl-Heinz-Kipp-Straße, 55262 Alzey" (street-level place; tried again on the street network of the Land) |
 | B 281 (Z. 81) | A 73 (AS Eisfeld-Nord) über B 281 (ehemalige B 4) bis An der Gromauer (Gewerbegebiet Gromauer), 98673 Eisfeld | 0.0 | crossing: where B 281 meets A 73 at AS Eisfeld-Nord | none: street-level place; tried again on the street network of the Land | endpoint not found: "B 281 (ehemalige B 4)" (no OSM junction or crossing found) |
-| B 327 (Z. 88) | Abzweig Hans-Georg-Mettler-Straße, 54497 Morbach bis Übergang B 50 (55483 Hirschfeld (Hunsrück)) | 0.0 | none: street-level place; tried again on the street network of the Land | crossing: where B 327 meets B 50 (several places; nearest used) | endpoint not found: "Abzweig Hans-Georg-Mettler-Straße, 54497 Morbach" (street-level place; tried again on the street network of the Land) |
 | B 412 (Z. 92) | A 61 (AS Niederzissen) bis Industriegebiet Scheid, 56651 Niederzissen | 0.0 | crossing: where B 412 meets A 61 at AS Niederzissen | none: street-level place; tried again on the street network of the Land | endpoint not found: "Industriegebiet Scheid, 56651 Niederzissen" (street-level place; tried again on the street network of the Land) |
 | B 457 (Z. 99) | AS Fernwald (A 5) bis Anschluss Hungener Straße, 35423 Lich | 0.0 | crossing: where B 457 meets A 5 at AS Fernwald | none: street-level place; tried again on the street network of the Land | endpoint not found: "Anschluss Hungener Straße, 35423 Lich" (street-level place; tried again on the street network of the Land) |
 
@@ -108,7 +107,7 @@ This is the first step only, on the main road network. Rows whose end is a stree
 | B 49 (Z. 34) | L 327 (56410 Montabaur) bis Übergang B 255 (56410 Montabaur) | 3.8 | [crossing](https://www.openstreetmap.org/node/12757576646): where B 49 meets L 327 | [crossing](https://www.openstreetmap.org/node/374247597): where B 49 meets B 255 |  |
 | B 49 (Z. 34) | A 3 (AS Limburg/Nord) bis A 485 (AS Bergwerkswald) | 53.4 | [crossing](https://www.openstreetmap.org/node/257680915): where B 49 meets A 3 at AS Limburg/Nord | [crossing](https://www.openstreetmap.org/node/28371703): where B 49 meets A 485 at AS Bergwerkswald |  |
 | B 50 (Z. 35) | A 60 (AK Wittlich) bis Abzweig B 327 (54497 Morbach-Hinzerath) | 27.4 | [crossing](https://www.openstreetmap.org/node/4416463620): where B 50 meets A 60 at AK Wittlich | [crossing](https://www.openstreetmap.org/node/10015578461): where B 50 meets B 327 (several places; nearest used) |  |
-| B 50 (Z. 35) | A 61 (AS Rheinböllen) bis Übergang zur B 327 (55483 Hirschfeld (Hunsrück)) | 22.7 | [crossing](https://www.openstreetmap.org/node/261078730): where B 50 meets A 61 at AS Rheinböllen | [crossing](https://www.openstreetmap.org/node/163099): where B 50 meets B 327 (several places; nearest used) |  |
+| B 50 (Z. 35) | A 61 (AS Rheinböllen) bis Übergang zur B 327 (55483 Hirschfeld (Hunsrück)) | 35.2 |  |  | placed individually from points found by research (AI, not checked by a person) |
 | B 62 (Z. 37) | Bahnhofstraße, 57584 Scheuerfeld bis LG Hessen/Rheinland-Pfalz | 17.8 |  |  | placed individually from points found by research (AI, not checked by a person) |
 | B 76 (Z. 38) | Anschluss B 404 bis Anschluss B 201 | 55.0 | [crossing](https://www.openstreetmap.org/node/33714820): where B 76 meets B 404 | [crossing](https://www.openstreetmap.org/node/1562157029): where B 76 meets B 201 |  |
 | B 77 (Z. 39) | Anschluss K 44 (Krummenorter Heide, 24791 Alt Duvenstedt) bis Anschluss K 69 (Loher Straße, 24768 Rendsburg) | 4.5 | [crossing](https://www.openstreetmap.org/node/14462502531): where B 77 meets K 44 | [crossing](https://www.openstreetmap.org/node/795361956): where B 77 meets K 69 |  |
@@ -155,6 +154,7 @@ This is the first step only, on the main road network. Rows whose end is a stree
 | B 322 (Z. 86) | AD Delmenhorst (B 75) bis A 1 (AD Stuhr) | 3.4 |  |  | placed individually from points found by research (AI, not checked by a person) |
 | B 323 (Z. 87) | AS Homberg Efze (A 7) bis Anschluss B 254 (bei Cassdorf/Homberg Efze) | 8.3 | [crossing](https://www.openstreetmap.org/node/2392583211): where B 323 meets A 7 | [crossing](https://www.openstreetmap.org/node/4306101862): where B 323 meets B 254 |  |
 | B 327 (Z. 88) | B 9 (56075 Koblenz) bis B 42 (56076 Koblenz) | 1.8 | [crossing](https://www.openstreetmap.org/node/1781660155): where B 327 meets B 9 | [crossing](https://www.openstreetmap.org/node/12367278643): where B 327 meets B 42 |  |
+| B 327 (Z. 88) | Abzweig Hans-Georg-Mettler-Straße, 54497 Morbach bis Übergang B 50 (55483 Hirschfeld (Hunsrück)) | 17.9 |  |  | placed individually from points found by research (AI, not checked by a person) |
 | B 392 (Z. 89) | B 192 (19399 Goldberg) bis (19089 Crivitz) | 28.6 |  |  | placed individually from points found by research (AI, not checked by a person) |
 | B 410 (Z. 91) | A 1 (AS Gerolstein) bis L 29 (Lindenstraße, 54568 Gerolstein) | 15.6 | [crossing](https://www.openstreetmap.org/node/6779679865): where B 410 meets A 1 at AS Gerolstein | [crossing](https://www.openstreetmap.org/node/89026318): where B 410 meets L 29 |  |
 | B 413 (Z. 93) | L 258 (56269 Dierdorf) bis B 8 (57629 Höchstenbach) | 15.1 | [crossing](https://www.openstreetmap.org/node/26798335): where B 413 meets L 258 | [crossing](https://www.openstreetmap.org/node/254337950): where B 413 meets B 8 |  |
