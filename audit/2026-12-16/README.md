@@ -83,16 +83,26 @@ Three problems with research placements showed up on the map (the A 33 near Pade
 
 The 404 lines that changed were reviewed again by fresh sessions with the same brief: 302 correct, 73 partly, 24 unclear, 5 wrong.
 
+**Lines that run back over themselves.** A research point placed a little past the turn a section takes (Borna: 400 m past the turn into Gewerbepark Borna-Ost) made the line run along a street and back. The review missed it, because the evidence listed the roads under a line, not that it turns back. Now:
+- such stubs are cut from researched lines when they run along a road the rest of the line also uses, or along a road the text does not name; a stub along a named road the rest of the line does not use is an arm the text names and stays;
+- the evidence has `km_doubled_back` for every line, and the brief says 0.3 km or more (a fifth of a short line) is at most partly unless the text names a spur or a way back. Less than that is junction geometry. All 344 lines that doubled back were reviewed again with this.
+
+**Same input, same map.** A few short sections were drawn in one build and not in the next from the same OSM data: Go map order is random per run, and some lookups took the first of several equal candidates (house numbers found as a node and as a building, junctions of the same name, the far end of a street). Ties now break by id, and when a house number OSM has more than once gives no line, the other matches are tried. Repeated runs give byte-identical output.
+
+The 113 lines that changed with this were reviewed again: 76 correct, 32 partly, 4 unclear, 1 wrong.
+
 ## What the map shows now
 
 | | Sections |
 |---|---:|
-| drawn, correct | 2,379 |
-| drawn, partly right | 170 |
-| drawn, unclear | 41 |
-| not drawn, judged wrong | 16 |
-| not drawn, could not be placed | 13 |
+| drawn, correct | 2,283 |
+| drawn, partly right | 266 |
+| drawn, unclear | 46 |
+| not drawn, judged wrong | 13 |
+| not drawn, could not be placed | 11 |
 | **all sections** | **2,619** |
+
+More lines count as partly right than before because the review now sees lines that double back.
 
 Some sections are judged only partly right because the regulation text itself is wrong or out of date (a misspelled street, a renamed road, a missing link road), so a correct line cannot follow the text to the letter. The research found 246 such hints; separate sessions checked each against a second source and confirmed 113 (93 errors, 7 gaps, 13 outdated entries): [../regulation-text-issues.md](../regulation-text-issues.md). Brief for that check: [research/VERIFY.md](research/VERIFY.md).
 
