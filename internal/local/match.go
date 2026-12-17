@@ -179,6 +179,11 @@ func NewIndex(d *osm.Data) *Index {
 			ix.jByName[k] = append(ix.jByName[k], n)
 		}
 	}
+	// d.Junctions is a map: its order differs on every run, so sort, or
+	// two junctions of the same name win in turn from build to build
+	for _, ns := range ix.jByName {
+		sort.Slice(ns, func(a, b int) bool { return ns[a] < ns[b] })
+	}
 	return ix
 }
 
@@ -1096,7 +1101,8 @@ func (ix *Index) farEnd(m int64, ways map[int]bool) ([]int64, float64) {
 	}
 	far, best := m, 0.0
 	for n, d := range dist {
-		if d > best {
+		// equal distances: the lower node id, the same on every run
+		if d > best || d == best && d > 0 && n < far {
 			far, best = n, d
 		}
 	}
@@ -1283,6 +1289,8 @@ func (ix *Index) junctionOne(e Element, near box) []int64 {
 				}
 			}
 		}
+		// collected from a map: same order on every run
+		sort.Slice(out, func(a, b int) bool { return out[a] < out[b] })
 		if !oneCluster(ix, out, 3000) {
 			out = nil
 		}

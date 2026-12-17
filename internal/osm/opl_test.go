@@ -67,3 +67,31 @@ w7 Thighway=primary,ref=B%20%4 Nn1,n3
 		t.Errorf("ways = %d", len(d.Ways))
 	}
 }
+
+func TestBuildingAddressesInWayOrder(t *testing.T) {
+	// building addresses are collected from a map: their order must not
+	// change from run to run
+	const opl = `n1 x8.0 y53.0
+n2 x8.1 y53.0
+n3 x8.1 y53.1
+n4 x8.2 y53.0
+n5 x8.3 y53.0
+n6 x8.3 y53.1
+w30 Tbuilding=yes,addr:street=A,addr:housenumber=3 Nn4,n5,n6,n4
+w10 Tbuilding=yes,addr:street=A,addr:housenumber=1 Nn1,n2,n3,n1
+w20 Tbuilding=yes,addr:street=A,addr:housenumber=2 Nn1,n2,n3,n1
+`
+	for k := 0; k < 20; k++ {
+		d, err := Read(strings.NewReader(opl))
+		if err != nil {
+			t.Fatal(err)
+		}
+		var got []string
+		for _, a := range d.Addresses {
+			got = append(got, a.HouseNo)
+		}
+		if strings.Join(got, ",") != "1,2,3" {
+			t.Fatalf("run %d: got %v, want 1,2,3", k, got)
+		}
+	}
+}

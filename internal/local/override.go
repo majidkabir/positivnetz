@@ -118,7 +118,9 @@ func (ix *Index) PlaceOverride(o Override) Result {
 		pick := func(cs map[int]cand) ([]int64, float64) {
 			best := cand{d: math.Inf(1)}
 			for _, c := range cs {
-				if c.d < best.d || c.d == best.d && c.n < best.n {
+				// ties (a node shared by two ways): lower node, then lower
+				// way, so every run picks the same
+				if c.d < best.d || c.d == best.d && (c.n < best.n || c.n == best.n && c.wi < best.wi) {
 					best = c
 				}
 			}
