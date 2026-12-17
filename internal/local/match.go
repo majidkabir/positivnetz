@@ -33,6 +33,10 @@ type Index struct {
 	// Hint holds the ends of the neighbouring rows in the table: rows often
 	// chain ("Krieger Straße bis Abzweig Waldstraße", "Waldstraße bis …").
 	Hint map[[2]int64]bool
+	// addrPick chooses among addresses that fit a house number equally well
+	// (a node and a building, or the same street in two villages); addrAlts
+	// counts them during one placement.
+	addrPick, addrAlts int
 	// fuzzyExit is set by junction lookups that matched a name one letter off
 	fuzzyExit string
 	// Land is the name of the Land this index covers (for "LG" borders).
@@ -260,7 +264,20 @@ func (ix *Index) TownOnRoad(towns []string, road string) bool {
 
 // Place puts one route on the street network.
 func (ix *Index) Place(rt Route, land box) Result {
+	ix.addrPick, ix.addrAlts = 0, 0
 	res := ix.place(rt, land)
+	// a house number OSM has more than once: if the first gives no line
+	// (both ends on one point), try the others in turn
+	if res.Status == "unmatched" && strings.Contains(res.Reason, "same point") {
+		for k, n := 1, ix.addrAlts; k < n && k < 6; k++ {
+			ix.addrPick = k
+			if r2 := ix.place(rt, land); r2.Status != "unmatched" {
+				res = r2
+				break
+			}
+		}
+		ix.addrPick, ix.addrAlts = 0, 0
+	}
 	// "Gewerbestraße 3 – 9, 32275 Lehrte": Lehrte is 31275. When little is
 	// found in the postcode and the town is one place in this Land, try it.
 	if res.Status == "unmatched" && len(rt.PLZ) > 0 && len(rt.Towns) > 0 &&
@@ -1387,6 +1404,49 @@ func (ix *Index) addressNode(f struct {
 	}
 	if bestDiff > 20 {
 		return 0, false, false
+	}
+	// every address as good as the best: try them in a fixed order (see Place)
+	var alts []osm.Address
+	for _, nm := range f.el.Names {
+		for _, a := range ix.addrBy[StreetKey(nm)] {
+			if len(plz) > 0 && a.Postcode != "" && !contains(plz, a.Postcode) {
+				continue
+			}
+			d := leadingNumber(a.HouseNo) - want
+			if d < 0 {
+				d = -d
+			}
+			if d == bestDiff && strings.EqualFold(a.HouseNo, best.HouseNo) && leadingNumber(a.HouseNo) >= 0 {
+				dup := false
+				for _, b := range alts {
+					if hav(a.Lat, a.Lon, b.Lat, b.Lon) < 5 {
+						dup = true
+					}
+				}
+				if !dup {
+					alts = append(alts, a)
+				}
+			}
+		}
+	}
+	sort.Slice(alts, func(i, j int) bool {
+		if alts[i].Lat != alts[j].Lat {
+			return alts[i].Lat < alts[j].Lat
+		}
+		return alts[i].Lon < alts[j].Lon
+	})
+	// the usual choice first, so rows that work stay as they are
+	for i, a := range alts {
+		if hav(a.Lat, a.Lon, best.Lat, best.Lon) < 5 {
+			alts = append([]osm.Address{a}, append(alts[:i:i], alts[i+1:]...)...)
+			break
+		}
+	}
+	if len(alts) > ix.addrAlts {
+		ix.addrAlts = len(alts)
+	}
+	if ix.addrPick > 0 && len(alts) > 0 {
+		best = alts[ix.addrPick%len(alts)]
 	}
 	bn, bd := int64(0), math.Inf(1)
 	for wi := range f.ways {
