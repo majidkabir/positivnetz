@@ -19,6 +19,7 @@ func TestParseRow(t *testing.T) {
 		{"von A 65 AS Wörther Kreuz bis A 61 AS Speyer", [][2]string{{"AS:Wörther Kreuz", "AS:Speyer"}}},
 		{"von B 247 bis Gleichestraße, 99867 Gotha", [][2]string{{"road:", "local:Gleichestraße, 99867 Gotha"}}},
 		{"von AS Fernwald (A 5) bis Anschluss Hungener Straße, 35423 Lich", [][2]string{{"AS:Fernwald", "local:Hungener Straße, 35423 Lich"}}},
+		{"von AS Jackerath bis zur Überleitung auf die A 6 (Autobahndreieck Hockenheim AS 65)", [][2]string{{"AS:Jackerath", "AD:Hockenheim"}}},
 		{"von A 73 (AS Neustadt b. Coburg) über B 4 bis LG Bayern/Thüringen", [][2]string{{"road:", "LG:Bayern/Thüringen"}}},
 	}
 	for _, c := range cases {
