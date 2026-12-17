@@ -91,7 +91,15 @@ func Read(rs ...io.Reader) (*Data, error) {
 		d.sortNodes()
 	}
 	// building addresses: centroid of their nodes
-	for id, a := range d.addrWays {
+	// in way-id order: addrWays is a map, and an address found twice
+	// (a node and a building) must resolve the same way on every run
+	ids := make([]int64, 0, len(d.addrWays))
+	for id := range d.addrWays {
+		ids = append(ids, id)
+	}
+	sort.Slice(ids, func(i, j int) bool { return ids[i] < ids[j] })
+	for _, id := range ids {
+		a := d.addrWays[id]
 		nodes := d.BoundaryWays[id]
 		var n int
 		for _, nd := range nodes {

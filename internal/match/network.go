@@ -272,6 +272,8 @@ func (ix *Index) junctionsAnywhere(name string) []int64 {
 			}
 		}
 	}
+	// from a map: same order on every run, so ties break the same way
+	sort.Slice(out, func(a, b int) bool { return out[a] < out[b] })
 	return out
 }
 

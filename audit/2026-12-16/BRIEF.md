@@ -18,7 +18,7 @@ A JSON file with items. Each item:
 
 ## Verdict for each item
 - `correct`: the line runs on the roads the text names, in the order it names them, from where the text says it starts to where it says it ends (each end within about 300 m), with only short connecting pieces on other roads (ramps, roundabouts, junction links, a few hundred metres).
-- `partly`: mostly right, but one end is clearly in the wrong place, or `km_doubled_back` is 0.1 or more and the text does not name a dead-end spur there (tag `other`, say where), or the text says the line should reach a named road or place and it doesn't (it stops early), or more than about a fifth of the length is on roads the text does not name.
+- `partly`: mostly right, but one end is clearly in the wrong place, or `km_doubled_back` is 0.3 or more (for a line under 1.5 km: more than a fifth of `km`) and the text does not name a dead-end spur or a way back there (tag `other`, say where); less than that is junction geometry, not a stub, or the text says the line should reach a named road or place and it doesn't (it stops early), or more than about a fifth of the length is on roads the text does not name.
 - `wrong`: the line is mostly on other roads or in another place, or it misses most of the named roads.
 - `unclear`: the evidence cannot decide. For example, the street names are not in OSM and nothing else in the text can be checked. Say exactly what would decide it (a place or street to look up).
 
