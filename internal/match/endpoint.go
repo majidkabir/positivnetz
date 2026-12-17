@@ -34,6 +34,7 @@ var (
 	reLeadIn = regexp.MustCompile(`^(?:zur Überleitung auf die|zum Anschluss an die|Übergang zur|Übergang|Anschluss|Ausfahrt|Abzweig auf|Abzweig|Einmündung|Kreuzung mit)\s+`)
 	reRefJct = regexp.MustCompile(`^((?:A|B) \d+[a-z]?),? (AS|AK|AD) (.+)$`)
 	rePLZ    = regexp.MustCompile(`\b\d{5}\b`)
+	reAutoD  = regexp.MustCompile(`^Autobahndreieck\s+(.+?)(?:\s+AS\s+\d+)?$`)
 	reLocal  = regexp.MustCompile(`(?i)straße|weg\b|kreisel|kreisverkehr|stadtgrenze|ortsgrenze|hausnummer|gewerbegebiet|industriegebiet|autohof|tunnel|wendemöglichkeit|fährhafen`)
 )
 
@@ -216,6 +217,10 @@ func ParseEndpoint(t string) Endpoint {
 		// "Anschluss B 1 (nahe Dortmund-Barop)", "A 7 (Hattenbacher Dreieck)", "B 105 (Hornstorf)"
 		if inner != "" && !reRef.MatchString(inner) && (strings.Contains(inner, "Dreieck") || strings.Contains(inner, "Kreuz")) {
 			e.Kind, e.Name = "junction", inner
+			return e
+		}
+		if m := reAutoD.FindStringSubmatch(strings.TrimSpace(inner)); m != nil { // "(Autobahndreieck Hockenheim AS 65)": OSM names it "Dreieck Hockenheim"
+			e.Kind, e.Name = "AD", strings.TrimSpace(m[1])
 			return e
 		}
 		if strings.Contains(inner, "Autobahndreieck") {

@@ -6781,14 +6781,9 @@
     "label": "B 239"
    },
    {
-    "lat": 52.509586,
-    "lon": 8.623744,
-    "label": "B 239 Diepholzer Straße"
-   },
-   {
-    "lat": 52.488218,
-    "lon": 8.629648,
-    "label": "End: B 239 at LG Niedersachsen/Nordrhein-Westfalen (Preußisch Ströhen)"
+    "lat": 52.5191868,
+    "lon": 8.6183443,
+    "label": "End: B 239 at the Land border Niedersachsen/Nordrhein-Westfalen (between Wagenfeld and Rahden, within about 100 m)"
    }
   ],
   "roads": [
@@ -6799,9 +6794,11 @@
    "B 72"
   ],
   "sources": [
-   "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=52.4872&lon=8.6297&zoom=16"
+   "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=52.4872&lon=8.6297&zoom=16",
+   "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=52.5200327&lon=8.6169271&zoom=10",
+   "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=52.5181353&lon=8.6201549&zoom=10"
   ],
-  "note": "B 72 from A 28 AS Filsum via Friesoythe to Cloppenburg, B 69 via Vechta to Diepholz, B 51/B 214 east past Wetschen to Rehden, then B 239 south to the Land border; just south of the end, reverse geocoding gives Diepholzer Straße in Preußisch Ströhen (Rahden, NRW). 127 km. Sure about the roads; the border point is where the Niedersachsen part of B 239 ends in OSM."
+  "note": "B 72 from A 28 AS Filsum via Friesoythe to Cloppenburg, B 69 via Vechta to Diepholz, B 51/B 214 east past Wetschen to Rehden, then B 239 south to the Land border. The border on B 239 lies between 52.5200,8.6169 (Wagenfeld, Niedersachsen) and 52.5181,8.6202 (Rahden, Nordrhein-Westfalen) by reverse geocoding; the end point is between them. The earlier end points lay in Nordrhein-Westfalen, outside the Land's data, so the whole placement failed (17.12.2026). Sure about the roads."
  },
  {
   "id": "2026-I-345/t13/r188/s1",
@@ -42938,5 +42935,66 @@
    "https://nominatim.openstreetmap.org/search?format=jsonv2&q=Dessauer%20Stra%C3%9Fe%2020539%20Hamburg (way 348251623 meets Sachsenbrücke way 18570707 at 53.528633,10.013230)"
   ],
   "note": "Dessauer Straße is split into several short OSM ways (1313802100, 1367281338, 1303474449, 1419419103, 348251623) running 0.6 km NE from beside Veddeler Damm to Sachsenbrücke. Points sit on each so the line cannot swap to Veddeler Damm / Am Saalehafen. The exact join with Veddeler Damm (about 80 m south of the start) is up to the router. Fairly sure."
+ },
+ {
+  "id": "2026-I-345/t2/r88/s2",
+  "points": [
+   {
+    "lat": 49.792007,
+    "lon": 7.107906,
+    "label": "Start: B 327 at Abzweig Hans-Georg-Mettler-Straße, Morbach"
+   },
+   {
+    "lat": 49.853918,
+    "lon": 7.163497,
+    "label": "B 327 meets B 50 at Hinzerath"
+   },
+   {
+    "lat": 49.8781611,
+    "lon": 7.2124079,
+    "label": "Hunsrückhöhenstraße (tagged B 50 in OSM)"
+   },
+   {
+    "lat": 49.9151639,
+    "lon": 7.2393633,
+    "label": "End: Übergang B 50 at Hirschfeld (Hunsrück), where OSM ref becomes B 50;B 327"
+   }
+  ],
+  "roads": [
+   "B 327",
+   "B 50"
+  ],
+  "sources": [
+   "https://nominatim.openstreetmap.org/search?format=jsonv2&q=Hirschfeld%20(Hunsr%C3%BCck)&limit=3"
+  ],
+  "note": "The row ends at 'Übergang B 50 (55483 Hirschfeld (Hunsrück))'. Hirschfeld lies at about 49.885–49.912 N, 7.212–7.254 E (Nominatim). The matcher had used the nearest meeting of B 327 and B 50, at Hinzerath, about 9 km short. OSM tags the road from Hinzerath to Hirschfeld as B 50 only and from Hirschfeld eastwards as B 50;B 327; the end point is where that shared stretch starts, about 400 m north of the Hirschfeld boundary. Found by comparing with the BMV map (17.12.2026). Fairly sure."
+ },
+ {
+  "id": "2026-I-345/t2/r35/s2",
+  "points": [
+   {
+    "lat": 49.9983277,
+    "lon": 7.6817511,
+    "label": "Start: B 50 at A 61 AS Rheinböllen"
+   },
+   {
+    "lat": 49.9528995,
+    "lon": 7.4020218,
+    "label": "B 50 where B 327 joins near Kirchberg"
+   },
+   {
+    "lat": 49.9151639,
+    "lon": 7.2393633,
+    "label": "End: Übergang zur B 327 at Hirschfeld (Hunsrück), west end of the shared B 50;B 327 stretch"
+   }
+  ],
+  "roads": [
+   "B 50",
+   "B 327"
+  ],
+  "sources": [
+   "https://nominatim.openstreetmap.org/search?format=jsonv2&q=Hirschfeld%20(Hunsr%C3%BCck)&limit=3"
+  ],
+  "note": "The row ends at 'Übergang zur B 327 (55483 Hirschfeld (Hunsrück))'. The matcher had used the nearest meeting of B 50 and B 327, at the east end of their shared stretch near Kirchberg, about 12 km short of Hirschfeld (49.885–49.912 N, 7.212–7.254 E, Nominatim). The end point is the west end of the shared stretch, where the B 327 row (Morbach–Hirschfeld) ends too, so the two rows meet. Found by comparing with the BMV map (17.12.2026). Fairly sure."
  }
 ]
